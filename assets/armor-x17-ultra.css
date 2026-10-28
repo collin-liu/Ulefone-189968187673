@@ -1,0 +1,605 @@
+#speccontent{display:none}
+.gesture{cursor:pointer}
+/* Ulefone Armor X17 Ultra — product page. PC 设计稿 2560px / 移动端 1080px，尺寸用 cqw（相对 #featurescontent 宽度）等比缩放 */
+#featurescontent.x17{position:relative;width:100%;overflow:hidden;container-type:inline-size}
+.x17 .notes.container{margin-top:2vw;margin-bottom:2vw}
+.x17 .g{position:relative;z-index:0;overflow:hidden;background:#000}
+.x17 .g1{margin-top:2vw}
+.x17 .bg{display:block;width:100%;background-color:#000;background-repeat:no-repeat;background-position:center top;background-size:100% 100%}
+#featurescontent .lz.in{background-image:var(--bg)}
+.x17 .t{position:absolute;margin:0;padding:0;white-space:nowrap;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;text-align:left;text-shadow:none;border:0}
+.x17 .m-br,.x17 .mo{display:none}
+/* 颜色轮播（Rock Black / Solar Yellow / Jungle Green）：CSS scroll-snap，支持手势滑动 */
+.x17 .x17-sl{position:relative}
+.x17 .sl-tr{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.x17 .sl-tr::-webkit-scrollbar{display:none}
+.x17 .sl-tr>.g{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.x17 .sl-dots{position:absolute;left:0;right:0;bottom:1.6cqw;display:flex;justify-content:center;gap:.9cqw;z-index:2}
+.x17 .sl-dot{width:.62cqw;height:.62cqw;min-width:8px;min-height:8px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.22);cursor:pointer;transition:background .2s,transform .2s}
+.x17 .sl-dot.on{background:#ffc600;transform:scale(1.25)}
+.x17 .sl-btn{position:absolute;top:50%;z-index:2;display:flex;align-items:center;justify-content:center;width:2.6cqw;height:2.6cqw;min-width:32px;min-height:32px;margin-top:-1.3cqw;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;transition:background .2s}
+.x17 .sl-btn:hover{background:rgba(0,0,0,.5)}
+.x17 .sl-btn svg{width:42%;height:42%}
+.x17 .sl-prev{left:1.6cqw}.x17 .sl-next{right:1.6cqw}
+.x17 .b1{height:56.250cqw;background-image:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-1.webp)}
+.x17 .s1-2{top:26.934cqw;left:16.152cqw;font-size:2.008cqw;line-height:2.340cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b2{height:121.094cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-2.webp)}
+.x17 .s2-1{top:16.501cqw;left:66.055cqw;font-size:2.884cqw;line-height:3.864cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-2{top:19.899cqw;left:59.141cqw;font-size:2.252cqw;line-height:3.018cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-3{top:23.056cqw;left:22.500cqw;font-size:2.843cqw;line-height:3.810cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-3 span{font-size:0.8109em;margin-left:0.0797em;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s2-4{top:29.429cqw;left:72.461cqw;font-size:2.216cqw;line-height:2.969cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-5{top:30.112cqw;left:22.944cqw;text-align:center;transform:translateX(-50%);font-size:1.902cqw;line-height:2.374cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-6{top:32.889cqw;left:36.992cqw;font-size:2.752cqw;line-height:3.687cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-7{top:50.461cqw;left:72.188cqw;font-size:2.349cqw;line-height:3.148cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-8{top:63.834cqw;left:16.445cqw;font-size:1.838cqw;line-height:2.463cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s2-8 span{font-size:1.3174em;margin-left:0.0722em;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-9{top:74.716cqw;left:52.344cqw;font-size:2.436cqw;line-height:3.264cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-10{top:74.833cqw;left:21.445cqw;font-size:2.364cqw;line-height:3.168cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-10 span{font-size:0.7593em;margin-left:0.0316em;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s2-11{top:80.337cqw;left:71.680cqw;font-size:1.873cqw;line-height:2.509cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-12{top:88.990cqw;left:71.719cqw;font-size:1.890cqw;line-height:2.533cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-13{top:94.994cqw;left:62.969cqw;font-size:2.914cqw;line-height:3.904cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-13 span{font-size:0.7292em;margin-left:0.0974em;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-14{top:95.027cqw;left:16.484cqw;font-size:1.896cqw;line-height:2.541cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-14 span{font-size:0.7205em;margin-left:0.1160em;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-15{top:95.037cqw;left:37.578cqw;font-size:1.919cqw;line-height:2.571cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s2-15 span{font-size:0.7305em;margin-left:0.0753em;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .b3{height:66.406cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-3.webp)}
+.x17 .s3-1{top:4.073cqw;left:26.289cqw;font-size:2.443cqw;line-height:3.273cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#ebedfc;background:linear-gradient(180deg,#acb3f4 32.6%,#ebedfc 82.3%) 0 0/100% 3.273cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s3-2{top:6.935cqw;left:26.289cqw;font-size:2.433cqw;line-height:3.260cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s3-3{top:11.381cqw;left:19.219cqw;font-size:1.382cqw;line-height:1.868cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s3-4{top:24.981cqw;left:16.016cqw;font-size:2.382cqw;line-height:3.191cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s3-4 span{font-size:0.7145em;margin-left:0.0789em;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s3-5{top:26.707cqw;left:64.492cqw;font-size:1.956cqw;line-height:2.621cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s3-6{top:29.528cqw;left:64.531cqw;font-size:1.452cqw;line-height:1.946cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s3-8{top:41.134cqw;left:66.523cqw;font-size:1.659cqw;line-height:2.223cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s3-8 span{font-size:0.7187em;margin-left:0.0490em;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s3-10{top:45.687cqw;left:18.633cqw;font-size:1.842cqw;line-height:2.468cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s3-11{top:46.689cqw;left:64.336cqw;font-size:1.961cqw;line-height:2.628cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s3-12{top:47.130cqw;left:69.727cqw;font-size:1.467cqw;line-height:1.966cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s3-13{top:48.079cqw;left:16.875cqw;font-size:1.345cqw;line-height:1.802cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s3-14{top:54.308cqw;left:64.375cqw;font-size:1.959cqw;line-height:2.625cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s3-15{top:56.750cqw;left:64.375cqw;font-size:1.485cqw;line-height:1.921cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b4{height:62.500cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-4.webp)}
+.x17 .s4-1{top:4.069cqw;left:26.250cqw;font-size:2.410cqw;line-height:3.229cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#ebedfc;background:linear-gradient(180deg,#acb3f4 32.2%,#ebedfc 83.3%) 0 0/100% 3.229cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s4-2{top:6.835cqw;left:26.250cqw;font-size:2.417cqw;line-height:3.239cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s4-3{top:11.387cqw;left:19.180cqw;font-size:1.380cqw;line-height:1.875cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b5{height:111.328cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-5.webp)}
+.x17 .s5-1{top:4.063cqw;left:26.289cqw;font-size:2.453cqw;line-height:3.286cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#e2e4fb;background:linear-gradient(180deg,#9ca4f2 31.3%,#e2e4fb 69.2%) 0 0/100% 3.286cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s5-2{top:6.827cqw;left:26.289cqw;font-size:2.425cqw;line-height:3.249cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s5-3{top:14.850cqw;left:19.609cqw;font-size:1.927cqw;line-height:2.582cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s5-4{top:14.898cqw;left:67.266cqw;font-size:1.956cqw;line-height:2.621cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s5-5{top:17.885cqw;left:20.820cqw;font-size:1.157cqw;line-height:1.551cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s5-6{top:17.998cqw;left:73.860cqw;text-align:center;transform:translateX(-50%);font-size:1.162cqw;line-height:1.403cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s5-7{top:46.270cqw;left:0;width:100%;text-align:center;font-size:1.951cqw;line-height:2.614cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s5-8{top:51.520cqw;left:54.492cqw;font-size:1.453cqw;line-height:1.947cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#cfcfcf;background:linear-gradient(180deg,#fff 29.6%,#cfcfcf 70.0%) 0 0/100% 1.947cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s5-9{top:53.303cqw;left:54.531cqw;font-size:1.155cqw;line-height:1.415cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s5-10{top:59.226cqw;left:54.492cqw;font-size:1.479cqw;line-height:1.982cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s5-11{top:60.919cqw;left:54.531cqw;font-size:1.155cqw;line-height:1.418cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s5-12{top:66.858cqw;left:54.492cqw;font-size:1.428cqw;line-height:1.914cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s5-13{top:68.653cqw;left:54.512cqw;font-size:1.161cqw;line-height:1.415cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s5-14{top:78.322cqw;left:62.227cqw;font-size:1.931cqw;line-height:2.587cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s5-15{top:79.836cqw;left:30.235cqw;font-size:1.938cqw;line-height:2.374cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s5-16{top:81.442cqw;left:58.672cqw;font-size:1.155cqw;line-height:1.548cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s5-17{top:85.966cqw;left:30.254cqw;font-size:1.154cqw;line-height:1.406cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b6{height:78.125cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-6.webp)}
+.x17 .s6-1{top:2.822cqw;left:0;width:100%;text-align:center;font-size:2.406cqw;line-height:3.225cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s6-2{top:12.802cqw;left:19.114cqw;text-align:center;transform:translateX(-50%);font-size:1.004cqw;line-height:1.444cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s6-3{top:12.815cqw;left:60.141cqw;text-align:center;transform:translateX(-50%);font-size:0.995cqw;line-height:1.435cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s6-4{top:12.816cqw;left:39.548cqw;text-align:center;transform:translateX(-50%);font-size:1.003cqw;line-height:1.455cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s6-5{top:12.834cqw;left:80.885cqw;text-align:center;transform:translateX(-50%);font-size:1.004cqw;line-height:1.442cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s6-6{top:12.852cqw;left:29.644cqw;text-align:center;transform:translateX(-50%);font-size:1.011cqw;line-height:1.442cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s6-7{top:12.856cqw;left:70.263cqw;text-align:center;transform:translateX(-50%);font-size:0.994cqw;line-height:1.483cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s6-8{top:12.884cqw;left:49.824cqw;text-align:center;transform:translateX(-50%);font-size:1.008cqw;line-height:1.342cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b7{height:97.656cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-7.webp)}
+.x17 .s7-1{top:4.053cqw;left:26.289cqw;font-size:2.387cqw;line-height:3.199cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#111329;background:linear-gradient(180deg,#3e4593 30.4%,#111329 70.9%) 0 0/100% 3.199cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s7-2{top:6.885cqw;left:26.289cqw;font-size:2.407cqw;line-height:3.225cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s7-3{top:11.419cqw;left:19.245cqw;font-size:1.390cqw;line-height:1.878cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b8{height:48.828cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-8.webp)}
+.x17 .s8-1{top:1.896cqw;left:0;width:100%;text-align:center;font-size:2.433cqw;line-height:3.260cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .b9{height:70.312cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-9.webp)}
+.x17 .s9-1{top:4.135cqw;left:26.289cqw;font-size:2.421cqw;line-height:3.244cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#111329;background:linear-gradient(180deg,#3f4795 24.4%,#111329 66.6%) 0 0/100% 3.244cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s9-2{top:6.878cqw;left:26.289cqw;font-size:2.412cqw;line-height:3.233cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s9-3{top:11.424cqw;left:19.245cqw;font-size:1.396cqw;line-height:1.874cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s9-4{top:59.229cqw;left:68.789cqw;font-size:2.414cqw;line-height:3.235cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#cecece}
+.x17 .s9-5{top:59.230cqw;left:44.961cqw;font-size:2.368cqw;line-height:3.173cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#d3d3d3}
+.x17 .s9-6{top:59.283cqw;left:24.492cqw;font-size:2.392cqw;line-height:3.205cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#d7d7d7}
+.x17 .s9-7{top:62.136cqw;left:62.539cqw;font-size:1.833cqw;line-height:2.456cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#cbcbcb}
+.x17 .s9-8{top:62.161cqw;left:41.797cqw;font-size:1.847cqw;line-height:2.475cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#cbcbcb}
+.x17 .s9-9{top:62.195cqw;left:22.656cqw;font-size:1.851cqw;line-height:2.480cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#cbcbcb}
+.x17 .b10{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-10.webp)}
+.x17 .b11{height:85.938cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-11.webp)}
+.x17 .s11-1{top:4.067cqw;left:26.250cqw;font-size:2.411cqw;line-height:3.231cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#0c0e1d;background:linear-gradient(180deg,#343b7c 32.2%,#0c0e1d 83.3%) 0 0/100% 3.231cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s11-2{top:6.838cqw;left:26.289cqw;font-size:2.414cqw;line-height:3.235cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s11-3{top:11.419cqw;left:19.206cqw;font-size:1.387cqw;line-height:1.880cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s11-4{top:25.099cqw;left:11.719cqw;font-size:1.207cqw;line-height:1.617cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s11-5{top:25.183cqw;left:66.172cqw;font-size:1.201cqw;line-height:1.609cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s11-6{top:25.209cqw;left:81.211cqw;font-size:1.213cqw;line-height:1.626cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s11-7{top:25.293cqw;left:22.500cqw;font-size:1.208cqw;line-height:1.619cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s11-8{top:25.294cqw;left:51.367cqw;font-size:1.211cqw;line-height:1.622cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s11-9{top:25.300cqw;left:40.312cqw;font-size:1.238cqw;line-height:1.659cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b12{height:74.219cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-12.webp)}
+.x17 .s12-1{top:4.048cqw;left:26.289cqw;font-size:2.430cqw;line-height:3.256cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#12142a;background:linear-gradient(180deg,#3e4593 30.0%,#12142a 69.8%) 0 0/100% 3.256cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s12-2{top:6.888cqw;left:26.328cqw;font-size:2.478cqw;line-height:3.321cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s12-3{top:11.432cqw;left:19.245cqw;font-size:1.385cqw;line-height:1.857cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b13{height:76.172cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-13.webp)}
+.x17 .s13-1{top:4.020cqw;left:26.289cqw;font-size:2.419cqw;line-height:3.241cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#0c0e1d;background:linear-gradient(180deg,#333979 33.4%,#0c0e1d 83.5%) 0 0/100% 3.241cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s13-2{top:6.890cqw;left:26.289cqw;font-size:2.365cqw;line-height:3.169cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s13-3{top:11.388cqw;left:19.258cqw;font-size:1.384cqw;line-height:1.873cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b14{height:50.781cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-14.webp)}
+.x17 .s14-1{top:2.461cqw;left:64.570cqw;font-size:2.462cqw;line-height:3.300cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#0c0e1d;background:linear-gradient(180deg,#232854 30.1%,#0c0e1d 68.0%) 0 0/100% 3.300cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s14-2{top:2.497cqw;left:45.156cqw;font-size:2.435cqw;line-height:3.263cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#0f1024}
+.x17 .s14-3{top:2.501cqw;left:25.234cqw;font-size:2.415cqw;line-height:3.236cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#0b0d1b;background:linear-gradient(180deg,#232854 30.6%,#0b0d1b 69.0%) 0 0/100% 3.236cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s14-4{top:5.351cqw;left:64.453cqw;font-size:1.829cqw;line-height:2.450cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s14-5{top:5.370cqw;left:42.109cqw;font-size:1.841cqw;line-height:2.467cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s14-6{top:5.379cqw;left:23.477cqw;font-size:1.869cqw;line-height:2.505cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b15{height:78.125cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-15.webp)}
+.x17 .s15-1{top:4.025cqw;left:26.289cqw;font-size:2.414cqw;line-height:3.235cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#0b0d1b;background:linear-gradient(180deg,#33397a 32.2%,#0b0d1b 83.3%) 0 0/100% 3.235cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s15-2{top:6.886cqw;left:26.289cqw;font-size:2.405cqw;line-height:3.223cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s15-3{top:11.419cqw;left:19.258cqw;font-size:1.385cqw;line-height:1.869cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s15-4{top:55.734cqw;left:22.188cqw;font-size:2.154cqw;line-height:2.886cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#554e34}
+.x17 .s15-5{top:58.554cqw;left:22.148cqw;font-size:1.376cqw;line-height:1.844cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#554e34}
+.x17 .s15-6{top:63.404cqw;left:22.109cqw;font-size:2.411cqw;line-height:3.230cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#554e34}
+.x17 .s15-7{top:66.288cqw;left:22.148cqw;font-size:1.376cqw;line-height:1.845cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#554e34}
+.x17 .b16{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-16.webp)}
+.x17 .s16-1{top:17.325cqw;left:76.875cqw;font-size:1.207cqw;line-height:1.618cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#343434}
+.x17 .s16-2{top:20.058cqw;left:79.726cqw;text-align:center;transform:translateX(-50%);font-size:1.162cqw;line-height:1.428cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b17{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-17.webp)}
+.x17 .s17-1{top:17.301cqw;left:76.875cqw;font-size:1.230cqw;line-height:1.648cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#f7a51d}
+.x17 .s17-2{top:20.024cqw;left:79.730cqw;text-align:center;transform:translateX(-50%);font-size:1.157cqw;line-height:1.421cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#f7a51d}
+.x17 .b18{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-18.webp)}
+.x17 .s18-1{top:17.294cqw;left:76.914cqw;font-size:1.194cqw;line-height:1.599cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#9b8a4f}
+.x17 .s18-2{top:20.026cqw;left:79.726cqw;text-align:center;transform:translateX(-50%);font-size:1.150cqw;line-height:1.411cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#9b8a4f}
+.x17 .b19{height:85.938cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-19.webp)}
+.x17 .s19-1{top:4.076cqw;left:26.289cqw;font-size:2.403cqw;line-height:3.220cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#ecedfd;background:linear-gradient(180deg,#a8aef4 33.2%,#ecedfd 84.5%) 0 0/100% 3.220cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s19-2{top:6.884cqw;left:26.289cqw;font-size:2.481cqw;line-height:3.325cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s19-3{top:11.419cqw;left:19.219cqw;font-size:1.387cqw;line-height:1.877cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b20{height:66.406cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-20.webp)}
+.x17 .b21{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-21.webp)}
+.x17 .s21-1{top:4.025cqw;left:26.289cqw;font-size:2.415cqw;line-height:3.236cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#eaecfc;background:linear-gradient(180deg,#9ea5f3 31.7%,#eaecfc 80.4%) 0 0/100% 3.236cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s21-2{top:6.830cqw;left:26.289cqw;font-size:2.422cqw;line-height:3.245cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s21-3{top:11.386cqw;left:19.219cqw;font-size:1.383cqw;line-height:1.876cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s21-4{top:24.214cqw;left:25.156cqw;font-size:2.011cqw;line-height:2.695cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s21-5{top:26.672cqw;left:25.195cqw;font-size:1.382cqw;line-height:1.852cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s21-6{top:29.835cqw;left:25.156cqw;font-size:2.015cqw;line-height:2.700cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s21-7{top:32.295cqw;left:25.156cqw;font-size:1.384cqw;line-height:1.855cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s21-8{top:35.456cqw;left:25.156cqw;font-size:1.982cqw;line-height:2.655cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s21-9{top:37.933cqw;left:25.156cqw;font-size:1.372cqw;line-height:1.838cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b22{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-22.webp)}
+.x17 .s22-1{top:4.048cqw;left:26.289cqw;font-size:2.393cqw;line-height:3.206cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#ebedfc;background:linear-gradient(180deg,#aeb4f5 31.8%,#ebedfc 83.3%) 0 0/100% 3.206cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s22-2{top:6.859cqw;left:26.289cqw;font-size:2.431cqw;line-height:3.258cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s22-3{top:11.429cqw;left:19.180cqw;font-size:1.389cqw;line-height:1.859cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b23{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-23.webp)}
+.x17 .s23-1{top:3.064cqw;left:24.609cqw;font-size:2.436cqw;line-height:3.265cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#1a1d3e;background:linear-gradient(180deg,#464fa7 30.2%,#1a1d3e 69.8%) 0 0/100% 3.265cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s23-2{top:5.933cqw;left:24.609cqw;font-size:2.458cqw;line-height:3.293cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s23-3{top:10.408cqw;left:17.539cqw;font-size:1.385cqw;line-height:1.877cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b24{height:76.172cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-24.webp)}
+.x17 .s24-1{top:4.133cqw;left:26.289cqw;font-size:2.423cqw;line-height:3.247cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#111329;background:linear-gradient(180deg,#3c438e 26.8%,#111329 79.2%) 0 0/100% 3.247cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s24-2{top:6.835cqw;left:26.289cqw;font-size:2.417cqw;line-height:3.238cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s24-3{top:11.384cqw;left:19.206cqw;font-size:1.382cqw;line-height:1.868cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b25{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-25.webp)}
+.x17 .s25-1{top:2.852cqw;left:26.289cqw;font-size:2.416cqw;line-height:3.237cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#181b39;background:linear-gradient(180deg,#3e4593 32.1%,#181b39 82.3%) 0 0/100% 3.237cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s25-2{top:5.665cqw;left:26.250cqw;font-size:2.452cqw;line-height:3.286cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s25-3{top:10.244cqw;left:19.258cqw;font-size:1.386cqw;line-height:1.882cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b26{height:70.312cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-26.webp)}
+.x17 .s26-1{top:2.151cqw;left:0;width:100%;text-align:center;font-size:2.413cqw;line-height:3.234cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#111329;background:linear-gradient(180deg,#394087 32.9%,#111329 81.6%) 0 0/100% 3.234cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s26-2{top:4.886cqw;left:0;width:100%;text-align:center;font-size:2.413cqw;line-height:3.234cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s26-3{top:9.392cqw;left:0;width:100%;text-align:center;font-size:1.391cqw;line-height:1.876cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s26-4{top:57.634cqw;left:59.297cqw;font-size:2.400cqw;line-height:3.216cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s26-5{top:57.703cqw;left:27.969cqw;font-size:2.409cqw;line-height:3.228cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s26-6{top:60.564cqw;left:59.336cqw;font-size:1.433cqw;line-height:1.921cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#272626}
+.x17 .s26-7{top:60.639cqw;left:27.969cqw;font-size:1.436cqw;line-height:1.925cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#272727}
+.x17 .s26-8{top:65.496cqw;left:49.805cqw;text-align:center;transform:translateX(-50%);font-size:1.163cqw;line-height:1.559cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b27{height:66.406cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-27.webp)}
+.x17 .s27-1{top:2.068cqw;left:26.289cqw;font-size:2.418cqw;line-height:3.241cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#101126;background:linear-gradient(180deg,#383e84 32.3%,#101126 83.3%) 0 0/100% 3.241cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s27-2{top:4.905cqw;left:26.289cqw;font-size:2.432cqw;line-height:3.259cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s27-3{top:9.470cqw;left:19.245cqw;font-size:1.387cqw;line-height:1.874cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s27-4{top:56.082cqw;left:67.109cqw;font-size:2.438cqw;line-height:3.267cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#abb5ff;background:linear-gradient(180deg,#dde1ff 30.8%,#abb5ff 69.1%) 0 0/100% 3.267cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s27-5{top:56.102cqw;left:23.945cqw;font-size:2.400cqw;line-height:3.216cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#9da8ff;background:linear-gradient(180deg,#dce0ff 30.6%,#9da8ff 70.0%) 0 0/100% 3.216cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s27-6{top:56.136cqw;left:45.859cqw;font-size:2.413cqw;line-height:3.233cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#9aa5ff;background:linear-gradient(180deg,#dce0ff 30.7%,#9aa5ff 70.0%) 0 0/100% 3.233cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s27-7{top:59.025cqw;left:69.219cqw;font-size:1.820cqw;line-height:2.438cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#cbcbcb}
+.x17 .s27-8{top:59.028cqw;left:47.891cqw;font-size:1.817cqw;line-height:2.435cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#cbcbcb}
+.x17 .s27-9{top:59.049cqw;left:26.406cqw;font-size:1.844cqw;line-height:2.471cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#cbcbcb}
+.x17 .b28{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-28.webp)}
+.x17 .s28-1{top:2.190cqw;left:26.250cqw;font-size:2.414cqw;line-height:3.234cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#ecedfd;background:linear-gradient(180deg,#a8aef4 32.2%,#ecedfd 83.3%) 0 0/100% 3.234cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s28-2{top:5.048cqw;left:26.250cqw;font-size:2.407cqw;line-height:3.225cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s28-3{top:9.584cqw;left:19.228cqw;font-size:1.395cqw;line-height:1.876cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s28-5{top:30.682cqw;left:32.812cqw;font-size:1.915cqw;line-height:2.567cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s28-6{top:30.728cqw;left:20.312cqw;font-size:1.797cqw;line-height:2.409cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s28-7{top:33.105cqw;left:32.773cqw;font-size:1.394cqw;line-height:1.868cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s28-8{top:33.161cqw;left:20.312cqw;font-size:1.378cqw;line-height:1.847cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s28-9{top:52.572cqw;left:19.219cqw;font-size:1.158cqw;line-height:1.552cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b29{height:59.766cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-29.webp)}
+.x17 .s29-1{top:3.236cqw;left:26.289cqw;font-size:2.422cqw;line-height:3.245cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#171a38;background:linear-gradient(180deg,#434ba0 29.9%,#171a38 69.8%) 0 0/100% 3.245cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s29-2{top:6.127cqw;left:26.289cqw;font-size:2.421cqw;line-height:3.244cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s29-3{top:10.605cqw;left:19.193cqw;font-size:1.378cqw;line-height:1.863cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s29-4{top:54.594cqw;left:19.141cqw;font-size:1.167cqw;line-height:1.564cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b30{height:103.516cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-30.webp)}
+.x17 .s30-2{top:3.290cqw;left:26.289cqw;font-size:2.444cqw;line-height:3.275cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#12142c;background:linear-gradient(180deg,#394088 32.6%,#12142c 82.2%) 0 0/100% 3.275cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s30-3{top:6.075cqw;left:26.289cqw;font-size:2.433cqw;line-height:3.261cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s30-4{top:10.604cqw;left:19.248cqw;font-size:1.379cqw;line-height:1.864cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s30-5{top:63.342cqw;left:40.234cqw;font-size:1.429cqw;line-height:2.002cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s30-6{top:63.410cqw;left:16.523cqw;font-size:1.406cqw;line-height:1.885cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s30-7{top:63.604cqw;left:63.438cqw;font-size:1.407cqw;line-height:1.885cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s30-8{top:82.597cqw;left:16.562cqw;font-size:1.432cqw;line-height:2.004cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s30-9{top:82.627cqw;left:40.234cqw;font-size:1.441cqw;line-height:1.930cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s30-10{top:82.818cqw;left:63.418cqw;font-size:1.407cqw;line-height:1.973cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .b31{height:58.594cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-31.webp)}
+.x17 .s31-1{top:2.117cqw;left:26.289cqw;font-size:2.372cqw;line-height:3.178cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#21254f}
+.x17 .s31-2{top:4.988cqw;left:26.289cqw;font-size:2.427cqw;line-height:3.252cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s31-3{top:9.436cqw;left:19.245cqw;font-size:1.381cqw;line-height:1.866cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b32{height:48.828cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-32.webp)}
+.x17 .s32-1{top:1.596cqw;left:57.207cqw;font-size:1.455cqw;line-height:1.873cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s32-2{top:1.701cqw;left:20.762cqw;font-size:1.445cqw;line-height:1.832cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s32-3{top:6.275cqw;left:16.497cqw;font-size:1.160cqw;line-height:1.414cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s32-4{top:6.351cqw;left:52.982cqw;font-size:1.159cqw;line-height:1.411cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b33{height:74.219cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-33.webp)}
+.x17 .s33-1{top:7.953cqw;left:23.262cqw;font-size:1.458cqw;line-height:1.871cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s33-2{top:12.918cqw;left:18.945cqw;font-size:1.162cqw;line-height:1.405cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s33-3{top:27.522cqw;left:57.148cqw;font-size:1.452cqw;line-height:1.885cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s33-4{top:27.597cqw;left:20.742cqw;font-size:1.441cqw;line-height:1.882cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s33-5{top:32.245cqw;left:16.445cqw;font-size:1.161cqw;line-height:1.429cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s33-6{top:32.290cqw;left:53.008cqw;font-size:1.151cqw;line-height:1.413cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s33-7{top:71.649cqw;left:53.008cqw;font-size:0.921cqw;line-height:1.234cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b34{height:50.781cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-34.webp)}
+.x17 .s34-1{top:2.331cqw;left:26.250cqw;font-size:2.481cqw;line-height:2.841cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s34-2{top:9.437cqw;left:19.238cqw;font-size:1.385cqw;line-height:1.870cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s34-3{top:17.714cqw;left:34.531cqw;font-size:1.422cqw;line-height:1.562cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s34-4{top:18.172cqw;left:67.266cqw;font-size:1.396cqw;line-height:1.559cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s34-5{top:29.358cqw;left:28.809cqw;font-size:1.443cqw;line-height:1.530cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s34-6{top:33.043cqw;left:63.809cqw;font-size:1.447cqw;line-height:1.384cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b35{height:48.828cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-35.webp)}
+.x17 .s35-1{top:1.635cqw;left:57.188cqw;font-size:1.459cqw;line-height:1.872cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s35-2{top:1.684cqw;left:20.742cqw;font-size:1.438cqw;line-height:1.870cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s35-3{top:6.197cqw;left:16.445cqw;font-size:1.158cqw;line-height:1.415cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s35-4{top:6.273cqw;left:53.008cqw;font-size:1.157cqw;line-height:1.412cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b36{height:56.641cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-36.webp)}
+.x17 .s36-1{top:3.496cqw;left:0;width:100%;text-align:center;font-size:2.424cqw;line-height:2.807cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s36-2{top:18.712cqw;left:17.422cqw;font-size:1.945cqw;line-height:2.344cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s36-3{top:24.673cqw;left:17.461cqw;font-size:1.148cqw;line-height:1.538cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s36-4{top:40.982cqw;left:50.215cqw;font-size:1.927cqw;line-height:2.346cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s36-5{top:47.225cqw;left:49.883cqw;font-size:1.154cqw;line-height:1.546cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b37{height:68.359cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-37.webp)}
+.x17 .s37-1{top:4.390cqw;left:16.849cqw;font-size:1.930cqw;line-height:2.329cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s37-2{top:12.539cqw;left:16.562cqw;font-size:1.153cqw;line-height:1.545cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s37-3{top:28.936cqw;left:50.208cqw;font-size:1.911cqw;line-height:2.318cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s37-4{top:36.756cqw;left:49.883cqw;font-size:1.154cqw;line-height:1.546cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s37-5{top:51.121cqw;left:16.836cqw;font-size:1.942cqw;line-height:2.300cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s37-6{top:56.986cqw;left:16.523cqw;font-size:1.158cqw;line-height:1.552cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b38{height:85.938cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-38.webp)}
+.x17 .s38-1{top:2.412cqw;left:0;width:100%;text-align:center;font-size:2.915cqw;line-height:3.508cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-2{top:12.855cqw;left:18.008cqw;font-size:1.930cqw;line-height:2.586cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-3{top:13.105cqw;left:53.516cqw;font-size:1.877cqw;line-height:2.516cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-4{top:39.762cqw;left:72.344cqw;font-size:1.862cqw;line-height:2.495cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-5{top:39.771cqw;left:19.102cqw;font-size:1.853cqw;line-height:2.484cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-6{top:39.776cqw;left:39.219cqw;font-size:1.886cqw;line-height:2.527cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-7{top:45.883cqw;left:20.078cqw;font-size:1.873cqw;line-height:2.510cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-8{top:50.940cqw;left:79.570cqw;font-size:1.224cqw;line-height:1.640cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-9{top:50.993cqw;left:47.617cqw;font-size:1.211cqw;line-height:1.623cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-10{top:50.996cqw;left:54.219cqw;font-size:1.208cqw;line-height:1.618cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-11{top:51.009cqw;left:71.445cqw;font-size:1.184cqw;line-height:1.586cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-12{top:51.073cqw;left:63.398cqw;font-size:1.209cqw;line-height:1.620cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-13{top:55.708cqw;left:46.172cqw;font-size:1.965cqw;line-height:2.633cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-14{top:62.614cqw;left:45.469cqw;font-size:0.791cqw;line-height:1.060cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s38-15{top:62.657cqw;left:50.977cqw;font-size:0.780cqw;line-height:1.045cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s38-16{top:62.686cqw;left:56.836cqw;font-size:0.782cqw;line-height:1.048cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s38-17{top:70.583cqw;left:25.000cqw;font-size:1.898cqw;line-height:2.543cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s38-18{top:75.471cqw;left:62.617cqw;font-size:1.968cqw;line-height:2.637cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .b39{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-39.webp)}
+.x17 .s39-1{top:2.866cqw;left:26.250cqw;font-size:2.439cqw;line-height:3.268cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#e4e6fc;background:linear-gradient(180deg,#99a1f2 30.2%,#e4e6fc 69.8%) 0 0/100% 3.268cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s39-2{top:5.626cqw;left:26.289cqw;font-size:2.415cqw;line-height:3.236cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s39-3{top:10.209cqw;left:19.219cqw;font-size:1.383cqw;line-height:1.855cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .b40{height:56.250cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-40.webp)}
+.x17 .s40-1{top:2.807cqw;left:26.289cqw;font-size:2.421cqw;line-height:3.244cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#ebedfc;background:linear-gradient(180deg,#a3aaf3 32.4%,#ebedfc 83.3%) 0 0/100% 3.244cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s40-2{top:5.627cqw;left:26.250cqw;font-size:2.451cqw;line-height:3.284cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-3{top:10.206cqw;left:19.180cqw;font-size:1.389cqw;line-height:1.881cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s40-4{top:26.225cqw;left:22.773cqw;font-size:1.324cqw;line-height:1.775cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s40-5{top:26.245cqw;left:44.570cqw;font-size:1.306cqw;line-height:1.750cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s40-6{top:26.274cqw;left:66.836cqw;font-size:1.278cqw;line-height:1.713cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s40-7{top:27.563cqw;left:66.797cqw;font-size:3.360cqw;line-height:4.502cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-8{top:27.630cqw;left:50.176cqw;text-align:center;transform:translateX(-50%);font-size:3.345cqw;line-height:4.483cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-9{top:27.745cqw;left:22.812cqw;font-size:3.298cqw;line-height:4.419cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-10{top:31.651cqw;left:22.852cqw;font-size:1.625cqw;line-height:2.178cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-11{top:31.675cqw;left:44.688cqw;font-size:1.639cqw;line-height:2.197cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-12{top:31.675cqw;left:66.875cqw;font-size:1.639cqw;line-height:2.197cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-13{top:45.822cqw;left:42.891cqw;font-size:1.299cqw;line-height:1.741cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s40-14{top:45.822cqw;left:67.305cqw;font-size:1.299cqw;line-height:1.741cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s40-15{top:45.843cqw;left:19.609cqw;font-size:1.317cqw;line-height:1.764cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s40-16{top:47.354cqw;left:19.453cqw;font-size:3.335cqw;line-height:4.469cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-17{top:47.354cqw;left:50.195cqw;text-align:center;transform:translateX(-50%);font-size:3.335cqw;line-height:4.469cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-18{top:47.356cqw;left:67.188cqw;font-size:3.333cqw;line-height:4.466cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-19{top:51.246cqw;left:19.531cqw;font-size:1.639cqw;line-height:2.197cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-20{top:51.246cqw;left:42.852cqw;font-size:1.639cqw;line-height:2.197cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s40-21{top:51.246cqw;left:67.266cqw;font-size:1.639cqw;line-height:2.197cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s1-1{top:22.594cqw;left:16.342cqw;font-size:2.765cqw;line-height:3.318cqw;font-family:BatmanForeverAlternate,X17D,sans-serif;color:#fff}
+@media (max-width:480px){.x17 .notes p{font-size:3vw}}
+@media (max-width:768px){
+.x17 .g1{margin-top:52px}
+.x17 .pc-br,.x17 .po{display:none}
+.x17 .m-br{display:inline}
+.x17 .mo{display:block}
+.x17 .sl-btn{display:none}
+.x17 .sl-dots{bottom:3.5cqw;gap:2.2cqw}
+.x17 .sl-dot{width:1.9cqw;height:1.9cqw}
+.x17 .b1{height:133.333cqw;background-image:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-01.webp)}
+.x17 .s1-2{top:16.127cqw;left:0;width:100%;text-align:center;font-size:4.630cqw;line-height:5.535cqw;font-family:X17D,MiSans-Demibold,sans-serif}
+.x17 .b2{height:160.185cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-02.webp)}
+.x17 .b3{height:111.111cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-03.webp?v=1792721768)}
+.x17 .s3-1{top:4.394cqw;left:15.556cqw;font-size:4.630cqw;line-height:6.204cqw;color:#e9ebfc;background:linear-gradient(180deg,#9ba3f2 33.1%,#e9ebfc 82.6%) 0 0/100% 6.204cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s3-2{top:10.061cqw;left:15.463cqw;font-size:4.611cqw;line-height:6.180cqw}
+.x17 .s3-3{top:18.482cqw;left:4.097cqw;font-size:2.740cqw;line-height:3.335cqw}
+.x17 .s3-5{top:42.999cqw;left:66.667cqw;font-size:3.226cqw;line-height:4.322cqw}
+.x17 .s3-6{top:47.867cqw;left:66.667cqw;font-size:2.382cqw;line-height:3.192cqw}
+.x17 .s3-7{top:40.943cqw;left:10.741cqw;font-size:3.948cqw;line-height:5.291cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
+.x17 .s3-8{top:67.374cqw;left:68.611cqw;font-size:2.743cqw;line-height:3.676cqw}
+.x17 .s3-8 span{font-size:0.7235em;margin-left:0.0592em}
+.x17 .s3-9{top:44.993cqw;left:11.759cqw;font-size:2.826cqw;line-height:3.786cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s3-10{top:75.141cqw;left:7.778cqw;font-size:3.038cqw;line-height:4.070cqw}
+.x17 .s3-11{top:76.777cqw;left:66.667cqw;font-size:3.243cqw;line-height:4.345cqw}
+.x17 .s3-12{top:77.629cqw;left:75.648cqw;font-size:2.432cqw;line-height:3.258cqw}
+.x17 .s3-13{top:78.963cqw;left:4.907cqw;font-size:2.220cqw;line-height:2.975cqw}
+.x17 .s3-14{top:89.542cqw;left:66.944cqw;font-size:3.254cqw;line-height:4.361cqw}
+.x17 .s3-15{top:93.462cqw;left:66.852cqw;font-size:2.476cqw;line-height:3.232cqw}
+.x17 .b4{height:111.111cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-04.webp)}
+.x17 .s4-1{top:4.452cqw;left:15.556cqw;font-size:4.575cqw;line-height:6.130cqw;color:#eaebfc;background:linear-gradient(180deg,#9ea4f2 32.8%,#eaebfc 83.9%) 0 0/100% 6.130cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s4-2{top:10.001cqw;left:15.556cqw;font-size:4.580cqw;line-height:6.137cqw}
+.x17 .s4-3{top:18.494cqw;left:4.148cqw;font-size:2.725cqw;line-height:3.334cqw}
+.x17 .b5{height:150.926cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-05.webp?v=1792721768)}
+.x17 .s5-1{top:4.278cqw;left:15.556cqw;font-size:4.651cqw;line-height:6.232cqw;color:#dcdefa;background:linear-gradient(180deg,#8891f0 30.7%,#dcdefa 68.3%) 0 0/100% 6.232cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s5-2{top:9.980cqw;left:15.463cqw;font-size:4.600cqw;line-height:6.165cqw}
+.x17 .s5-3{top:22.149cqw;left:10.278cqw;font-size:2.536cqw;line-height:3.398cqw}
+.x17 .s5-4{top:22.289cqw;left:72.963cqw;font-size:2.590cqw;line-height:3.471cqw}
+.x17 .s5-5{top:26.307cqw;left:11.852cqw;font-size:1.488cqw;line-height:1.994cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#e9e9e9}
+.x17 .s5-6{top:26.192cqw;left:81.719cqw;font-size:1.491cqw;line-height:1.852cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#eeeeee}
+.x17 .s5-7{top:63.503cqw;left:27.870cqw;width:auto;text-align:left;font-size:2.569cqw;line-height:3.443cqw}
+.x17 .s5-8{top:70.597cqw;left:56.204cqw;font-size:1.899cqw;line-height:2.544cqw;background:linear-gradient(180deg,#fff 30.0%,#cfcfcf 72.6%) 0 0/100% 2.544cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s5-9{top:72.890cqw;left:56.250cqw;font-size:1.483cqw;line-height:1.783cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#eeeeee}
+.x17 .s5-10{top:80.494cqw;left:56.204cqw;font-size:1.997cqw;line-height:2.676cqw;color:#c3c3c3;background:linear-gradient(180deg,#fff 31.9%,#c3c3c3 70.1%) 0 0/100% 2.676cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s5-11{top:82.891cqw;left:56.203cqw;font-size:1.491cqw;line-height:1.792cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#eeeeee}
+.x17 .s5-12{top:90.608cqw;left:56.111cqw;font-size:1.977cqw;line-height:2.649cqw;font-family:X17R,MiSans-Regular,sans-serif}
+.x17 .s5-13{top:93.031cqw;left:56.250cqw;font-size:1.495cqw;line-height:1.866cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#eeeeee}
+.x17 .s5-14{top:105.842cqw;left:66.389cqw;font-size:2.546cqw;line-height:3.412cqw}
+.x17 .s5-15{top:107.842cqw;left:24.306cqw;font-size:2.552cqw;line-height:3.129cqw}
+.x17 .s5-16{top:109.836cqw;left:61.667cqw;font-size:1.477cqw;line-height:1.980cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#eeeeee}
+.x17 .s5-17{top:116.054cqw;left:24.213cqw;font-size:1.482cqw;line-height:1.761cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#eeeeee}
+.x17 .b6{height:131.481cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-06.webp?v=1792721768)}
+.x17 .s6-1{top:3.166cqw;font-size:4.564cqw;line-height:6.117cqw}
+.x17 .s6-2{top:21.076cqw;left:28.424cqw;font-size:1.840cqw;line-height:2.406cqw}
+.x17 .s6-3{top:37.780cqw;left:73.422cqw;font-size:1.773cqw;line-height:2.412cqw;font-family:X17D,MiSans-Demibold,sans-serif}
+.x17 .s6-4{top:21.235cqw;left:73.443cqw;font-size:1.761cqw;line-height:2.415cqw;font-family:X17D,MiSans-Demibold,sans-serif}
+.x17 .s6-5{top:38.036cqw;left:88.667cqw;font-size:1.828cqw;line-height:2.312cqw}
+.x17 .s6-6{top:21.245cqw;left:51.807cqw;font-size:1.841cqw;line-height:2.406cqw}
+.x17 .s6-7{top:37.953cqw;left:28.609cqw;font-size:1.796cqw;line-height:2.404cqw}
+.x17 .s6-8{top:38.141cqw;left:12.342cqw;font-size:1.835cqw;line-height:2.348cqw}
+.x17 .b7{height:150.926cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-07.webp)}
+.x17 .s7-1{top:4.403cqw;left:15.463cqw;font-size:4.532cqw;line-height:6.073cqw;color:#151731;background:linear-gradient(180deg,#424a9c 29.6%,#151731 69.3%) 0 0/100% 6.073cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s7-2{top:9.834cqw;left:15.556cqw;font-size:4.563cqw;line-height:6.115cqw}
+.x17 .s7-3{top:18.480cqw;left:4.167cqw;font-size:2.720cqw;line-height:3.311cqw}
+.x17 .b8{height:69.444cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-08.webp?v=1792721768)}
+.x17 .s8-1{top:4.197cqw;font-size:3.848cqw;line-height:5.156cqw}
+.x17 .b9{height:120.370cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-09.webp)}
+.x17 .s9-1{top:4.430cqw;left:15.556cqw;font-size:4.595cqw;line-height:6.157cqw;color:#1d2042;background:none;-webkit-text-fill-color:currentColor}
+.x17 .s9-2{top:10.001cqw;left:15.463cqw;font-size:4.580cqw;line-height:6.137cqw}
+.x17 .s9-3{top:18.589cqw;left:4.074cqw;font-size:2.728cqw;line-height:3.318cqw}
+.x17 .s9-4{top:103.010cqw;left:79.815cqw;font-size:3.920cqw;line-height:5.253cqw;color:#d2d2d3}
+.x17 .s9-5{top:102.802cqw;left:41.759cqw;font-size:4.029cqw;line-height:5.399cqw;font-family:X17R,MiSans-Regular,sans-serif}
+.x17 .s9-6{top:103.061cqw;left:9.352cqw;font-size:3.871cqw;line-height:5.187cqw;color:#d6d6d6}
+.x17 .s9-7{top:107.957cqw;left:69.537cqw;font-size:3.001cqw;line-height:4.021cqw}
+.x17 .s9-8{top:108.037cqw;left:36.667cqw;font-size:3.000cqw;line-height:4.020cqw}
+.x17 .s9-9{top:107.927cqw;left:6.296cqw;font-size:3.029cqw;line-height:4.059cqw}
+.x17 .b10{height:74.074cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-010.webp)}
+.x17 .b11{height:138.704cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-011.webp)}
+.x17 .s11-1{top:4.457cqw;left:15.556cqw;font-size:4.569cqw;line-height:6.123cqw;color:#0e0f20;background:linear-gradient(180deg,#3b428c 32.8%,#0e0f20 83.9%) 0 0/100% 6.123cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s11-2{top:9.999cqw;left:15.556cqw;font-size:4.582cqw;line-height:6.140cqw}
+.x17 .s11-3{top:18.481cqw;left:4.167cqw;font-size:2.731cqw;line-height:3.328cqw}
+.x17 .s11-4{top:43.445cqw;left:9.507cqw;text-align:center;transform:translateX(-50%);font-size:1.987cqw;line-height:2.414cqw}
+.x17 .s11-5{top:43.520cqw;left:74.414cqw;text-align:center;transform:translateX(-50%);font-size:1.941cqw;line-height:2.222cqw}
+.x17 .s11-6{top:43.388cqw;left:90.597cqw;text-align:center;transform:translateX(-50%);font-size:1.954cqw;line-height:2.257cqw}
+.x17 .s11-7{top:43.579cqw;left:26.324cqw;text-align:center;transform:translateX(-50%);font-size:1.971cqw;line-height:2.311cqw}
+.x17 .s11-8{top:43.621cqw;left:57.802cqw;text-align:center;transform:translateX(-50%);font-size:1.966cqw;line-height:2.418cqw}
+.x17 .s11-9{top:43.572cqw;left:42.035cqw;text-align:center;transform:translateX(-50%);font-size:1.969cqw;line-height:2.299cqw;font-family:X17D,MiSans-Demibold,sans-serif}
+.x17 .b12{height:120.370cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-012.webp)}
+.x17 .s12-1{top:4.414cqw;left:15.556cqw;font-size:4.610cqw;line-height:6.178cqw;color:#151731;background:linear-gradient(180deg,#424a9c 30.5%,#151731 69.4%) 0 0/100% 6.178cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s12-2{top:10.059cqw;left:15.556cqw;font-size:4.701cqw;line-height:6.300cqw}
+.x17 .s12-3{top:18.498cqw;left:4.111cqw;font-size:2.732cqw;line-height:3.336cqw}
+.x17 .b13{height:120.370cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-013.webp)}
+.x17 .s13-1{top:4.433cqw;left:15.463cqw;font-size:4.592cqw;line-height:6.154cqw;color:#0e0f20;background:linear-gradient(180deg,#3b428c 32.8%,#0e0f20 82.6%) 0 0/100% 6.154cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s13-2{top:10.107cqw;left:15.556cqw;font-size:4.480cqw;line-height:6.003cqw}
+.x17 .s13-3{top:18.490cqw;left:4.167cqw;font-size:2.731cqw;line-height:3.334cqw}
+.x17 .b14{height:75.926cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-014.webp)}
+.x17 .s14-1{top:7.900cqw;left:71.852cqw;font-size:3.848cqw;line-height:5.156cqw;color:#171936;background:linear-gradient(180deg,#282d5f 29.6%,#171936 66.9%) 0 0/100% 5.156cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s14-2{top:8.088cqw;left:43.241cqw;font-size:3.758cqw;line-height:5.035cqw;color:#151832;background:linear-gradient(180deg,#272c5d 29.7%,#151832 65.6%) 0 0/100% 5.035cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s14-3{top:8.054cqw;left:13.796cqw;font-size:3.790cqw;line-height:5.079cqw;color:#151832;background:linear-gradient(180deg,#282d60 30.7%,#151832 68.6%) 0 0/100% 5.079cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s14-4{top:12.448cqw;left:71.667cqw;font-size:2.869cqw;line-height:3.844cqw}
+.x17 .s14-5{top:12.416cqw;left:38.519cqw;font-size:2.899cqw;line-height:3.885cqw}
+.x17 .s14-6{top:12.391cqw;left:11.111cqw;font-size:2.923cqw;line-height:3.917cqw}
+.x17 .b15{height:120.370cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-015.webp)}
+.x17 .s15-1{top:4.446cqw;left:15.556cqw;font-size:4.580cqw;line-height:6.136cqw;color:#0e0f20;background:linear-gradient(180deg,#3b428c 32.9%,#0e0f20 83.9%) 0 0/100% 6.136cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s15-2{top:10.022cqw;left:15.463cqw;font-size:4.560cqw;line-height:6.110cqw}
+.x17 .s15-3{top:18.480cqw;left:4.190cqw;font-size:2.743cqw;line-height:3.336cqw}
+.x17 .s15-4{top:89.744cqw;left:9.444cqw;font-size:3.063cqw;line-height:4.105cqw}
+.x17 .s15-5{top:93.573cqw;left:9.259cqw;font-size:1.974cqw;line-height:2.645cqw}
+.x17 .s15-6{top:100.476cqw;left:9.259cqw;font-size:3.452cqw;line-height:4.627cqw}
+.x17 .s15-7{top:104.603cqw;left:9.352cqw;font-size:1.963cqw;line-height:2.631cqw}
+.x17 .b16{height:90.741cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-016.webp)}
+.x17 .s16-1{top:7.961cqw;left:77.963cqw;font-size:1.959cqw;line-height:2.625cqw;font-family:X17R,MiSans-Regular,sans-serif}
+.x17 .s16-2{top:12.492cqw;left:82.472cqw;font-size:1.807cqw;line-height:1.786cqw}
+.x17 .b17{height:90.741cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-017.webp)}
+.x17 .s17-1{top:7.998cqw;left:78.056cqw;font-size:1.922cqw;line-height:2.575cqw}
+.x17 .s17-2{top:12.273cqw;left:82.484cqw;font-size:1.795cqw;line-height:2.242cqw}
+.x17 .b18{height:90.741cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-018.webp)}
+.x17 .s18-1{top:7.946cqw;left:78.056cqw;font-size:1.866cqw;line-height:2.500cqw}
+.x17 .s18-2{top:12.079cqw;left:82.464cqw;font-size:1.824cqw;line-height:2.238cqw}
+.x17 .b19{height:129.630cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-019.webp?v=1792721768)}
+.x17 .s19-1{top:4.656cqw;left:15.463cqw;font-size:4.557cqw;line-height:6.106cqw;color:#eaebfc;background:linear-gradient(180deg,#959df1 32.6%,#eaebfc 83.9%) 0 0/100% 6.106cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s19-2{top:9.864cqw;left:15.556cqw;font-size:4.711cqw;line-height:6.312cqw}
+.x17 .s19-3{top:18.487cqw;left:4.144cqw;font-size:2.730cqw;line-height:3.322cqw}
+.x17 .b20{height:92.593cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-020.webp)}
+.x17 .b21{height:110.185cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-021.webp)}
+.x17 .s21-1{top:4.687cqw;left:15.556cqw;font-size:4.369cqw;line-height:5.476cqw;color:#e5e7fc;background:linear-gradient(180deg,#8b94f0 31.4%,#e5e7fc 84.7%) 0 0/100% 5.476cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s21-2{top:15.442cqw;left:15.556cqw;font-size:4.425cqw;line-height:5.929cqw}
+.x17 .s21-3{top:24.235cqw;left:4.120cqw;font-size:2.730cqw;line-height:3.334cqw}
+.x17 .s21-4{top:56.570cqw;left:10.556cqw;font-size:3.264cqw;line-height:4.373cqw}
+.x17 .s21-5{top:60.411cqw;left:10.463cqw;font-size:2.278cqw;line-height:3.053cqw}
+.x17 .s21-6{top:65.796cqw;left:10.556cqw;font-size:3.140cqw;line-height:4.208cqw}
+.x17 .s21-7{top:69.385cqw;left:10.463cqw;font-size:2.259cqw;line-height:3.027cqw}
+.x17 .s21-8{top:74.919cqw;left:10.556cqw;font-size:3.206cqw;line-height:4.296cqw}
+.x17 .s21-9{top:78.826cqw;left:10.463cqw;font-size:2.193cqw;line-height:2.939cqw;font-family:X17D,MiSans-Demibold,sans-serif}
+.x17 .b22{height:83.333cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-022.webp)}
+.x17 .s22-1{top:4.481cqw;left:15.556cqw;font-size:4.547cqw;line-height:6.093cqw;color:#eaebfc;background:linear-gradient(180deg,#949cf1 32.5%,#eaebfc 83.9%) 0 0/100% 6.093cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s22-2{top:9.868cqw;left:15.556cqw;font-size:4.618cqw;line-height:6.189cqw}
+.x17 .s22-3{top:18.573cqw;left:4.143cqw;font-size:2.742cqw;line-height:3.339cqw}
+.x17 .b23{height:111.111cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-023.webp)}
+.x17 .s23-1{top:4.413cqw;left:15.463cqw;font-size:4.611cqw;line-height:6.180cqw;color:#13152d;background:linear-gradient(180deg,#424a9c 30.5%,#13152d 69.4%) 0 0/100% 6.180cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s23-2{top:10.107cqw;left:15.556cqw;font-size:4.655cqw;line-height:6.238cqw}
+.x17 .s23-3{top:18.489cqw;left:4.097cqw;font-size:2.744cqw;line-height:3.350cqw}
+.x17 .s23-4{top:49.404cqw;left:31.111cqw;font-size:5.501cqw;line-height:7.371cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s23-5{top:58.182cqw;left:31.481cqw;font-size:2.963cqw;line-height:3.970cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s23-6{top:62.167cqw;left:31.481cqw;font-size:2.167cqw;line-height:2.904cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#727272}
+.x17 .s23-7{top:68.557cqw;left:31.481cqw;font-size:3.047cqw;line-height:4.083cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s23-8{top:72.553cqw;left:31.481cqw;font-size:2.152cqw;line-height:2.884cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#727272}
+.x17 .s23-9{top:79.275cqw;left:31.481cqw;font-size:2.980cqw;line-height:3.994cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
+.x17 .s23-10{top:83.277cqw;left:31.481cqw;font-size:2.168cqw;line-height:2.905cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#727272}
+.x17 .s23-11{top:89.981cqw;left:31.389cqw;font-size:3.014cqw;line-height:4.038cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s23-12{top:93.846cqw;left:31.481cqw;font-size:2.155cqw;line-height:2.888cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#727272}
+.x17 .s23-13{top:100.330cqw;left:31.389cqw;font-size:3.057cqw;line-height:4.096cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s23-14{top:104.393cqw;left:31.481cqw;font-size:2.164cqw;line-height:2.899cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#727272}
+.x17 .b24{height:143.426cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-024.webp?v=1792721768)}
+.x17 .s24-1{top:4.518cqw;left:15.463cqw;font-size:4.599cqw;line-height:6.163cqw;color:#0e1021;background:linear-gradient(180deg,#3d4592 26.0%,#0e1021 78.7%) 0 0/100% 6.163cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s24-2{top:9.999cqw;left:15.463cqw;font-size:4.583cqw;line-height:6.141cqw}
+.x17 .s24-3{top:18.498cqw;left:4.167cqw;font-size:2.740cqw;line-height:3.309cqw}
+.x17 .b25{height:115.741cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-025.webp)}
+.x17 .s25-1{top:4.439cqw;left:15.463cqw;font-size:4.587cqw;line-height:6.146cqw;color:#0e1021;background:linear-gradient(180deg,#3b428c 32.7%,#0e1021 82.6%) 0 0/100% 6.146cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s25-2{top:10.012cqw;left:15.463cqw;font-size:4.658cqw;line-height:6.242cqw}
+.x17 .s25-3{top:18.491cqw;left:4.189cqw;font-size:2.752cqw;line-height:3.339cqw}
+.x17 .b26{height:134.259cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-026.webp)}
+.x17 .s26-1{top:4.537cqw;left:15.463cqw;width:auto;text-align:left;font-size:4.581cqw;line-height:6.139cqw;color:#0e0f20;background:linear-gradient(180deg,#394087 32.4%,#0e0f20 81.4%) 0 0/100% 6.139cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s26-2{top:10.006cqw;left:15.556cqw;width:auto;text-align:left;font-size:4.575cqw;line-height:6.131cqw}
+.x17 .s26-3{top:18.676cqw;left:4.144cqw;width:auto;text-align:left;font-size:2.748cqw;line-height:3.332cqw}
+.x17 .s26-4{top:112.542cqw;left:63.426cqw;font-size:4.189cqw;line-height:5.613cqw}
+.x17 .s26-5{top:112.782cqw;left:15.093cqw;font-size:4.225cqw;line-height:5.661cqw}
+.x17 .s26-6{top:117.917cqw;left:63.426cqw;font-size:2.511cqw;line-height:3.365cqw}
+.x17 .s26-7{top:117.912cqw;left:15.093cqw;font-size:2.516cqw;line-height:3.370cqw}
+.x17 .s26-8{top:125.731cqw;left:0;width:100%;transform:none;font-size:2.206cqw;line-height:2.780cqw}
+.x17 .b27{height:107.407cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-027.webp)}
+.x17 .s27-1{top:4.440cqw;left:15.556cqw;font-size:4.585cqw;line-height:6.144cqw;color:#0e0f20;background:linear-gradient(180deg,#3b428c 32.9%,#0e0f20 83.9%) 0 0/100% 6.144cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s27-2{top:9.969cqw;left:15.463cqw;font-size:4.611cqw;line-height:6.179cqw}
+.x17 .s27-3{top:18.489cqw;left:4.167cqw;font-size:2.759cqw;line-height:3.337cqw}
+.x17 .s27-4{top:94.523cqw;left:73.056cqw;font-size:3.273cqw;line-height:4.386cqw;color:#aab4ff;background:linear-gradient(180deg,#dce0ff 30.3%,#aab4ff 68.7%) 0 0/100% 4.386cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s27-5{top:94.474cqw;left:15.000cqw;font-size:3.231cqw;line-height:4.330cqw;color:#9faaff;background:linear-gradient(180deg,#dce0ff 29.7%,#9faaff 68.6%) 0 0/100% 4.330cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s27-6{top:94.551cqw;left:44.537cqw;font-size:3.246cqw;line-height:4.350cqw;color:#9ca7ff;background:linear-gradient(180deg,#dce0ff 29.9%,#9ca7ff 68.6%) 0 0/100% 4.350cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s27-7{top:98.505cqw;left:75.741cqw;font-size:2.517cqw;line-height:3.373cqw}
+.x17 .s27-8{top:98.432cqw;left:47.130cqw;font-size:2.461cqw;line-height:3.297cqw}
+.x17 .s27-9{top:98.434cqw;left:18.333cqw;font-size:2.459cqw;line-height:3.294cqw}
+.x17 .b28{height:111.111cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-028.webp)}
+.x17 .s28-1{top:4.447cqw;left:15.556cqw;font-size:4.579cqw;line-height:6.135cqw;color:#eaebfc;background:linear-gradient(180deg,#98a0f2 32.9%,#eaebfc 83.9%) 0 0/100% 6.135cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s28-2{top:10.017cqw;left:15.463cqw;font-size:4.566cqw;line-height:6.118cqw}
+.x17 .s28-4{top:18.477cqw;left:4.093cqw;font-size:2.763cqw;line-height:3.360cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
+.x17 .s28-5{top:63.060cqw;left:11.389cqw;font-size:3.784cqw;line-height:5.070cqw;font-family:X17R,MiSans-Regular,sans-serif}
+.x17 .s28-6{top:50.584cqw;left:11.296cqw;font-size:3.408cqw;line-height:4.568cqw}
+.x17 .s28-7{top:67.713cqw;left:11.389cqw;font-size:2.617cqw;line-height:3.506cqw}
+.x17 .s28-8{top:55.324cqw;left:11.389cqw;font-size:2.599cqw;line-height:3.483cqw}
+.x17 .s28-9{top:102.508cqw;left:4.074cqw;font-size:2.195cqw;line-height:2.942cqw}
+.x17 .b29{height:92.593cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-029.webp)}
+.x17 .s29-1{top:4.424cqw;left:15.556cqw;font-size:4.614cqw;line-height:6.183cqw;color:#13152d;background:linear-gradient(180deg,#424a9c 30.4%,#13152d 69.4%) 0 0/100% 6.183cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s29-2{top:10.171cqw;left:15.463cqw;font-size:4.595cqw;line-height:6.156cqw}
+.x17 .s29-3{top:18.670cqw;left:4.166cqw;font-size:2.743cqw;line-height:3.344cqw}
+.x17 .s29-4{top:82.951cqw;left:4.907cqw;font-size:2.214cqw;line-height:2.967cqw}
+.x17 .b30{height:152.778cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-030.webp)}
+.x17 .s30-1{top:3.128cqw;left:15.370cqw;font-size:4.626cqw;line-height:5.575cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#0f1125;background:linear-gradient(180deg,#000 29.7%,#0f1125 84.7%) 0 0/100% 5.575cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s30-4{top:17.547cqw;left:4.018cqw;font-size:2.727cqw;line-height:3.342cqw}
+.x17 .s30-5{top:95.961cqw;left:36.759cqw;font-size:2.010cqw;line-height:2.836cqw}
+.x17 .s30-6{top:95.793cqw;left:4.167cqw;font-size:1.977cqw;line-height:2.649cqw}
+.x17 .s30-7{top:96.337cqw;left:68.611cqw;font-size:1.999cqw;line-height:2.679cqw}
+.x17 .s30-8{top:123.327cqw;left:4.074cqw;font-size:2.024cqw;line-height:2.750cqw}
+.x17 .s30-9{top:123.204cqw;left:36.759cqw;font-size:1.973cqw;line-height:2.644cqw;font-family:X17D,MiSans-Demibold,sans-serif}
+.x17 .s30-10{top:123.553cqw;left:68.565cqw;font-size:1.990cqw;line-height:2.678cqw}
+.x17 .b31{height:101.852cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-031.webp?v=1792721768)}
+.x17 .s31-1{top:4.979cqw;left:13.519cqw;font-size:3.368cqw;line-height:4.513cqw;color:#1a1d3e;background:linear-gradient(180deg,#3d4491 33.0%,#1a1d3e 85.0%) 0 0/100% 4.513cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s31-2{top:9.708cqw;left:13.519cqw;font-size:3.449cqw;line-height:4.622cqw}
+.x17 .s31-3{top:16.088cqw;left:5.278cqw;font-size:2.736cqw;line-height:3.335cqw}
+.x17 .b32{height:100.000cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-032.webp)}
+.x17 .s32-1{top:10.256cqw;left:75.186cqw;text-align:center;transform:translateX(-50%);font-size:3.452cqw;line-height:4.447cqw}
+.x17 .s32-2{top:11.004cqw;left:25.881cqw;text-align:center;transform:translateX(-50%);font-size:3.430cqw;line-height:4.078cqw}
+.x17 .s32-3{top:20.705cqw;left:25.275cqw;text-align:center;transform:translateX(-50%);font-size:2.700cqw;line-height:3.289cqw}
+.x17 .s32-4{top:20.614cqw;left:75.197cqw;text-align:center;transform:translateX(-50%);font-size:2.761cqw;line-height:3.356cqw}
+.x17 .b33{height:184.259cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-033.webp?v=1792721768)}
+.x17 .s33-1{top:6.815cqw;left:14.491cqw;font-size:3.456cqw;line-height:4.436cqw}
+.x17 .s33-2{top:18.146cqw;left:5.185cqw;font-size:2.722cqw;line-height:3.296cqw}
+.x17 .s33-3{top:86.746cqw;left:75.157cqw;text-align:center;transform:translateX(-50%);font-size:3.421cqw;line-height:4.386cqw}
+.x17 .s33-4{top:86.802cqw;left:25.988cqw;text-align:center;transform:translateX(-50%);font-size:3.448cqw;line-height:4.494cqw}
+.x17 .s33-5{top:100.889cqw;left:26.022cqw;text-align:center;transform:translateX(-50%);font-size:2.749cqw;line-height:3.369cqw}
+.x17 .s33-6{top:100.921cqw;left:75.144cqw;text-align:center;transform:translateX(-50%);font-size:2.726cqw;line-height:3.300cqw}
+.x17 .s33-7{top:174.563cqw;left:74.166cqw;text-align:center;transform:translateX(-50%);font-size:1.818cqw;line-height:2.782cqw;color:#eeeeee}
+.x17 .b34{height:88.889cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-034.webp)}
+.x17 .s34-1{top:5.364cqw;left:14.444cqw;font-size:3.533cqw;line-height:4.525cqw}
+.x17 .s34-2{top:16.953cqw;left:5.184cqw;font-size:2.730cqw;line-height:3.264cqw}
+.x17 .s34-3{top:31.269cqw;left:26.667cqw;font-size:2.390cqw;line-height:2.656cqw}
+.x17 .s34-4{top:33.653cqw;left:78.379cqw;font-size:2.383cqw;line-height:2.704cqw}
+.x17 .s34-5{top:51.189cqw;left:16.806cqw;font-size:2.491cqw;line-height:2.611cqw}
+.x17 .s34-7{top:56.919cqw;left:74.630cqw;font-size:2.491cqw;line-height:3.338cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s34-8{top:59.354cqw;left:74.630cqw;font-size:2.464cqw;line-height:3.303cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .b35{height:100.000cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-035.webp)}
+.x17 .s35-1{top:10.552cqw;left:75.133cqw;text-align:center;transform:translateX(-50%);font-size:3.454cqw;line-height:4.429cqw}
+.x17 .s35-2{top:10.366cqw;left:25.969cqw;text-align:center;transform:translateX(-50%);font-size:3.416cqw;line-height:4.444cqw}
+.x17 .s35-3{top:24.600cqw;left:26.059cqw;text-align:center;transform:translateX(-50%);font-size:2.738cqw;line-height:3.340cqw}
+.x17 .s35-4{top:24.773cqw;left:75.215cqw;text-align:center;transform:translateX(-50%);font-size:2.727cqw;line-height:3.323cqw}
+.x17 .b36{height:111.111cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-036.webp)}
+.x17 .s36-1{top:4.740cqw;font-size:4.596cqw;line-height:5.547cqw}
+.x17 .s36-2{top:28.509cqw;left:6.528cqw;font-size:3.455cqw;line-height:4.435cqw}
+.x17 .s36-3{top:42.897cqw;left:5.833cqw;font-size:2.105cqw;line-height:2.784cqw}
+.x17 .s36-4{top:64.616cqw;left:52.870cqw;font-size:3.421cqw;line-height:4.450cqw}
+.x17 .s36-5{top:104.726cqw;left:52.037cqw;font-size:2.199cqw;line-height:2.946cqw}
+.x17 .b37{height:148.148cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-037.webp)}
+.x17 .s37-1{top:2.549cqw;left:6.513cqw;font-size:3.445cqw;line-height:4.159cqw}
+.x17 .s37-2{top:42.155cqw;left:5.741cqw;font-size:2.090cqw;line-height:2.801cqw}
+.x17 .s37-3{top:50.358cqw;left:52.809cqw;font-size:3.399cqw;line-height:4.108cqw}
+.x17 .s37-4{top:90.945cqw;left:52.037cqw;font-size:2.096cqw;line-height:2.808cqw}
+.x17 .s37-5{top:99.254cqw;left:6.574cqw;font-size:3.452cqw;line-height:4.431cqw}
+.x17 .s37-6{top:137.874cqw;left:5.741cqw;font-size:2.199cqw;line-height:2.946cqw}
+.x17 .b38{height:125.000cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-038.webp?v=1792721768)}
+.x17 .s38-1{top:3.855cqw;font-size:4.612cqw;line-height:5.452cqw}
+.x17 .s38-2{top:19.129cqw;left:7.315cqw;font-size:2.855cqw;line-height:3.826cqw}
+.x17 .s38-3{top:19.299cqw;left:55.093cqw;font-size:2.781cqw;line-height:3.727cqw}
+.x17 .s38-4{top:56.268cqw;left:80.370cqw;font-size:2.406cqw;line-height:3.224cqw}
+.x17 .s38-5{top:56.117cqw;left:8.796cqw;font-size:2.373cqw;line-height:3.180cqw}
+.x17 .s38-6{top:56.342cqw;left:35.833cqw;font-size:2.424cqw;line-height:3.247cqw}
+.x17 .s38-7{top:64.575cqw;left:10.185cqw;font-size:2.783cqw;line-height:3.730cqw}
+.x17 .s38-8{top:72.437cqw;left:88.241cqw;font-size:1.910cqw;line-height:2.559cqw}
+.x17 .s38-9{top:72.450cqw;left:45.370cqw;font-size:1.898cqw;line-height:2.543cqw}
+.x17 .s38-10{top:72.425cqw;left:53.796cqw;font-size:1.922cqw;line-height:2.575cqw}
+.x17 .s38-11{top:72.458cqw;left:77.222cqw;font-size:1.890cqw;line-height:2.532cqw}
+.x17 .s38-12{top:72.458cqw;left:66.481cqw;font-size:1.890cqw;line-height:2.533cqw}
+.x17 .s38-13{top:80.841cqw;left:43.056cqw;font-size:2.900cqw;line-height:3.886cqw}
+.x17 .s38-17{top:101.780cqw;left:16.759cqw;font-size:2.808cqw;line-height:3.764cqw}
+.x17 .s38-18{top:107.484cqw;left:66.296cqw;font-size:2.923cqw;line-height:3.917cqw}
+.x17 .s38-19{top:106.839cqw;left:35.093cqw;font-size:0.805cqw;line-height:1.079cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#00ebef}
+.x17 .b39{height:114.815cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-039.webp?v=1792721768)}
+.x17 .s39-1{top:4.500cqw;left:15.463cqw;font-size:4.617cqw;line-height:6.186cqw;color:#dfe1fb;background:linear-gradient(180deg,#8891f0 29.3%,#dfe1fb 69.2%) 0 0/100% 6.186cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s39-2{top:10.002cqw;left:15.463cqw;font-size:4.579cqw;line-height:6.136cqw}
+.x17 .s39-3{top:18.659cqw;left:4.129cqw;font-size:2.734cqw;line-height:3.325cqw}
+.x17 .b40{height:129.630cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-040.webp)}
+.x17 .s40-1{top:4.618cqw;left:15.463cqw;font-size:4.593cqw;line-height:6.154cqw;color:#eaebfc;background:linear-gradient(180deg,#9199f1 33.0%,#eaebfc 83.9%) 0 0/100% 6.154cqw repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x17 .s40-2{top:10.205cqw;left:15.463cqw;font-size:4.650cqw;line-height:6.231cqw}
+.x17 .s40-3{top:18.840cqw;left:4.074cqw;font-size:2.740cqw;line-height:3.347cqw}
+.x17 .s40-4{top:50.102cqw;left:19.815cqw;font-size:2.194cqw;line-height:2.940cqw}
+.x17 .s40-5{top:50.100cqw;left:64.537cqw;font-size:2.108cqw;line-height:2.824cqw;font-family:X17D,MiSans-Demibold,sans-serif}
+.x17 .s40-6{top:81.024cqw;left:15.556cqw;font-size:2.109cqw;line-height:2.827cqw}
+.x17 .s40-7{top:83.642cqw;left:15.463cqw;font-size:4.200cqw;line-height:5.628cqw}
+.x17 .s40-8{top:52.354cqw;left:64.722cqw;text-align:left;transform:none;font-size:5.513cqw;line-height:7.388cqw}
+.x17 .s40-9{top:52.541cqw;left:19.444cqw;font-size:5.511cqw;line-height:7.385cqw}
+.x17 .s40-10{top:59.093cqw;left:19.722cqw;font-size:2.713cqw;line-height:3.636cqw}
+.x17 .s40-11{top:59.278cqw;left:64.630cqw;font-size:2.713cqw;line-height:3.636cqw}
+.x17 .s40-12{top:89.648cqw;left:61.759cqw;font-size:2.713cqw;line-height:3.636cqw}
+.x17 .s40-13{top:80.693cqw;left:61.852cqw;font-size:2.160cqw;line-height:2.894cqw}
+.x17 .s40-14{top:110.659cqw;left:63.889cqw;font-size:2.104cqw;line-height:2.819cqw;font-family:X17D,MiSans-Demibold,sans-serif}
+.x17 .s40-15{top:110.683cqw;left:15.833cqw;font-size:2.170cqw;line-height:2.907cqw}
+.x17 .s40-16{top:83.166cqw;left:61.574cqw;font-size:5.555cqw;line-height:7.444cqw}
+.x17 .s40-17{top:113.304cqw;left:15.648cqw;text-align:left;transform:none;font-size:4.786cqw;line-height:6.413cqw}
+.x17 .s40-18{top:113.157cqw;left:63.519cqw;font-size:5.570cqw;line-height:7.464cqw}
+.x17 .s40-19{top:90.204cqw;left:15.556cqw;font-size:2.713cqw;line-height:3.636cqw}
+.x17 .s40-20{top:119.648cqw;left:15.741cqw;font-size:2.713cqw;line-height:3.636cqw}
+.x17 .s40-21{top:119.648cqw;left:63.704cqw;font-size:2.713cqw;line-height:3.636cqw}
+.x17 .s1-1{top:5.869cqw;left:13.181cqw;width:auto;text-align:left;transform:none;font-size:6.545cqw;line-height:7.855cqw;font-family:BatmanForeverAlternate,X17D,sans-serif;color:#fff}
+}

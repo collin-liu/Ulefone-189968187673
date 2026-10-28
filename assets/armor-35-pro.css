@@ -1,3 +1,5 @@
+#speccontent{display:none}
+.gesture{cursor:pointer}
 /* Ulefone Armor 35 Pro — product page. PC 设计稿 2560px / 移动端 1080px，尺寸用 cqw（相对 #featurescontent 宽度）等比缩放，避免 vw 含滚动条宽度导致文字偏移 */
 #featurescontent.a35{position:relative;width:100%;overflow:hidden;container-type:inline-size}
 .a35 .notes.container{margin-top:2vw;margin-bottom:2vw}

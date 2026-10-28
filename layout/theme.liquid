@@ -60,6 +60,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   {% endstyle %}
 
 {{ 'styles.css' | asset_url | stylesheet_tag: preload: true }}
+{%- comment -%}
+  首页 6 个 will-image-text 模块共用的样式只引入一次（原先每个模块各输出一个 <link>，浏览器里同一套规则重复 6 份，
+  每次样式重算都要多匹配约 800 条规则）。约 5KB(gzip)，与 styles.css 并行下载，不会拖慢首屏。
+{%- endcomment -%}
+{%- if template.name == 'index' -%}
+  {{ 'will-image-text.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 
 {% if template.name == 'product'
    or request.path contains '/apps/pagefly'

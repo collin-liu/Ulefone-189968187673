@@ -1,0 +1,255 @@
+{%- comment -%}
+  Thermal Application Guide — shared layout for the 8 /pages/thermal-camera-applications-* articles.
+
+  The article text stays in the page body (Shopify admin). This section cleans the legacy markup at render time:
+    • drops the old hard-coded sidebar (everything up to <div class="col-md-9">)
+    • drops the old "*Products with Thermal Imaging" list (replaced by the shared, collection-driven list)
+    • lifts the first <h1> and the intro <p> after it into the hero
+    • removes <hr> separators, lazy-loads images and YouTube iframes
+    • re-balances <div> tags so broken legacy HTML can never break the page layout
+  Performance: no JS, CSS inlined (~7 KB, ~2 KB gzipped) and scoped to #tg-{{ section.id }}.
+{%- endcomment -%}
+{%- liquid
+  assign sid = 'tg-' | append: section.id
+  assign body = page.content
+
+  if body contains '<div class="col-md-9">'
+    assign body = body | split: '<div class="col-md-9">' | last
+  endif
+
+  if body contains '*Products with Thermal Imaging'
+    assign body = body | split: '*Products with Thermal Imaging' | first
+    assign pieces = body | split: '<div'
+    if pieces.size > 1
+      assign body = ''
+      for pc in pieces
+        if forloop.last
+          break
+        endif
+        if forloop.first
+          assign body = pc
+        else
+          assign body = body | append: '<div' | append: pc
+        endif
+      endfor
+    endif
+  endif
+
+  assign h1_text = ''
+  assign intro_text = ''
+  if body contains '</h1>'
+    assign h1_inner = body | split: '</h1>' | first | split: '<h1' | last
+    assign h1_open = h1_inner | split: '>' | first
+    assign h1_text = h1_inner | remove_first: h1_open | remove_first: '>' | strip_html | strip
+    assign h1_full = '<h1' | append: h1_inner | append: '</h1>'
+    assign after_h1 = body | split: h1_full | last
+    assign body = body | remove_first: h1_full
+
+    assign intro_seg = after_h1 | split: '</p>' | first
+    if intro_seg contains '<p'
+      unless intro_seg contains '<div' or intro_seg contains '<h2' or intro_seg.size > 1500
+        assign intro_tail = intro_seg | split: '<p' | last
+        assign intro_full = '<p' | append: intro_tail | append: '</p>'
+        assign intro_text = intro_full | strip_html | strip
+        assign body = body | remove_first: intro_full
+      endunless
+    endif
+  endif
+  if h1_text == blank
+    assign h1_text = page.title
+  endif
+
+  assign body = body | remove: '<hr>' | remove: '<hr />' | replace: '<iframe ', '<iframe loading="lazy" ' | replace: '<img ', '<img loading="lazy" decoding="async" '
+
+  assign opens = body | append: '~' | split: '<div' | size | minus: 1
+  assign closes = body | append: '~' | split: '</div>' | size | minus: 1
+  assign pre = ''
+  for i in (1..closes)
+    assign pre = pre | append: '<div>'
+  endfor
+  assign post = ''
+  for i in (1..opens)
+    assign post = post | append: '</div>'
+  endfor
+
+  assign current = 0
+  for block in section.blocks
+    if block.settings.url contains page.handle
+      assign current = forloop.index
+      assign current_title = block.settings.title
+    endif
+  endfor
+-%}
+<style>
+@font-face{font-family:"tg-quotes";src:local("Arial"),local("Helvetica Neue"),local("Helvetica"),local("Roboto");unicode-range:U+2018-201F,U+2032-2033}
+#{{ sid }} .tg-body,#{{ sid }} .tg-hero{font-family:"tg-quotes",MiSans-Regular,sans-serif}
+#{{ sid }}{--ta-accent:#ffd100;--ta-ink:#111;--ta-muted:#5b5b5b;--ta-line:#e8e8e8;color:var(--ta-ink)}
+#{{ sid }} *{box-sizing:border-box}
+#{{ sid }} .tg-hero{background:#0e0e0f;color:#fff;text-align:center;padding:clamp(48px,7vw,96px) 20px clamp(44px,6vw,80px)}
+#{{ sid }} .tg-hero__in{max-width:860px;margin:0 auto}
+#{{ sid }} .tg-crumbs{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px;color:#8a8a8a}
+#{{ sid }} .tg-crumbs a{color:var(--ta-accent);text-decoration:none}
+#{{ sid }} .tg-crumbs a:hover{text-decoration:underline}
+#{{ sid }} .tg-crumbs span{margin:0 8px;color:#5c5c5c}
+#{{ sid }} .tg-hero h1{font-size:clamp(30px,3.8vw,50px);line-height:1.14;font-weight:600;margin:0 0 22px;color:#fff;letter-spacing:-.01em}
+#{{ sid }} .tg-hero p{font-size:clamp(16px,1.2vw,18px);line-height:1.7;color:#bdbdbd;margin:0}
+#{{ sid }} .tg-hero__bar{width:56px;height:3px;background:var(--ta-accent);margin:32px auto 0;border:0}
+#{{ sid }} .tg-wrap{max-width:1200px;margin:0 auto;padding:clamp(48px,6vw,88px) 24px clamp(56px,7vw,96px)}
+#{{ sid }} .tg-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:start}
+#{{ sid }} .tg-nav{position:sticky;top:110px}
+#{{ sid }} .tg-nav h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ta-muted);font-weight:600;margin:0 0 14px;text-align:left}
+#{{ sid }} .tg-nav ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--ta-line)}
+#{{ sid }} .tg-nav li{margin:0;padding:0}
+#{{ sid }} .tg-nav a{display:block;padding:9px 0 9px 18px;margin-left:-2px;border-left:2px solid transparent;font-size:15px;line-height:1.35;color:var(--ta-muted);text-decoration:none;transition:color .2s,border-color .2s}
+#{{ sid }} .tg-nav a:hover{color:var(--ta-ink)}
+#{{ sid }} .tg-nav a[aria-current]{color:var(--ta-ink);font-weight:600;border-left-color:var(--ta-accent)}
+#{{ sid }} .tg-article{max-width:780px;min-width:0}
+#{{ sid }} .tg-body{font-size:17px;line-height:1.75;color:#2b2b2b}
+#{{ sid }} .tg-body div{display:block!important;float:none!important;width:auto!important;max-width:100%!important;margin:0!important;padding:0!important;opacity:1!important;font-size:inherit!important}
+#{{ sid }} .tg-body p{font-size:17px!important;line-height:1.75!important;text-align:left!important;margin:0 0 20px!important;color:#2b2b2b}
+#{{ sid }} .tg-body h2{font-size:clamp(24px,2.2vw,30px)!important;line-height:1.25;font-weight:600;text-align:left!important;margin:56px 0 18px!important;padding-top:40px;border-top:1px solid var(--ta-line);color:var(--ta-ink)}
+#{{ sid }} .tg-body h2:first-of-type{margin-top:0!important;padding-top:0;border-top:0}
+#{{ sid }} .tg-body h3{font-size:20px!important;line-height:1.35;font-weight:600;text-align:left!important;margin:36px 0 12px!important;color:var(--ta-ink)}
+#{{ sid }} .tg-body h3::before{content:"";display:inline-block;width:14px;height:3px;background:var(--ta-accent);vertical-align:middle;margin:0 10px 3px 0}
+#{{ sid }} .tg-body ul,#{{ sid }} .tg-body ol{margin:0 0 20px 1.2em!important;padding:0!important}
+#{{ sid }} .tg-body li{font-size:17px;line-height:1.7;margin:0 0 8px;text-align:left!important}
+#{{ sid }} .tg-body a{color:var(--ta-ink);text-decoration:underline;text-decoration-color:var(--ta-accent);text-decoration-thickness:2px;text-underline-offset:3px}
+#{{ sid }} .tg-body img{display:block;width:auto!important;height:auto!important;max-width:100%!important;border-radius:10px;margin:28px auto!important}
+#{{ sid }} .tg-body iframe{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;border:0;border-radius:12px;margin:8px 0 28px!important;background:#111}
+#{{ sid }} .tg-body .row:has(> [class*="col-md-4"]){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding:24px!important;margin:8px 0 28px!important;border-radius:12px;background:#f6f6f6!important}
+#{{ sid }} .tg-body [class*="col-md-4"] img{margin:0 auto 10px!important}
+#{{ sid }} .tg-body [class*="col-md-4"] p{text-align:center!important;font-size:14px!important;line-height:1.45!important;margin:0!important;color:var(--ta-muted)}
+#{{ sid }} .tg-body blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:3px solid var(--ta-accent);color:var(--ta-muted)}
+#{{ sid }} .tg-body input[type=hidden],#{{ sid }} .tg-body #authenticationPopup{display:none!important}
+#{{ sid }} .tg-pager{display:flex;justify-content:space-between;gap:16px;margin:56px 0 0;padding:28px 0 0;border-top:1px solid var(--ta-line)}
+#{{ sid }} .tg-pager a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ta-ink);max-width:48%}
+#{{ sid }} .tg-pager a small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ta-muted)}
+#{{ sid }} .tg-pager a strong{font-size:18px;font-weight:600;padding-bottom:3px;border-bottom:2px solid var(--ta-accent);align-self:flex-start}
+#{{ sid }} .tg-pager .tg-next{margin-left:auto;text-align:right}
+#{{ sid }} .tg-pager .tg-next strong{align-self:flex-end}
+#{{ sid }} .ta-products{margin:clamp(56px,6vw,88px) 0 0;padding:32px 36px;border:1px solid var(--ta-line);border-radius:14px;background:#fafafa;display:flex;gap:16px 40px;align-items:flex-start}
+#{{ sid }} .ta-products h3{flex:0 0 auto;font-size:17px;line-height:1.3;color:var(--ta-ink);font-weight:600;margin:7px 0 0}
+#{{ sid }} .ta-products .ta-list p{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+#{{ sid }} .ta-products .ta-list a{display:inline-block;font-size:14px;line-height:1;padding:10px 16px;border:1px solid #d6d6d6;border-radius:999px;color:var(--ta-ink);text-decoration:none;background:#fff;transition:border-color .2s,background .2s}
+#{{ sid }} .ta-products .ta-list a:hover{border-color:var(--ta-ink);background:var(--ta-accent)}
+@media (max-width:899px){
+#{{ sid }} .tg-layout{grid-template-columns:1fr;gap:32px}
+#{{ sid }} .tg-nav{position:static;margin:0 -24px;padding:0 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#{{ sid }} .tg-nav::-webkit-scrollbar{display:none}
+#{{ sid }} .tg-nav h2{display:none}
+#{{ sid }} .tg-nav ul{display:flex;gap:8px;border:0;width:max-content}
+#{{ sid }} .tg-nav a{margin:0;padding:9px 16px;border:1px solid #d6d6d6;border-radius:999px;font-size:14px;white-space:nowrap;background:#fff}
+#{{ sid }} .tg-nav a[aria-current]{border-color:var(--ta-ink);background:var(--ta-accent);color:var(--ta-ink)}
+#{{ sid }} .tg-article{max-width:none}
+}
+@media (max-width:749px){
+#{{ sid }} .ta-products{flex-direction:column;padding:24px 20px}
+#{{ sid }} .ta-products h3{margin:0}
+}
+@media (max-width:559px){
+#{{ sid }} .tg-wrap{padding:32px 16px 56px}
+#{{ sid }} .tg-nav{margin:0 -16px;padding:0 16px}
+#{{ sid }} .tg-body,#{{ sid }} .tg-body p,#{{ sid }} .tg-body li{font-size:16px!important}
+#{{ sid }} .tg-body h2{margin-top:44px!important;padding-top:32px}
+#{{ sid }} .tg-pager{flex-direction:column}
+#{{ sid }} .tg-pager a{max-width:none}
+}
+</style>
+
+<div id="{{ sid }}">
+  <div class="tg-hero">
+    <div class="tg-hero__in">
+      <nav class="tg-crumbs" aria-label="Breadcrumb">
+        <a href="{{ section.settings.hub_url | default: '/pages/thermal-camera-applications' }}">{{ section.settings.hub_label | escape }}</a>
+        {%- if current_title != blank -%}<span aria-hidden="true">/</span>{{ current_title | escape }}{%- endif -%}
+      </nav>
+      <h1>{{ h1_text }}</h1>
+      {%- if intro_text != blank -%}<p>{{ intro_text }}</p>{%- endif -%}
+      <hr class="tg-hero__bar">
+    </div>
+  </div>
+
+  <div class="tg-wrap">
+    <div class="tg-layout">
+      <nav class="tg-nav" aria-label="{{ section.settings.nav_heading | escape }}">
+        <h2>{{ section.settings.nav_heading | escape }}</h2>
+        <ul role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><a href="{{ block.settings.url }}"{% if forloop.index == current %} aria-current="page"{% endif %}>{{ block.settings.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <article class="tg-article">
+        <div class="tg-body">{{ pre }}{{ body }}{{ post }}</div>
+
+        {%- if current > 0 -%}
+          {%- assign prev_i = current | minus: 2 -%}
+          {%- assign next_i = current -%}
+          <nav class="tg-pager" aria-label="More guides">
+            {%- if prev_i >= 0 -%}
+              {%- assign pb = section.blocks[prev_i] -%}
+              <a class="tg-prev" href="{{ pb.settings.url }}"><small>&larr; Previous guide</small><strong>{{ pb.settings.title | escape }}</strong></a>
+            {%- endif -%}
+            {%- if next_i < section.blocks.size -%}
+              {%- assign nb = section.blocks[next_i] -%}
+              <a class="tg-next" href="{{ nb.settings.url }}"><small>Next guide &rarr;</small><strong>{{ nb.settings.title | escape }}</strong></a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      </article>
+    </div>
+
+    {%- render 'thermal-devices', heading: section.settings.products_heading, handle: section.settings.devices_collection.handle -%}
+  </div>
+</div>
+
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ h1_text | json }},
+    "description": {{ intro_text | default: page.title | json }},
+    "url": {{ canonical_url | json }},
+    "mainEntityOfPage": {{ canonical_url | json }},
+    "datePublished": {{ page.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "author": {"@type": "Organization", "name": "Ulefone", "url": {{ shop.url | json }}},
+    "publisher": {"@type": "Organization", "name": "Ulefone", "url": {{ shop.url | json }}},
+    "about": "Thermal imaging"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": {{ section.settings.hub_label | json }}, "item": {{ shop.url | append: section.settings.hub_url | json }}},
+      {"@type": "ListItem", "position": 2, "name": {{ current_title | default: h1_text | json }}, "item": {{ canonical_url | json }}}
+    ]
+  }
+]
+</script>
+
+{% schema %}
+{
+  "name": "Thermal application guide",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "hub_label", "label": "Breadcrumb label", "default": "Thermal Application Guides" },
+    { "type": "text", "id": "hub_url", "label": "Breadcrumb link", "default": "/pages/thermal-camera-applications" },
+    { "type": "text", "id": "nav_heading", "label": "Side navigation heading", "default": "Application Guides" },
+    { "type": "text", "id": "products_heading", "label": "Products heading", "default": "Devices with thermal imaging" },
+    { "type": "collection", "id": "devices_collection", "label": "Devices collection", "info": "Defaults to thermal-imaging-phone." }
+  ],
+  "blocks": [
+    {
+      "type": "guide",
+      "name": "Guide link",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "url", "label": "Link", "info": "e.g. /pages/thermal-camera-applications-building — the current page is highlighted automatically." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Thermal application guide" }]
+}
+{% endschema %}

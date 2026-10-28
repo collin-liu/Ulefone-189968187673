@@ -1,0 +1,18 @@
+{%- comment -%} Ulefone Mascot Contest — shared settings for the landing + submit pages {%- endcomment -%}
+<script>
+window.UB_CONFIG = {
+  /* ① Google Apps Script 网页应用地址（部署后复制过来，以 /exec 结尾）。留空 = 不显示数据、表单不能真正提交 */
+  endpoint: "https://script.google.com/macros/s/AKfycbweAleb6atq-OZZRoKaKx_v7NZ9lwSgvupDKQQWYooGV0Jc0oSXK5XgfpxvN4qunrB1/exec",
+  /* 活动开始 / 截止（北京时间） */
+  start: "2026-11-04T00:00:00+08:00",
+  deadline: "2026-12-04T23:59:59+08:00",
+  /* ② 第二屏视频轮播：按顺序填 Shopify Files 里的 mp4 链接，几条都行（1 条 = 不显示切换按钮） */
+  videos: [
+    "https://cdn.shopify.com/videos/c/o/v/46e58632e27149a5ab3d4c2b847ad0a1.mp4",
+    "https://cdn.shopify.com/videos/c/o/v/ff55525853d04cd2868a99fdb6923d6b.mp4",
+    "https://cdn.shopify.com/videos/c/o/v/125f0d48d0fb421393a8b9456c3fc211.mp4"
+  ],
+  /* ③ 素材下载链接（Google Drive / Shopify Files），12 月 4 日后按钮自动下线 */
+  downloads: { "01": "https://drive.google.com/drive/u/0/folders/1v0raoFmqJL-G1B3EoxIinozncJEn7iFP", "02": "https://drive.google.com/drive/u/0/folders/1_oeKe0ttHwQ3QmjJoNLEo4E6Zaq3J41m", "03": "https://drive.google.com/drive/u/0/folders/1RbzV6H_3q2HXbHSQgI7BhkwoqfpVmB-9" }
+};
+</script>

@@ -1,0 +1,102 @@
+{
+  "sections": {
+    "main": {
+      "type": "thermal-applications",
+      "blocks": {
+        "app_building": {
+          "type": "application",
+          "settings": {
+            "image_fallback": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/thermal-imaging-building1.jpg",
+            "title": "Building",
+            "text": "Track moisture and energy efficiency inside domestic and commercial properties using a thermal camera.",
+            "url": "/pages/thermal-camera-applications-building"
+          }
+        },
+        "app_electrical": {
+          "type": "application",
+          "settings": {
+            "image_fallback": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/thermal-imaging-electrical2.jpg",
+            "title": "Electrical",
+            "text": "Thermal imagers are a great way to spot problems with overheating electrical components and systems quickly.",
+            "url": "/pages/thermal-camera-applications-electrical"
+          }
+        },
+        "app_firefighting": {
+          "type": "application",
+          "settings": {
+            "image_fallback": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/thermal-imaging-firefighting3.jpg",
+            "title": "Firefighting",
+            "text": "See through smoke filled areas and assess useful information about which parts of the fire are still hot.",
+            "url": "/pages/thermal-camera-applications-firefighting"
+          }
+        },
+        "app_industrial": {
+          "type": "application",
+          "settings": {
+            "image_fallback": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/thermal-imaging-industrial4.jpg",
+            "title": "Industrial",
+            "text": "Carry out everything from machinery maintenance to regulating temperature with our industrial cameras.",
+            "url": "/pages/thermal-camera-applications-industrial"
+          }
+        },
+        "app_law_enforcement": {
+          "type": "application",
+          "settings": {
+            "image_fallback": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/thermal-imaging-industrial5.jpg",
+            "title": "Law Enforcement",
+            "text": "See through darkness, foliage, weather and other conditions to track criminals using thermal imagers.",
+            "url": "/pages/thermal-camera-applications-law-enforcement"
+          }
+        },
+        "app_mechanical": {
+          "type": "application",
+          "settings": {
+            "image_fallback": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/thermal-imaging-industrial6.jpg",
+            "title": "Mechanical",
+            "text": "Detect hotspots and rectify problems quickly in mechanical applications by the use of a thermal imager.",
+            "url": "/pages/thermal-camera-applications-mechanical"
+          }
+        },
+        "app_veterinary": {
+          "type": "application",
+          "settings": {
+            "image_fallback": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/thermal-imaging-industrial7.jpg",
+            "title": "Veterinary",
+            "text": "Test animals without causing stress using non-invasive thermal technology. Detect arthritis and more.",
+            "url": "/pages/thermal-camera-applications-veterinary"
+          }
+        },
+        "app_wildlife": {
+          "type": "application",
+          "settings": {
+            "image_fallback": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/thermal-imaging-industrial8.jpg",
+            "title": "Wildlife",
+            "text": "Spot, track and follow wildlife in their natural habitat regardless of lighting, weather and outdoor conditions.",
+            "url": "/pages/thermal-camera-applications-wildlife"
+          }
+        }
+      },
+      "block_order": [
+        "app_building",
+        "app_electrical",
+        "app_firefighting",
+        "app_industrial",
+        "app_law_enforcement",
+        "app_mechanical",
+        "app_veterinary",
+        "app_wildlife"
+      ],
+      "settings": {
+        "eyebrow": "Thermal Imaging",
+        "heading": "Thermal Application Guides",
+        "intro": "Thermal cameras are perhaps some of the most versatile devices available on the market today. Recent innovations in thermal camera development have made them much affordable to professional surveyors across multiple industries, making it a common sight in such industries as building surveying, electrical, firefighting, law enforcement and many more.",
+        "cta_label": "Find Out More",
+        "products_heading": "Devices with thermal imaging",
+        "devices_collection": "thermal-imaging-phone"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

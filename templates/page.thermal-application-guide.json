@@ -1,0 +1,85 @@
+{
+  "sections": {
+    "main": {
+      "type": "thermal-application-guide",
+      "blocks": {
+        "guide_building": {
+          "type": "guide",
+          "settings": {
+            "title": "Building",
+            "url": "/pages/thermal-camera-applications-building"
+          }
+        },
+        "guide_electrical": {
+          "type": "guide",
+          "settings": {
+            "title": "Electrical",
+            "url": "/pages/thermal-camera-applications-electrical"
+          }
+        },
+        "guide_firefighting": {
+          "type": "guide",
+          "settings": {
+            "title": "Firefighting",
+            "url": "/pages/thermal-camera-applications-firefighting"
+          }
+        },
+        "guide_industrial": {
+          "type": "guide",
+          "settings": {
+            "title": "Industrial",
+            "url": "/pages/thermal-camera-applications-industrial"
+          }
+        },
+        "guide_law_enforcement": {
+          "type": "guide",
+          "settings": {
+            "title": "Law Enforcement",
+            "url": "/pages/thermal-camera-applications-law-enforcement"
+          }
+        },
+        "guide_mechanical": {
+          "type": "guide",
+          "settings": {
+            "title": "Mechanical",
+            "url": "/pages/thermal-camera-applications-mechanical"
+          }
+        },
+        "guide_veterinary": {
+          "type": "guide",
+          "settings": {
+            "title": "Veterinary",
+            "url": "/pages/thermal-camera-applications-veterinary"
+          }
+        },
+        "guide_wildlife": {
+          "type": "guide",
+          "settings": {
+            "title": "Wildlife",
+            "url": "/pages/thermal-camera-applications-wildlife"
+          }
+        }
+      },
+      "block_order": [
+        "guide_building",
+        "guide_electrical",
+        "guide_firefighting",
+        "guide_industrial",
+        "guide_law_enforcement",
+        "guide_mechanical",
+        "guide_veterinary",
+        "guide_wildlife"
+      ],
+      "settings": {
+        "hub_label": "Thermal Application Guides",
+        "hub_url": "/pages/thermal-camera-applications",
+        "nav_heading": "Application Guides",
+        "products_heading": "Devices with thermal imaging",
+        "devices_collection": "thermal-imaging-phone"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

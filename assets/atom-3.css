@@ -1,0 +1,526 @@
+/* ==========================================================
+   Ulefone Atom 3 Mini PC — product page
+   PC 设计稿宽 2560px、移动设计稿宽 1080px，尺寸全部换算为 vw，随屏幕等比缩放
+   背景图（无文字）+ HTML 文字叠加；首屏以下背景图懒加载
+   ========================================================== */
+/* 字体声明写在 product.atom-3.liquid 里（woff2 放在主题 assets，用 asset_url 引用） */
+
+#speccontent {
+    display: none;
+}
+
+.gesture {
+    cursor: pointer;
+}
+
+/* ---------- 通用 ---------- */
+#featurescontent.atom3 .section {
+    position: relative;
+    display: block;
+    clear: both;
+    width: 100%;
+    overflow: hidden;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% 100%;
+}
+
+.atom3 .section {
+    background-color: #fff;
+    color: #000;
+}
+
+/* 懒加载：图片 URL 先存在变量里，进入视口加 .atom3-in 后才真正请求 */
+#featurescontent .atom3-lazy.atom3-in {
+    background-image: var(--atom3-bg);
+}
+
+.atom3 h1,
+.atom3 h2,
+.atom3 h3,
+.atom3 p,
+.atom3 ul,
+.atom3 li,
+.atom3 dl,
+.atom3 dt,
+.atom3 dd {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.atom3 h1,
+.atom3 h2,
+.atom3 h3,
+.atom3 .a3-hl,
+.atom3 .a3-box,
+.atom3 .a3-lab,
+.atom3 .a3-dots,
+.atom3 .a3-io dt {
+    font-family: Atom3-Demibold, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: inherit;
+}
+
+.atom3 .a3-h,
+.atom3 .a3-hero,
+.atom3 .a3-tag,
+.atom3 .a3-hl,
+.atom3 .a3-p,
+.atom3 .a3-box,
+.atom3 .a3-note,
+.atom3 .a3-lab,
+.atom3 .a3-port,
+.atom3 .a3-io,
+.atom3 .a3-dots li,
+.atom3 .a3-sc,
+.atom3 .a3-big {
+    position: absolute;
+    text-align: left; /* 主题 styles.css 给 h1/h2 设了 text-align:center，这里覆盖 */
+    white-space: nowrap;
+}
+
+.atom3 .a3-p,
+.atom3 .a3-note,
+.atom3 .a3-port,
+.atom3 .a3-io dd,
+.atom3 .a3-sc {
+    font-family: Atom3-Regular, sans-serif;
+    font-weight: 400;
+}
+
+/* 两行不同字号：第一行 / 第二行（--f1 --l1 --f2 --l2 由各元素给出） */
+.atom3 .a3-h-1,
+.atom3 .a3-h-2,
+.atom3 .a3-mh-1,
+.atom3 .a3-mh-2,
+.atom3 .a3-box b,
+.atom3 .a3-box small,
+.atom3 .a3-port small {
+    display: block;
+    font-weight: 400;
+}
+
+.atom3 .a3-h-1,
+.atom3 .a3-mh-1,
+.atom3 .a3-box b {
+    font-size: var(--f1);
+    line-height: var(--l1);
+}
+
+.atom3 .a3-port {
+    font-size: var(--f1, inherit);
+    line-height: var(--l1, inherit);
+}
+
+.atom3 .a3-h-2,
+.atom3 .a3-mh-2,
+.atom3 .a3-box small,
+.atom3 .a3-port small {
+    font-size: var(--f2);
+    line-height: var(--l2);
+}
+
+.atom3 .a3-box b,
+.atom3 .a3-box small {
+    font-family: Atom3-Demibold, sans-serif;
+}
+
+/* 设计稿标题比 MiSans Demibold 略粗，用极细描边补一点字重（不额外加载字体文件） */
+.atom3 .a3-hero,
+.atom3 .a3-tag,
+.atom3 .a3-h,
+.atom3 .a3-big,
+.atom3 .a3-dots li {
+    -webkit-text-stroke: .025em currentColor;
+}
+
+/* 仅给搜索引擎 / AI 读取的文字 */
+.atom3-sr {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.atom3 .a3-m,
+.atom3 .m-br {
+    display: none;
+}
+
+/* ---------- 1. Hero ---------- */
+.atom3 .section-1 {
+    margin-top: 2vw; /* 让出固定的 Features/Specs 子导航 */
+    height: 56.25vw;
+    background-color: #f4f4f6;
+    background-image: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-1.webp);
+}
+
+.atom3 .a3-hero {
+    left: 22.5vw; width: 54.688vw; text-align: center;
+    top: 7.324vw; font-size: 5.273vw; line-height: 5.859vw;
+    font-family: Atom3-Demibold, sans-serif;
+    color: #111;
+}
+
+.atom3 .a3-tag {
+    font-family: Atom3-Demibold, sans-serif;
+    top: 29.063vw; font-size: 2.734vw; line-height: 3.516vw;
+    color: #000;
+}
+
+.atom3 .a3-tag-1 { left: 7.266vw; }
+.atom3 .a3-tag-2 { left: 69.922vw; }
+
+/* ---------- 2. Highlights ---------- */
+.atom3 .section-2 {
+    height: 56.25vw;
+    background-image: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-2.webp);
+    color: #fff;
+}
+
+.atom3 .a3-hl-ram { left: 8.75vw; width: 27.344vw; text-align: center; top: 8.734vw; font-size: 2.031vw; line-height: 2.5vw; }
+.atom3 .a3-hl-ssd { left: 37.5vw; width: 27.344vw; text-align: center; top: 7.641vw; font-size: 2.031vw; line-height: 2.5vw; }
+.atom3 .a3-hl-max { left: 43.789vw; width: 15.625vw; text-align: center; top: 11.088vw; font-size: 1.543vw; line-height: 1.562vw; }
+.atom3 .a3-hl-disp { left: 64.902vw; width: 27.344vw; text-align: center; top: 8.322vw; font-size: 2.09vw; line-height: 2.5vw; }
+.atom3 .a3-hl-cpu { left: 12.148vw; top: 28.197vw; font-size: 2.52vw; line-height: 3.086vw; }
+.atom3 .a3-hl-gpu { left: 54.844vw; top: 28.197vw; font-size: 2.52vw; line-height: 3.086vw; }
+.atom3 .a3-hl-wifi { left: 13.477vw; top: 44.203vw; font-size: 2.031vw; line-height: 2.5vw; }
+.atom3 .a3-hl-bt { left: 23.438vw; top: 44.242vw; font-size: 2.031vw; line-height: 2.5vw; }
+.atom3 .a3-hl-lan { left: 13.516vw; top: 47.367vw; font-size: 2.031vw; line-height: 2.5vw; }
+.atom3 .a3-hl-cool { left: 35.273vw; top: 44.469vw; font-size: 2.07vw; line-height: 2.773vw; }
+
+/* ---------- 3. CPU ---------- */
+.atom3 .section-3 {
+    height: 56.25vw;
+    background-color: #000;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-3.webp);
+    color: #fff;
+}
+
+.atom3 .section-3 .a3-h { left: 17.461vw; top: 3.795vw; --f1: 2.539vw; --l1: 3.466vw; --f2: 1.992vw; --l2: 2.391vw; }
+.atom3 .section-3 .a3-p { left: 41.953vw; top: 3.41vw; font-size: 1.211vw; line-height: 1.875vw; }
+.atom3 .section-3 .a3-box { color: #fff; }
+.atom3 .section-3 .a3-b1 small, .atom3 .section-3 .a3-b2 small { font-size: 1.25vw; }
+.atom3 .section-3 .a3-b1 b, .atom3 .section-3 .a3-b2 b, .atom3 .section-3 .a3-b1 small, .atom3 .section-3 .a3-b2 small { display: inline; }
+.atom3 .section-3 .a3-b1 b, .atom3 .section-3 .a3-b2 b { font-size: 1.992vw; }
+.atom3 .section-3 .a3-b1 { left: 30.703vw; width: 11.719vw; text-align: center; top: 40.559vw; font-size: 1.992vw; line-height: 2.5vw; }
+.atom3 .section-3 .a3-b2 { left: 43.398vw; width: 11.719vw; text-align: center; top: 40.598vw; font-size: 1.992vw; line-height: 2.5vw; }
+.atom3 .section-3 .a3-b3 { left: 55.371vw; width: 11.719vw; text-align: center; top: 40.209vw; --f1: 1.992vw; --l1: 1.872vw; --f2: 1.25vw; --l2: 1.5vw; }
+.atom3 .section-3 .a3-b4 { left: 31.094vw; width: 15.625vw; text-align: center; top: 47.63vw; --f1: 1.992vw; --l1: 2.809vw; --f2: 1.25vw; --l2: 1.5vw; }
+.atom3 .section-3 .a3-b5 { left: 47.402vw; width: 19.531vw; text-align: center; top: 47.435vw; --f1: 1.992vw; --l1: 2.887vw; --f2: 1.25vw; --l2: 1.5vw; }
+
+/* ---------- 4. GPU ---------- */
+.atom3 .section-4 {
+    height: 44.336vw;
+    background-color: #000;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-4.webp);
+    color: #fff;
+}
+
+.atom3 .section-4 .a3-h { left: 17.461vw; top: 6.302vw; font-size: 2.516vw; line-height: 3.125vw; }
+.atom3 .section-4 .a3-p { left: 17.773vw; top: 10.285vw; font-size: 1.211vw; line-height: 1.875vw; }
+
+/* ---------- 5. Triple 4K ---------- */
+.atom3 .section-5 {
+    height: 56.25vw;
+    background-color: #000;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-5.webp);
+    color: #fff;
+}
+
+.atom3 .section-5 .a3-h { left: 18.242vw; width: 62.5vw; text-align: center; top: 2.032vw; font-size: 2.605vw; line-height: 3.125vw; }
+.atom3 .section-5 .a3-p { left: 2.617vw; width: 93.75vw; text-align: center; top: 5.793vw; font-size: 1.211vw; line-height: 1.875vw; }
+
+/* ---------- 6. RAM / SSD ---------- */
+.atom3 .section-6 {
+    height: 56.25vw;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-6.webp);
+}
+
+.atom3 .section-6 .a3-h.a3-pc {
+    position: static; /* 让各行大字直接相对 section 定位 */
+}
+
+.atom3 .section-6 .a3-big-1 { right: 66.172vw; top: 10.922vw; font-size: 6.328vw; line-height: 7.031vw; }
+.atom3 .section-6 .a3-big-2 { right: 66.172vw; top: 18.414vw; font-size: 4.609vw; line-height: 5.156vw; }
+.atom3 .section-6 .a3-big-3 { right: 66.172vw; top: 23.582vw; font-size: 4.648vw; line-height: 5.156vw; }
+.atom3 .section-6 .a3-big-4 { left: 65.625vw; top: 9.797vw; font-size: 4.922vw; line-height: 5.469vw; }
+.atom3 .section-6 .a3-big-5 { left: 65.703vw; top: 15.324vw; font-size: 4.727vw; line-height: 5.469vw; }
+
+/* 渐变文字 */
+.atom3 .section-6 .a3-big-1, .atom3 .section-6 .a3-big-4 {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.atom3 .section-6 .a3-big-1 {
+    background-image: linear-gradient(90deg, #0b0b0b 0%, #0b0b0b 46%, #2f3a40 52%, #8a7a5a 57%, #c08a48 62%, #6a4030 68%, #3a2a2a 73%, #7a6a4a 80%, #d8b468 88%, #a08048 95%, #4a3820 100%);
+}
+
+.atom3 .section-6 .a3-big-4 {
+    background-image: linear-gradient(90deg, #120804 0%, #3a1406 12%, #6e1c0c 28%, #9a2e16 45%, #c0501c 62%, #d8782a 76%, #eaa838 90%, #f2d04c 100%);
+}
+
+.atom3 .section-6 .a3-p { left: 65.859vw; top: 23.254vw; font-size: 1.211vw; line-height: 1.875vw; color: #111; }
+.atom3 .section-6 .a3-box { color: #fff; }
+.atom3 .section-6 .a3-b1 { left: 27.148vw; width: 19.531vw; text-align: center; top: 43.972vw; --f1: 1.98vw; --l1: 2.229vw; --f2: 1.496vw; --l2: 1.797vw; }
+.atom3 .section-6 .a3-b2 { left: 52.812vw; width: 19.531vw; text-align: center; top: 44.089vw; --f1: 1.98vw; --l1: 2.308vw; --f2: 1.496vw; --l2: 1.797vw; }
+.atom3 .section-6 .a3-note { left: 2.617vw; width: 93.75vw; text-align: center; top: 50.988vw; font-size: 1.211vw; line-height: 1.875vw; color: #111; }
+
+/* ---------- 7. Cooling ---------- */
+.atom3 .section-7 {
+    height: 56.25vw;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-7.webp);
+}
+
+.atom3 .section-7 .a3-h { left: 18.262vw; width: 62.5vw; text-align: center; top: 2.455vw; font-size: 2.586vw; line-height: 3.125vw; }
+.atom3 .section-7 .a3-p { left: 2.637vw; width: 93.75vw; text-align: center; top: 6.34vw; font-size: 1.211vw; line-height: 1.875vw; color: #111; }
+.atom3 .section-7 .a3-lab { display: none; } /* PC 图里已有卡片文字 */
+
+/* ---------- 8. I/O ---------- */
+.atom3 .section-8 {
+    height: 56.25vw;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-8.webp);
+}
+
+.atom3 .section-8 .a3-h { left: 18.75vw; width: 62.5vw; text-align: center; top: 1.827vw; --f1: 2.48vw; --l1: 3.615vw; --f2: 2.098vw; --l2: 2.516vw; }
+.atom3 .section-8 .a3-port { color: #111; }
+.atom3 .a3-pt1 { left: 18.203vw; top: 16.729vw; --f1: 1.027vw; --l1: 1.456vw; --f2: 0.793vw; --l2: 0.953vw; }
+.atom3 .a3-pt2 { left: 34.219vw; top: 13.291vw; --f1: 1.027vw; --l1: 0.988vw; --f2: 0.793vw; --l2: 0.953vw; }
+.atom3 .a3-pt3 { left: 41.133vw; top: 16.754vw; font-size: 1.027vw; line-height: 1.328vw; }
+.atom3 .a3-pt4 { left: 49.688vw; top: 16.832vw; font-size: 1.027vw; line-height: 1.328vw; }
+.atom3 .a3-pt5 { left: 21.406vw; top: 22.418vw; font-size: 1.027vw; line-height: 1.328vw; }
+.atom3 .a3-pt6 { left: 21.523vw; top: 33.916vw; --f1: 1.027vw; --l1: 0.909vw; --f2: 0.793vw; --l2: 0.953vw; }
+.atom3 .a3-pt7 { left: 32.93vw; top: 32.51vw; --f1: 1.027vw; --l1: 0.988vw; --f2: 0.793vw; --l2: 0.953vw; }
+.atom3 .a3-pt8 { left: 35.82vw; top: 35.035vw; font-size: 1.027vw; line-height: 1.328vw; }
+.atom3 .a3-pt9 { left: 42.969vw; top: 32.627vw; --f1: 1.027vw; --l1: 0.988vw; --f2: 0.793vw; --l2: 0.953vw; }
+.atom3 .a3-pt10 { left: 52.266vw; top: 40.152vw; font-size: 1.027vw; line-height: 1.016vw; }
+.atom3 .a3-pt11 { left: 19.922vw; top: 43.824vw; font-size: 1.027vw; line-height: 1.328vw; }
+.atom3 .a3-pt12 { left: 32.383vw; top: 48.16vw; font-size: 1.027vw; line-height: 1.328vw; }
+.atom3 .a3-pt13 { left: 42.891vw; top: 48.291vw; --f1: 1.027vw; --l1: 0.988vw; --f2: 0.793vw; --l2: 0.953vw; }
+
+.atom3 .section-8 .a3-io { color: #111; }
+.atom3 .section-8 .a3-io dt { font-size: 1.281vw; line-height: 1.445vw; }
+.atom3 .section-8 .a3-io dd { padding-left: 1.406vw; font-size: 0.949vw; line-height: 1.25vw; }
+.atom3 .section-8 .a3-io dl + dl { margin-top: 1.07vw; }
+.atom3 .a3-io-1 { left: 68.555vw; top: 11.746vw; font-size: 1.328vw; line-height: 1.445vw; }
+.atom3 .a3-io-2 { left: 68.555vw; top: 32.996vw; font-size: 1.328vw; line-height: 1.445vw; }
+
+/* ---------- 9. Connectivity banner ---------- */
+.atom3 .section-9 {
+    height: 52.734vw;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-9.webp);
+}
+
+/* ---------- 10. Network ---------- */
+.atom3 .section-10 {
+    height: 64.258vw;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-10.webp);
+    color: #111;
+}
+
+.atom3 .section-10 .a3-n1-h { left: 19.961vw; top: 9.55vw; font-size: 2.473vw; line-height: 2.773vw; }
+.atom3 .section-10 .a3-n1-p { left: 20.117vw; top: 16.184vw; font-size: 1.211vw; line-height: 1.875vw; }
+.atom3 .section-10 .a3-n2-h { left: 13.379vw; width: 46.875vw; text-align: center; top: 31.252vw; font-size: 2.48vw; line-height: 3.125vw; }
+.atom3 .section-10 .a3-n2-p { left: 13.359vw; width: 46.875vw; text-align: center; top: 35.207vw; font-size: 1.211vw; line-height: 1.875vw; }
+.atom3 .section-10 .a3-n3-h { left: 61.211vw; width: 27.344vw; text-align: center; top: 31.252vw; font-size: 2.48vw; line-height: 3.125vw; }
+.atom3 .section-10 .a3-n3-p { left: 61.211vw; width: 27.344vw; text-align: center; top: 35.207vw; font-size: 1.211vw; line-height: 1.875vw; }
+
+/* ---------- 11. Windows 11 Pro ---------- */
+.atom3 .section-11 {
+    height: 56.25vw;
+    background-color: #0a1a4a;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-11.webp);
+    color: #fff;
+}
+
+.atom3 .section-11 .a3-p { left: 3.164vw; width: 93.75vw; text-align: center; top: 38.176vw; font-size: 1.211vw; line-height: 1.875vw; }
+
+/* ---------- 12. Portable + VESA ---------- */
+.atom3 .section-12 {
+    height: 56.25vw;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-12.webp);
+    color: #111;
+}
+
+.atom3 .section-12 .a3-v-h { left: 58.281vw; top: 4.373vw; font-size: 2.469vw; line-height: 2.891vw; }
+.atom3 .section-12 .a3-v-p { left: 58.32vw; top: 11.535vw; font-size: 1.211vw; line-height: 1.875vw; }
+.atom3 .section-12 .a3-g-h { left: 15.703vw; top: 40.51vw; font-size: 2.48vw; line-height: 3.125vw; }
+.atom3 .section-12 .a3-g-p { left: 15.703vw; top: 44.426vw; font-size: 1.211vw; line-height: 1.875vw; }
+.atom3 .section-12 .a3-dots li { top: 49.473vw; font-size: 1.5vw; line-height: 1.875vw; }
+.atom3 .section-12 .a3-dots li::before {
+    content: "";
+    position: absolute;
+    left: -1.68vw;
+    top: 50%;
+    width: 0.469vw;
+    height: 0.469vw;
+    margin-top: -0.195vw;
+    border-radius: 50%;
+    background: currentColor;
+}
+.atom3 .section-12 .a3-dot-1 { left: 17.383vw; }
+.atom3 .section-12 .a3-dot-2 { left: 32.93vw; }
+
+/* ---------- 13. Scenarios ---------- */
+.atom3 .section-13 {
+    height: 64.453vw;
+    --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-13.webp);
+    color: #111;
+}
+
+.atom3 .section-13 .a3-h { left: 22.031vw; top: 21.102vw; font-size: 2.5vw; line-height: 3.125vw; }
+.atom3 .section-13 .a3-p { left: 22.148vw; top: 24.543vw; font-size: 1.211vw; line-height: 1.875vw; }
+.atom3 .section-13 .a3-sc { color: #fff; }
+.atom3 .a3-sc-1 { left: 15.234vw; top: 5.105vw; font-size: 1.262vw; line-height: 1.562vw; }
+.atom3 .a3-sc-2 { left: 53.047vw; top: 4.636vw; font-size: 1.262vw; line-height: 1.562vw; }
+.atom3 .a3-sc-3 { left: 11.641vw; width: 27.344vw; text-align: center; top: 44.519vw; font-size: 1.262vw; line-height: 1.562vw; }
+.atom3 .a3-sc-4 { left: 35.977vw; width: 27.344vw; text-align: center; top: 44.519vw; font-size: 1.262vw; line-height: 1.562vw; }
+.atom3 .a3-sc-5 { left: 60.684vw; width: 27.344vw; text-align: center; top: 44.48vw; font-size: 1.262vw; line-height: 1.562vw; }
+.atom3 .a3-sc-6 { left: 11.27vw; width: 27.344vw; text-align: center; top: 59.832vw; font-size: 1.262vw; line-height: 1.562vw; }
+.atom3 .a3-sc-7 { left: 36.035vw; width: 27.344vw; text-align: center; top: 59.832vw; font-size: 1.262vw; line-height: 1.562vw; }
+.atom3 .a3-sc-8 { left: 60.781vw; width: 27.344vw; text-align: center; top: 59.832vw; font-size: 1.262vw; line-height: 1.562vw; }
+
+/* ===== MOBILE（设计稿 1080 宽）===== */
+@media (max-width: 768px) {
+    .atom3 .pc-br,
+    .atom3 .a3-pc { display: none; }
+    .atom3 .m-br { display: inline; }
+    .atom3 .a3-m { display: block; }
+    .atom3 span.a3-m { display: inline; }
+
+    div #faq_nav { padding: 0 2vw; }
+    #featurescontent.atom3 .section-1 { margin-top: 52px; }
+
+    /* 1 */
+    .atom3 .section-1 { height: 154.167vw; background-image: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-01.webp); }
+    .atom3 .a3-hero { left: 3.519vw; width: 92.593vw; text-align: center; top: 13.273vw; font-size: 12.5vw; line-height: 13.889vw; }
+    .atom3 .a3-tag { text-transform: uppercase; }
+    .atom3 .a3-tag-1 { left: -0.185vw; width: 100vw; text-align: center; top: 27.712vw; font-size: 6.389vw; line-height: 7.778vw; }
+    .atom3 .a3-tag-2 { left: -0.185vw; width: 100vw; text-align: center; top: 35.49vw; font-size: 6.389vw; line-height: 7.778vw; }
+
+    /* 2 */
+    .atom3 .section-2 { height: 168.519vw; background-image: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-02.webp); }
+    .atom3 .a3-hl-ram { left: 4.537vw; width: 46.296vw; text-align: center; top: 19.659vw; font-size: 4.815vw; line-height: 5.926vw; }
+    .atom3 .a3-hl-ssd { left: 50.139vw; width: 46.296vw; text-align: center; top: 12.807vw; font-size: 4.815vw; line-height: 6.667vw; }
+    .atom3 .a3-hl-max { left: 54.815vw; width: 37.037vw; text-align: center; top: 27.888vw; font-size: 3.657vw; line-height: 3.704vw; }
+    .atom3 .a3-hl-disp { left: 8.102vw; width: 83.333vw; text-align: center; top: 52.864vw; font-size: 4.954vw; line-height: 5.926vw; }
+    .atom3 .a3-hl-cpu { left: 4.12vw; width: 46.296vw; text-align: center; top: 81.516vw; font-size: 3.472vw; line-height: 4.444vw; }
+    .atom3 .a3-hl-gpu { left: 49.954vw; width: 46.296vw; text-align: center; top: 81.424vw; font-size: 3.472vw; line-height: 4.444vw; }
+    .atom3 .a3-hl-cool { left: 4.398vw; width: 46.296vw; text-align: center; top: 121.739vw; font-size: 4.241vw; line-height: 5.556vw; }
+    .atom3 .a3-hl-wifi { left: 62.037vw; top: 125.317vw; font-size: 3.935vw; line-height: 4.815vw; }
+    .atom3 .a3-hl-bt { left: 80.833vw; top: 125.502vw; font-size: 3.935vw; line-height: 4.815vw; }
+    .atom3 .a3-hl-lan { left: 62.037vw; top: 131.336vw; font-size: 3.935vw; line-height: 4.815vw; }
+
+    /* 3 */
+    .atom3 .section-3 { height: 168.519vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-03.webp); }
+    .atom3 .section-3 .a3-h { left: 3.75vw; width: 92.593vw; text-align: center; top: 10.582vw; --f1: 6.019vw; --l1: 9.881vw; --f2: 4.722vw; --l2: 5.667vw; }
+    .atom3 .section-3 .a3-h-2 { text-transform: uppercase; }
+    .atom3 .section-3 .a3-p { left: 0; width: 100vw; text-align: center; top: 29.603vw; font-size: 2.87vw; line-height: 4.444vw; }
+    .atom3 .section-3 .a3-b1 small, .atom3 .section-3 .a3-b2 small { font-size: 2.963vw; }
+    .atom3 .section-3 .a3-b1 b, .atom3 .section-3 .a3-b2 b { font-size: 4.722vw; }
+    .atom3 .section-3 .a3-b1 { left: 6.759vw; width: 27.778vw; text-align: center; top: 131.844vw; font-size: 4.722vw; line-height: 5.926vw; }
+    .atom3 .section-3 .a3-b2 { left: 36.852vw; width: 27.778vw; text-align: center; top: 131.936vw; font-size: 4.722vw; line-height: 5.926vw; }
+    .atom3 .section-3 .a3-b3 { left: 65.231vw; width: 27.778vw; text-align: center; top: 131.014vw; --f1: 4.722vw; --l1: 4.437vw; --f2: 2.963vw; --l2: 3.556vw; }
+    .atom3 .section-3 .a3-b4 { left: 7.685vw; width: 37.037vw; text-align: center; top: 148.606vw; --f1: 4.722vw; --l1: 6.659vw; --f2: 2.963vw; --l2: 3.556vw; }
+    .atom3 .section-3 .a3-b5 { left: 46.343vw; width: 46.296vw; text-align: center; top: 148.144vw; --f1: 4.722vw; --l1: 6.844vw; --f2: 2.963vw; --l2: 3.556vw; }
+
+    /* 4 */
+    .atom3 .section-4 { height: 157.407vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-04.webp); }
+    .atom3 .section-4 .a3-h { left: -0.926vw; width: 100vw; text-align: center; top: 8.556vw; font-size: 5.963vw; line-height: 7.407vw; }
+    .atom3 .section-4 .a3-p { left: 0.37vw; width: 100vw; text-align: center; top: 16.918vw; font-size: 2.87vw; line-height: 4.444vw; }
+
+    /* 5 */
+    .atom3 .section-5 { height: 108.333vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-05.webp); }
+    .atom3 .section-5 .a3-h { left: 0.694vw; width: 100vw; text-align: center; top: 10.68vw; font-size: 6.176vw; line-height: 7.407vw; }
+    .atom3 .section-5 .a3-p { left: 0.694vw; width: 100vw; text-align: center; top: 20.344vw; font-size: 2.87vw; line-height: 4.444vw; }
+
+    /* 6 */
+    .atom3 .section-6 { height: 121.296vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-06.webp); }
+    .atom3 .section-6 .a3-h.a3-m { left: -0.741vw; width: 100vw; text-align: center; top: 6.628vw; --f1: 6.028vw; --l1: 10.021vw; --f2: 4.796vw; --l2: 5.759vw; }
+    .atom3 .section-6 .a3-p { left: -0.741vw; width: 100vw; text-align: center; top: 24.14vw; font-size: 2.87vw; line-height: 4.444vw; }
+    .atom3 .section-6 .a3-b1 { left: 8.056vw; width: 37.037vw; text-align: center; top: 98.71vw; --f1: 3.62vw; --l1: 4.253vw; --f2: 2.685vw; --l2: 3.222vw; }
+    .atom3 .section-6 .a3-b2 { left: 53.796vw; width: 37.037vw; text-align: center; top: 98.988vw; --f1: 3.62vw; --l1: 4.253vw; --f2: 2.685vw; --l2: 3.222vw; }
+    .atom3 .section-6 .a3-note { left: -0.463vw; width: 100vw; text-align: center; top: 112.138vw; font-size: 2.278vw; line-height: 3.148vw; }
+
+    /* 7 */
+    .atom3 .section-7 { height: 123.611vw; background-color: #000; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-07.webp); color: #fff; }
+    .atom3 .section-7 .a3-h { left: 0.139vw; width: 100vw; text-align: center; top: 10.939vw; font-size: 6.13vw; line-height: 7.407vw; }
+    .atom3 .section-7 .a3-p { left: 0.093vw; width: 100vw; text-align: center; top: 21.825vw; font-size: 2.87vw; line-height: 4.444vw; color: #fff; }
+    .atom3 .section-7 .a3-lab { display: block; color: #fff; }
+    .atom3 .a3-lab-1 { left: 4.12vw; width: 29.63vw; text-align: center; top: 108.498vw; font-size: 2.435vw; line-height: 3.333vw; }
+    .atom3 .a3-lab-2 { left: 35.324vw; width: 29.63vw; text-align: center; top: 108.498vw; font-size: 2.435vw; line-height: 3.333vw; }
+    .atom3 .a3-lab-3 { left: 66.481vw; width: 29.63vw; text-align: center; top: 108.498vw; font-size: 2.435vw; line-height: 3.333vw; }
+
+    /* 8 */
+    .atom3 .section-8 { height: 174.537vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-08.webp); }
+    .atom3 .section-8 .a3-h { left: 0.093vw; width: 100vw; text-align: center; top: 5.441vw; --f1: 5.88vw; --l1: 8.569vw; --f2: 4.972vw; --l2: 5.963vw; }
+    .atom3 .a3-pt1 { left: 9.352vw; top: 37.031vw; --f1: 2.13vw; --l1: 3.239vw; --f2: 1.639vw; --l2: 1.963vw; }
+    .atom3 .a3-pt2 { left: 42.315vw; top: 29.902vw; --f1: 2.13vw; --l1: 2.313vw; --f2: 1.639vw; --l2: 1.963vw; }
+    .atom3 .a3-pt3 { left: 56.481vw; top: 37.077vw; font-size: 2.13vw; line-height: 2.963vw; }
+    .atom3 .a3-pt4 { left: 74.167vw; top: 37.262vw; font-size: 2.13vw; line-height: 2.963vw; }
+    .atom3 .a3-pt5 { left: 15.926vw; top: 48.744vw; font-size: 2.13vw; line-height: 2.963vw; }
+    .atom3 .a3-pt6 { left: 16.204vw; top: 72.402vw; --f1: 2.13vw; --l1: 2.128vw; --f2: 1.639vw; --l2: 1.963vw; }
+    .atom3 .a3-pt7 { left: 39.63vw; top: 69.624vw; --f1: 2.13vw; --l1: 2.128vw; --f2: 1.639vw; --l2: 1.963vw; }
+    .atom3 .a3-pt8 { left: 45.648vw; top: 74.669vw; font-size: 2.13vw; line-height: 2.963vw; }
+    .atom3 .a3-pt9 { left: 60.37vw; top: 69.902vw; --f1: 2.13vw; --l1: 2.128vw; --f2: 1.639vw; --l2: 1.963vw; }
+    .atom3 .a3-pt10 { left: 79.537vw; top: 85.318vw; font-size: 2.13vw; line-height: 2.222vw; }
+    .atom3 .a3-pt11 { left: 12.87vw; top: 92.725vw; font-size: 2.13vw; line-height: 2.963vw; }
+    .atom3 .a3-pt12 { left: 38.611vw; top: 101.706vw; font-size: 2.13vw; line-height: 2.963vw; }
+    .atom3 .a3-pt13 { left: 60.185vw; top: 102.124vw; --f1: 2.13vw; --l1: 2.128vw; --f2: 1.639vw; --l2: 1.963vw; }
+    .atom3 .a3-io-1 { left: 16.296vw; top: 118.467vw; font-size: 3.148vw; line-height: 3.426vw; }
+    .atom3 .a3-io-2 { left: 57.87vw; top: 118.467vw; font-size: 3.148vw; line-height: 3.426vw; }
+
+    /* 9 */
+    .atom3 .section-9 { height: 100vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-09.webp); }
+
+    /* 10 */
+    .atom3 .section-10 { height: 246.296vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-010.webp); }
+    .atom3 .section-10 .a3-n1-h { left: -0.556vw; width: 100vw; text-align: center; top: 11.026vw; font-size: 5.889vw; line-height: 7.407vw; }
+    .atom3 .section-10 .a3-n1-p { left: 0; width: 100vw; text-align: center; top: 19.881vw; font-size: 2.87vw; line-height: 4.444vw; }
+    .atom3 .section-10 .a3-n2-h { left: 0.231vw; width: 100vw; text-align: center; top: 85.744vw; font-size: 5.88vw; line-height: 7.407vw; }
+    .atom3 .section-10 .a3-n2-p { left: 0.185vw; width: 100vw; text-align: center; top: 94.788vw; font-size: 2.87vw; line-height: 4.444vw; }
+    .atom3 .section-10 .a3-n3-h { left: 0.833vw; width: 100vw; text-align: center; top: 171.577vw; font-size: 5.88vw; line-height: 7.407vw; }
+    .atom3 .section-10 .a3-n3-p { left: 0.833vw; width: 100vw; text-align: center; top: 180.621vw; font-size: 2.87vw; line-height: 4.444vw; }
+
+    /* 11 */
+    .atom3 .section-11 { height: 72.685vw; background-color: #fff; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-011.webp); }
+    .atom3 .section-11 .a3-p { left: -0.139vw; width: 100vw; text-align: center; top: 42.936vw; font-size: 2.87vw; line-height: 4.444vw; }
+
+    /* 12 */
+    .atom3 .section-12 { height: 201.852vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-012.webp); }
+    .atom3 .section-12 .a3-g-h { left: -0.278vw; width: 100vw; text-align: center; top: 8.429vw; font-size: 5.88vw; line-height: 7.407vw; }
+    .atom3 .section-12 .a3-g-p { left: -0.278vw; width: 100vw; text-align: center; top: 17.381vw; font-size: 2.87vw; line-height: 4.444vw; }
+    .atom3 .section-12 .a3-dots li { top: 30.347vw; font-size: 3.556vw; line-height: 4.444vw; }
+    .atom3 .section-12 .a3-dot-1 { left: 20.185vw; }
+    .atom3 .section-12 .a3-dot-2 { left: 56.111vw; }
+    .atom3 .section-12 .a3-v-h { left: 7.037vw; top: 162.584vw; font-size: 5.852vw; line-height: 6.852vw; }
+    .atom3 .section-12 .a3-v-p { left: 7.13vw; top: 179.232vw; font-size: 2.87vw; line-height: 4.444vw; }
+
+    /* 13 */
+    .atom3 .section-13 { height: 282.407vw; --atom3-bg: url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-013.webp); }
+    .atom3 .section-13 .a3-h { left: -0.231vw; width: 100vw; text-align: center; top: 105.393vw; font-size: 5.926vw; line-height: 7.407vw; }
+    .atom3 .section-13 .a3-p { left: -0.139vw; width: 100vw; text-align: center; top: 113.492vw; font-size: 2.87vw; line-height: 4.444vw; }
+    .atom3 .a3-sc-1 { left: 3.935vw; width: 46.296vw; text-align: center; top: 47.419vw; font-size: 2.963vw; line-height: 3.704vw; }
+    .atom3 .a3-sc-2 { left: 49.167vw; width: 46.296vw; text-align: center; top: 47.419vw; font-size: 2.963vw; line-height: 3.704vw; }
+    .atom3 .a3-sc-3 { left: 3.611vw; width: 46.296vw; text-align: center; top: 60.567vw; font-size: 2.963vw; line-height: 3.704vw; }
+    .atom3 .a3-sc-7 { left: 50.833vw; width: 46.296vw; text-align: center; top: 59.456vw; font-size: 2.963vw; line-height: 3.333vw; }
+    .atom3 .a3-sc-4 { left: 4.074vw; width: 46.296vw; text-align: center; top: 220.381vw; font-size: 2.963vw; line-height: 3.704vw; }
+    .atom3 .a3-sc-5 { left: 49.676vw; width: 46.296vw; text-align: center; top: 220.659vw; font-size: 2.963vw; line-height: 3.704vw; }
+    .atom3 .a3-sc-6 { left: 3.75vw; width: 46.296vw; text-align: center; top: 231.585vw; font-size: 2.963vw; line-height: 3.704vw; }
+    .atom3 .a3-sc-8 { left: 49.722vw; width: 46.296vw; text-align: center; top: 231.585vw; font-size: 2.963vw; line-height: 3.704vw; }
+
+    /* PC 换算的 vw 不能直接用于移动端，这里按 1080 稿重设 */
+    .atom3 .section-8 .a3-io dt { font-size: 3.037vw; line-height: 3.426vw; }
+    .atom3 .section-8 .a3-io dd { padding-left: 3.333vw; font-size: 2.25vw; line-height: 2.963vw; }
+    .atom3 .section-8 .a3-io dl + dl { margin-top: 2.537vw; }
+    .atom3 .section-12 .a3-dots li::before { left: -3.981vw; width: 1.111vw; height: 1.111vw; margin-top: -0.463vw; }
+    .atom3 .section-13 .a3-sc { font-family: Atom3-Demibold, sans-serif; }
+}

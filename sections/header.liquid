@@ -151,7 +151,7 @@
     transform: translateX(0);
   }
   @media (max-width: 767px){
-    #page-menu{ --ufo-yellow:#F7B500; --ufo-ink:#111; --ufo-line:#ededed; --ufo-muted:#8a8a8a; }
+    #page-menu{ --ufo-yellow:#ffc600; --ufo-ink:#111; --ufo-line:#ededed; --ufo-muted:#8a8a8a; }
     #page-menu .nav-body.container.growth-area .main-nav > ul > li{ padding:0 !important; margin:0 !important; border-bottom:1px solid var(--ufo-line) !important; }
     #page-menu .nav-body.container.growth-area .main-nav > ul > li > a{ position:relative; align-items:center; gap:12px; padding:8px 4px !important; min-height:52px; box-sizing:border-box; font-size:16px !important; font-weight:600 !important; letter-spacing:.01em; line-height:1.2; color:var(--ufo-ink) !important; -webkit-tap-highlight-color:transparent; }
     #page-menu .nav-body.container.growth-area .main-nav > ul > li > a::after{ content:""; position:absolute; left:-14px; top:50%; width:4px; height:0; background:var(--ufo-yellow); transform:translateY(-50%); transition:height .2s ease; }
@@ -325,16 +325,29 @@ var mobileMenuLoaded = false;
     });
   }
 
+  {%- comment -%}
+    INP 优化（移动端）：原来在点击汉堡菜单的同一帧里同步展开 21 个模板（约 1400 个节点）并一次性替换 209 张图片，
+    手机上这次点击要等这些都做完才画出菜单。现在点击只负责打开菜单，展开工作放到菜单画出来之后再做；
+    图片加 loading="lazy"，只加载当前可见那一级菜单里的图，其余等展开二级菜单时才加载。
+  {%- endcomment -%}
+  function runAfterPaint(fn) {
+    requestAnimationFrame(function(){ setTimeout(fn, 0); });
+  }
+
   function loadMobileImages() {
     if (mobileMenuLoaded) return;
     mobileMenuLoaded = true;
-    hydrateMobileMenuProducts();
-    var mobileLazyImages = document.querySelectorAll('.mobile-menu-lazy-img');
-    mobileLazyImages.forEach(function(img) {
-      if (img.dataset.mobileImage) {
-        img.src = img.dataset.mobileImage;
-        img.removeAttribute('data-mobile-image'); 
-      }
+    runAfterPaint(function(){
+      hydrateMobileMenuProducts();
+      var mobileLazyImages = document.querySelectorAll('.mobile-menu-lazy-img');
+      mobileLazyImages.forEach(function(img) {
+        if (img.dataset.mobileImage) {
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.src = img.dataset.mobileImage;
+          img.removeAttribute('data-mobile-image');
+        }
+      });
     });
   }
   var burgerBtn = document.querySelector('a.menu[href="#page-menu"]');
@@ -610,8 +623,8 @@ var mobileMenuLoaded = false;
         
           </div>
 
-          <div class="   contains-children-new  " style="display: inline-block;">
-                  <a data-cc-animate-click="" href="https://bit.ly/4m3KX5u" class="rugone-new" target="_blank" style="    ">
+          <div class="contains-children-new nav-rugone">
+                  <a data-cc-animate-click="" href="https://bit.ly/4m3KX5u" class="rugone-new" target="_blank">
                     RugOne
                   </a>
                    
@@ -622,29 +635,38 @@ var mobileMenuLoaded = false;
     {% endif %}
   {%- endcapture -%}
 <style>
-  .rugone-new {
-  color: #e63946; 
-  font-weight: bold;
-}
-.rugone-new::after {
-  content: "NEW";
-  font-size: 10px;
-  color: #fff;
-  background: #e63946;
-  padding: 2px 5px;
-  margin-left: 6px;
-  border-radius: 3px;
-}
-  @media (min-width: 1921px) {
-.rugone-new{height: 25px;line-height: 3.3;color: red;font-size: clamp(16px, calc(16px + (100vw - 1920px) * 0.009375), 22px) !important;}
-}
-  @media (max-width: 1920px) {
-.rugone-new{height: 25px;line-height: 4.5;color: red;font-size: clamp(16px, calc(16px + (100vw - 1920px) * 0.009375), 22px) !important;}
-}
+  /* RugOne 入口：品牌色（Ulefone 黄 + 墨黑），不再用红色 */
+  .rugone-new{color:#111;font-weight:600}
+  .rugone-new::after{content:"NEW";margin-left:6px;padding:2px 6px;border-radius:3px;background:#ffc600;color:#111;font-size:10px;font-weight:800;letter-spacing:.06em;line-height:1.4;vertical-align:middle}
 
-@media (max-width: 1462px) {.site-control.nav-inline-desktop .site-control__inner .nav-row .tier-1 {padding: 0;}}
-@media (max-width: 1279px) {.site-control.nav-inline-desktop .nav-right-side {width: 77px;}}
-@media (max-width: 1283px) {.site-control.nav-inline-desktop .site-control__inner .nav-row a {padding: 0.5em .6em;}}
+  @media (min-width:1100px){
+    /* Logo / 搜索往中间收：随屏宽留白，超宽屏内容区最大 1760px */
+    .site-control.nav-inline-desktop .site-control__inner{
+      padding-left:max(clamp(24px,3.2vw,80px),calc((100% - 1760px) / 2));
+      padding-right:max(clamp(24px,3.2vw,80px),calc((100% - 1760px) / 2));
+    }
+    .site-control.nav-inline-desktop .site-control__inner .logo{left:0 !important;flex:0 0 auto}
+    .site-control.nav-inline-desktop .site-control__inner .site-control__inline-links{flex:1 1 auto;min-width:0}
+    .site-control.nav-inline-desktop .site-control__inner .nav-right-side{width:auto;flex:0 0 auto;padding-left:16px}
+
+    /* RugOne 与其他菜单同一水平线：flex 垂直居中，取代原来按屏宽写死的 line-height */
+    .site-control.nav-inline-desktop .site-control__inline-links .nav-row{display:flex;align-items:center;justify-content:center}
+    .site-control.nav-inline-desktop .site-control__inline-links .nav-row > .tier-1,
+    .site-control.nav-inline-desktop .site-control__inline-links .nav-row > .nav-rugone{flex:0 0 auto}
+    .site-control.nav-inline-desktop .site-control__inline-links .nav-row > .nav-rugone{display:flex;align-items:center}
+    .site-control.nav-inline-desktop .site-control__inner .nav-row a.rugone-new{display:inline-flex;align-items:center;height:auto;line-height:1.3}
+  }
+  @media (min-width:1921px){
+    .site-control.nav-inline-desktop .site-control__inner .nav-row a.rugone-new{font-size:clamp(16px, calc(16px + (100vw - 1920px) * 0.009375), 22px) !important}
+  }
+  @media (min-width:1100px) and (max-width:1279px){
+    .site-control.nav-inline-desktop .site-control__inner .nav-row a{padding:.5em .5em}
+  }
+  @media (min-width:1100px) and (max-width:1199px){
+    .site-control.nav-inline-desktop .site-control__inner{padding-left:20px;padding-right:20px}
+    .site-control.nav-inline-desktop .site-control__inner .nav-row a{padding:.5em .45em}
+  }
+  @media (max-width:1462px){.site-control.nav-inline-desktop .site-control__inner .nav-row .tier-1{padding:0}}
 </style>
   <div data-section-type="header" itemscope itemtype="http://schema.org/Organization">
     <div id="site-control" class="site-control inline icons
@@ -952,21 +974,7 @@ var mobileMenuLoaded = false;
                   
                 </div>
 
-<style>
-    .rugone-new {
-  color: #e63946;  
-  font-weight: bold;
-}
-.rugone-new::after {
-  content: "NEW";
-  font-size: 10px;
-  color: #fff;
-  background: #e63946;
-  padding: 2px 5px;
-  margin-left: 6px;
-  border-radius: 3px;
-}
-</style>
+
 
             </div>
   

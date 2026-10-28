@@ -1,0 +1,400 @@
+{%- comment -%}
+  Ulefone Mascot Co-Creation Contest 2026 — landing page
+  Pages in Shopify admin (Online Store → Pages), each using its own template:
+    /pages/bear-contest          → template "page.mascot-contest"
+    /pages/bear-contest-submit   → template "page.mascot-contest-submit"
+    /pages/bear-contest-rules    → template "page.mascot-contest-rules"
+  If you use different handles, change the three lines below (same in all three templates).
+  Shared settings (Apps Script URL, video, download links): snippets/mascot-contest-config.liquid
+{%- endcomment -%}
+{%- assign mc_home = '/pages/bear-contest' -%}
+{%- assign mc_submit = '/pages/bear-contest-submit' -%}
+{%- assign mc_rules = '/pages/bear-contest-rules' -%}
+{{ 'mascot-contest.css' | asset_url | stylesheet_tag }}
+<div class="ub" id="ub-top">
+<script>document.documentElement.classList.add('ub-js')</script>
+
+<!-- ============ 1. HERO ============ -->
+<section class="ub-hero" aria-labelledby="ub-hero-title">
+  <a class="ub-hero__link" href="{{ mc_submit }}" aria-label="Submit Now — Let's Design the Ulefone Bear Together">
+    <picture>
+      <source media="(max-width:767px)" srcset="{{ 'ulefone-ip-01s.webp' | file_url }}" width="960" height="1200">
+      <img src="{{ 'ulefone-ip-1ss.jpg' | file_url }}" width="2560" height="1440" alt="The Ulefone Bear paragliding over the coast and waving — Let's Design the Ulefone Bear Together. Nov 4 – Dec 4, total prize pool €3,000." fetchpriority="high" decoding="async">
+    </picture>
+  </a>
+  <div class="ub-sr">
+    <h1 id="ub-hero-title">Let's Design the Ulefone Bear Together</h1>
+    <p>Ulefone Mascot Co-Creation Contest · Nov 4 – Dec 4, 2026 · Total Prize Pool €3,000</p>
+  </div>
+</section>
+
+<!-- Sticky in-page nav -->
+<nav class="ub-subnav" aria-label="Contest sections">
+  <div class="ub-wrap ub-subnav__in">
+    <span class="ub-subnav__title">#UlefoneBearContest</span>
+    <div class="ub-subnav__links">
+      <a href="#ub-about">About</a>
+      <a href="#ub-categories">Categories</a>
+      <a href="#ub-timeline">Timeline</a>
+      <a href="#ub-prizes">Prizes</a>
+      <a href="#ub-how">How to Join</a>
+      <a href="#ub-resources">Resources</a>
+      <a href="#ub-faq">FAQ</a>
+      <a href="#ub-rules">Rules and Rights</a>
+    </div>
+    <a class="ub-btn" href="{{ mc_submit }}">Submit Now</a>
+  </div>
+</nav>
+
+<!-- ============ 2. INTRO + VIDEO + LIVE COUNTER ============ -->
+<section class="ub-section ub-soft ub-intro" id="ub-about">
+  <div class="ub-wrap">
+    <h2 class="ub-h2 ub-rv">A Bear with a Story</h2>
+    <p class="ub-intro__sub ub-rv">A Story We Create Together</p>
+
+    <!-- 视频轮播：进入视口才加载当前这一条（静音自动播放），播完自动切到下一条；离开视口自动暂停 -->
+    <div class="ub-vc ub-rv" data-vc>
+      <div class="ub-vc__stage" data-vc-stage>
+        <p class="ub-vc__soon" data-vc-soon hidden>Video coming soon</p>
+        <button class="ub-vc__btn ub-vc__toggle" type="button" data-vc-toggle aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg></button>
+        <button class="ub-vc__btn ub-vc__nav ub-vc__nav--prev" type="button" data-vc-prev aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="ub-vc__btn ub-vc__nav ub-vc__nav--next" type="button" data-vc-next aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="ub-vc__btn ub-vc__mute" type="button" data-vc-mute aria-label="Unmute" aria-pressed="false">
+          <svg class="ub-vc__ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+          <svg class="ub-vc__ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+      </div>
+      <div class="ub-vc__dots" data-vc-dots></div>
+    </div>
+
+    <div class="ub-intro__body ub-rv">
+      <p>Meet the Ulefone Bear, a friendly character inspired by the spirit of outdoor adventure and the values behind Ulefone.</p>
+      <p>Now, we're inviting creators, designers, and fans from around the world to help shape its identity. From finding the perfect name to creating themed looks and expressive animations, every idea brings something unique to our growing mascot universe.</p>
+      <p>Whether you're a professional creator or simply have a great idea, there's a place for you here.</p>
+      <p>Let's create something bold, together.</p>
+    </div>
+
+    <div class="ub-divider"></div>
+  </div>
+</section>
+
+<!-- ============ 3. CATEGORIES ============ -->
+<section class="ub-section ub-soft" id="ub-categories" style="padding-top:0">
+  <div class="ub-wrap">
+    <div class="ub-head ub-rv"><h2 class="ub-h2 ub-h2--caps">Categories</h2>
+      <!-- 活动开始前的简单倒计时（11 月 4 日后自动隐藏） -->
+      <div class="ub-cd" data-pre hidden>
+        <p class="ub-cd__label">Submissions open in</p>
+        <div class="ub-cd__row"><span><b data-cd="d">00</b>Days</span><span><b data-cd="h">00</b>Hours</span><span><b data-cd="m">00</b>Mins</span><span><b data-cd="s">00</b>Secs</span></div>
+      </div>
+    </div>
+    <div class="ub-cats">
+      <article class="ub-cat ub-rv">
+        <div class="ub-cat__media"><img src="{{ 'ulefone-ip-3-1.webp' | asset_url }}" width="748" height="446" alt="The Ulefone Bear's ID card with an empty name field" loading="lazy" decoding="async"></div>
+        <div class="ub-cat__body">
+          <p class="ub-cat__count" data-cat-count="a"><strong>0</strong>Entries</p>
+          <p class="ub-cat__tag">CATEGORY A</p>
+          <h3>Mascot Naming</h3>
+          <p class="ub-cat__sub">Give Our Bear a Name</p>
+          <p class="ub-cat__desc">Every great character needs a memorable name. Share your idea and tell us the inspiration behind it.</p>
+          <a class="ub-btn ub-btn--sm" href="{{ mc_submit }}?cat=A">SUBMIT NOW</a>
+        </div>
+      </article>
+      <article class="ub-cat ub-rv">
+        <div class="ub-cat__media"><img src="{{ 'ulefone-ip-3-2.webp' | asset_url }}" width="748" height="446" alt="The Ulefone Bear in mountaineering gear on a snowy summit" loading="lazy" decoding="async"></div>
+        <div class="ub-cat__body">
+          <p class="ub-cat__count" data-cat-count="b"><strong>0</strong>Entries</p>
+          <p class="ub-cat__tag">CATEGORY B</p>
+          <h3>Mascot Theme Design</h3>
+          <p class="ub-cat__sub">Imagine the Bear's Next Adventure</p>
+          <p class="ub-cat__desc">From camping and travel to outdoor work and exploration, show us a new side of our mascot.</p>
+          <a class="ub-btn ub-btn--sm" href="{{ mc_submit }}?cat=B">SUBMIT NOW</a>
+        </div>
+      </article>
+      <article class="ub-cat ub-rv">
+        <div class="ub-cat__media"><img src="{{ 'ulefone-ip-3-3.webp' | asset_url }}" width="748" height="446" alt="Three Ulefone Bear expressions: festive, powerful and playful" loading="lazy" decoding="async"></div>
+        <div class="ub-cat__body">
+          <p class="ub-cat__count" data-cat-count="c"><strong>0</strong>Entries</p>
+          <p class="ub-cat__tag">CATEGORY C</p>
+          <h3>Animated Mascot Expressions</h3>
+          <p class="ub-cat__sub">Bring the Bear to Life</p>
+          <p class="ub-cat__desc">Create lively animations that can be used across social media, apps, and other digital experiences.</p>
+          <a class="ub-btn ub-btn--sm" href="{{ mc_submit }}?cat=C">SUBMIT NOW</a>
+        </div>
+      </article>
+    </div>
+    <!-- 参赛数据可视化（数字来自 Google 表格 Stats 页，手动填写） -->
+    <div class="ub-stats ub-rv" id="ub-entries" data-stats>
+      <!-- 参赛数据可视化：数字来自 Google 表格 Stats 页（手动填写），一直显示 -->
+      <div class="ub-stats__grid">
+        <div>
+          <p class="ub-stats__label"><span class="ub-live"></span><span data-live-label>Entries so far</span></p>
+          <div class="ub-stats__num" data-total>0</div>
+          <p class="ub-stats__cap" data-cap>creative entries from around the world — and counting.</p>
+          <div class="ub-stats__meta">
+            <div><strong data-countries>0</strong>Countries &amp; Regions</div>
+            <div><strong data-days>–</strong><span data-days-label>Days Left to Submit</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="ub-bars">
+            <div class="ub-bar"><div class="ub-bar__top"><span>Category A · Mascot Naming</span><strong data-n="a">0</strong></div><div class="ub-bar__track"><div class="ub-bar__fill" data-bar="a"></div></div></div>
+            <div class="ub-bar"><div class="ub-bar__top"><span>Category B · Mascot Theme Design</span><strong data-n="b">0</strong></div><div class="ub-bar__track"><div class="ub-bar__fill" data-bar="b"></div></div></div>
+            <div class="ub-bar"><div class="ub-bar__top"><span>Category C · Animated Mascot Expressions</span><strong data-n="c">0</strong></div><div class="ub-bar__track"><div class="ub-bar__fill" data-bar="c"></div></div></div>
+          </div>
+          <div data-goal-wrap>
+            <div class="ub-paws" data-paws aria-hidden="true"></div>
+            <p class="ub-paws__note" data-goal-note>Road to 1,000 entries · each paw = 25 entries</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 4. TIMELINE ============ -->
+<section class="ub-section ub-tl-wrap" id="ub-timeline">
+  <div class="ub-wrap">
+    <div class="ub-head ub-rv"><h2 class="ub-h2 ub-h2--caps">Timeline</h2></div>
+    <ol class="ub-tl ub-rv" data-timeline>
+      <li data-date="2026-11-04T00:00:00+08:00">
+        <span class="ub-tl__ic"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="26" height="26" rx="2"/><circle cx="15" cy="16" r="7"/><circle cx="15" cy="16" r="3"/><path d="M15 16l7-7M19 9h3v3"/></svg></span>
+        <div class="ub-tl__date">Nov 4, <br>2026<span class="ub-tl__now">NOW</span></div>
+        <div class="ub-tl__track"><span class="ub-tl__dot"></span></div>
+        <p class="ub-tl__title">The contest officially begins.</p>
+      </li>
+      <li data-date="2026-12-04T23:59:59+08:00">
+        <span class="ub-tl__ic"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="26" height="26" rx="2"/><path d="M8 8h12M8 12h12M8 16h6"/><circle cx="20" cy="20" r="4.5"/><path d="M18 20l1.5 1.5 2.5-3"/></svg></span>
+        <div class="ub-tl__date">Dec 4, <br>2026<span class="ub-tl__now">NOW</span></div>
+        <div class="ub-tl__track"><span class="ub-tl__dot"></span></div>
+        <p class="ub-tl__title">Last day to submit your entry.</p>
+      </li>
+      <li data-date="2026-12-18T00:00:00+08:00">
+        <span class="ub-tl__ic"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="26" height="26" rx="2"/><circle cx="15" cy="10" r="3.5"/><path d="M8.5 21c1-4 3.5-6 6.5-6s5.5 2 6.5 6"/><path d="M15 19.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg></span>
+        <div class="ub-tl__date">Dec 18, <br>2026<span class="ub-tl__now">NOW</span></div>
+        <div class="ub-tl__track"><span class="ub-tl__dot"></span></div>
+        <p class="ub-tl__title">Review Results</p>
+        <div class="ub-tl__desc"><span><b>Category A:</b>10 finalists selected.</span><span><b>Categories B and C:</b>Judging completed.</span></div>
+      </li>
+      <li data-date="2026-12-21T00:00:00+08:00">
+        <span class="ub-tl__ic"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="26" height="26" rx="2"/><path d="M7 19h16v5H7zM10 19v-3h10v3"/><path d="M13 16l3-8 4 1.5-3 6.5"/></svg></span>
+        <div class="ub-tl__date">Dec 21, <br>2026<span class="ub-tl__now">NOW</span></div>
+        <div class="ub-tl__track"><span class="ub-tl__dot"></span></div>
+        <p class="ub-tl__title">Voting Opens</p>
+        <div class="ub-tl__desc"><span><b>Category A:</b>Public voting begins.</span></div>
+      </li>
+      <li data-date="2027-01-01T00:00:00+08:00">
+        <span class="ub-tl__ic"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="26" height="26" rx="2"/><path d="M7 19h16v5H7zM10 19v-3h10v3"/><path d="M12 13h8"/></svg></span>
+        <div class="ub-tl__date">Jan 1, <br>2027<span class="ub-tl__now">NOW</span></div>
+        <div class="ub-tl__track"><span class="ub-tl__dot"></span></div>
+        <p class="ub-tl__title">Voting Ends</p>
+        <div class="ub-tl__desc"><span><b>Category A:</b>Public voting closes.</span></div>
+      </li>
+      <li data-date="2027-01-07T00:00:00+08:00">
+        <span class="ub-tl__ic"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="26" height="26" rx="2"/><circle cx="15" cy="12" r="5.5"/><path d="M11.5 16.5L10 24l5-2.5 5 2.5-1.5-7.5"/><path d="M15 9.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z" fill="currentColor" stroke="none"/></svg></span>
+        <div class="ub-tl__date">Jan 7, <br>2027<span class="ub-tl__now">NOW</span></div>
+        <div class="ub-tl__track"><span class="ub-tl__dot"></span></div>
+        <p class="ub-tl__title">Winners Announced</p>
+        <p class="ub-tl__title">Winners of all three categories are announced.</p>
+      </li>
+    </ol>
+    <p class="ub-note">*All dates and deadlines are based on Beijing Time (UTC+8).</p>
+  </div>
+</section>
+
+<!-- ============ 5. PRIZES ============ -->
+<section class="ub-section" id="ub-prizes" style="padding-top:0">
+  <div class="ub-wrap">
+    <div class="ub-head ub-rv">
+      <h2 class="ub-h2">Your Creativity Deserves Recognition.</h2>
+      <p class="ub-lead">Celebrate your creativity and become part of the Ulefone Bear's journey. Outstanding entries will be recognized and rewarded.</p>
+    </div>
+    <div class="ub-prizes-wrap">
+      <div class="ub-pool ub-rv">
+        <img src="{{ 'ulefone-ip-6-1.webp' | asset_url }}" width="2291" height="422" alt="" loading="lazy" decoding="async">
+        <div class="ub-pool__in">
+          <p class="ub-pool__k">TOTAL PRIZE POOL</p>
+          <p class="ub-pool__v"><small>€</small>3,000</p>
+          <p class="ub-pool__s">Three Categories. Endless Possibilities.</p>
+        </div>
+      </div>
+      <div class="ub-prizes">
+        <div class="ub-prize ub-rv">
+          <img src="{{ 'ulefone-ip-6-2.webp' | asset_url }}" width="755" height="863" alt="" loading="lazy" decoding="async">
+          <p class="ub-prize__tag">CATEGORY A</p>
+          <div class="ub-prize__mid"><h3 class="ub-prize__name">Mascot Naming</h3><p class="ub-prize__amt"><small>€</small>1,000</p><p class="ub-prize__cnt">1 Winner + 9 Finalists</p></div>
+          <ul class="ub-prize__list">
+            <li><b>Grand Prize</b><span><em>€550</em>× 1 + E-certificate</span></li>
+            <li><b>Finalist Prizes</b><span><em>€50</em>× 9 + E-certificate</span></li>
+          </ul>
+        </div>
+        <div class="ub-prize ub-prize--single ub-rv">
+          <img src="{{ 'ulefone-ip-6-3.webp' | asset_url }}" width="755" height="863" alt="" loading="lazy" decoding="async">
+          <p class="ub-prize__tag">CATEGORY B</p>
+          <div class="ub-prize__mid"><h3 class="ub-prize__name">Mascot Theme Design</h3><p class="ub-prize__amt"><small>€</small>1,000</p><p class="ub-prize__cnt">5 Winning Entries</p></div>
+          <ul class="ub-prize__list"><li><b>Prize per Winning Entry</b><span><em>€200</em>+ E-certificate</span></li></ul>
+        </div>
+        <div class="ub-prize ub-prize--single ub-rv">
+          <img src="{{ 'ulefone-ip-6-4.webp' | asset_url }}" width="755" height="863" alt="" loading="lazy" decoding="async">
+          <p class="ub-prize__tag">CATEGORY C</p>
+          <div class="ub-prize__mid"><h3 class="ub-prize__name">Animated Mascot<br>Expressions</h3><p class="ub-prize__amt"><small>€</small>1,000</p><p class="ub-prize__cnt">5 Winning Entries</p></div>
+          <ul class="ub-prize__list"><li><b>Prize per Winning Entry</b><span><em>€200</em>+ E-certificate</span></li></ul>
+        </div>
+      </div>
+    </div>
+    <ul class="ub-fine">
+      <li>Prize Options: Winners may choose a cash prize or Ulefone products of equivalent value, subject to availability and applicable rules.</li>
+      <li>Category A – Mascot Naming: The Grand Prize winner agrees to Ulefone's worldwide commercial use of the winning name, including for branding, marketing, and promotional purposes. Ulefone may apply for trademark registration at its discretion. The winner must sign a Rights Confirmation Agreement before receiving the prize.</li>
+      <li>Categories B and C – Mascot Theme Design and Animated Mascot Expressions: Winners agree to transfer all legally transferable rights they own or control in their winning entries, including applicable copyright, to Ulefone. The prize constitutes full compensation for the transfer and related obligations, except where otherwise required by law. Winners must sign an Intellectual Property Assignment Agreement before receiving their prizes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6. HOW TO PARTICIPATE ============ -->
+<section class="ub-section" id="ub-how" style="padding-top:0">
+  <div class="ub-wrap">
+    <div class="ub-head ub-rv">
+      <h2 class="ub-h2">How to Participate</h2>
+      <p class="ub-lead" style="margin-top:8px">Three Steps to Join the Fun.</p>
+    </div>
+    <div class="ub-steps ub-rv">
+      <div class="ub-step"><div class="ub-step__n">01</div><h3>Choose Your Challenge</h3><p>Pick one or more categories: Naming, Theme Design, or Animated Expressions.</p></div>
+      <div class="ub-step"><div class="ub-step__n">02</div><h3>Create and Submit</h3><p>Share your idea, upload your artwork or provide a work link, and complete the required submission details.</p></div>
+      <div class="ub-step"><div class="ub-step__n">03</div><h3>Let Your Creativity Shine</h3><p>Our judging team will review the submissions. Naming finalists will proceed to public voting, while Theme Design and Animated Expression winners will be selected through internal judging.</p></div>
+    </div>
+    <p class="ub-ai-note ub-rv">AI tools are welcome, but participants must disclose their use and ensure that submitted work complies with applicable rights and contest rules.</p>
+
+  </div>
+</section>
+
+<!-- ============ 7. TRAITS ============ -->
+<section class="ub-section" id="ub-traits" style="padding-top:0;padding-bottom:24px">
+  <div class="ub-wrap"><h2 class="ub-h2 ub-rv">What Makes a Great Ulefone Bear?</h2></div>
+  <div class="ub-traits ub-rv">
+    <div class="ub-traits__stage">
+      <img src="{{ 'ulefone-ip-8s.webp' | file_url }}" width="2560" height="1440" alt="The Ulefone Bear surrounded by its five traits: Resilient, Reliable, Smart, Adventurous and Friendly" loading="lazy" decoding="async">
+      <p class="ub-trait" style="left:32.75%;top:30.8%">Resilient</p>
+      <p class="ub-trait" style="left:65.75%;top:32.2%">Friendly</p>
+      <p class="ub-trait" style="left:18.2%;top:55.3%">Reliable</p>
+      <p class="ub-trait" style="left:78.25%;top:72.2%">Adventurous</p>
+      <p class="ub-trait" style="left:33.6%;top:82%">Smart</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. RESOURCES（12 月 4 日后自动下线） ============ -->
+<section class="ub-section" id="ub-resources" data-resources data-offline-after="2026-12-04T23:59:59+08:00" style="padding-top:40px">
+  <div class="ub-wrap">
+    <div class="ub-head ub-rv">
+      <h2 class="ub-h2">Official Ulefone Bear Resources</h2>
+      <p class="ub-lead">Before you start, get to know the official Ulefone Bear. Use the reference materials below for inspiration and guidance while keeping the character recognizable and consistent with its original design.</p>
+    </div>
+    <div class="ub-res">
+      <div class="ub-res__card ub-res__card--1 ub-rv">
+        <img src="{{ 'ulefone-ip-9-1.webp' | asset_url }}" width="685" height="814" alt="Ulefone Bear character turnaround: front, three-quarter, side and back views" loading="lazy" decoding="async">
+        <span class="ub-res__n">01</span>
+        <div class="ub-res__body">
+          <h3>Official Character Reference</h3>
+          <ul><li>Character Turnaround Sheet</li><li>High-Resolution Front View</li></ul>
+          <a class="ub-btn" href="#" data-dl="01" download>Download</a>
+        </div>
+      </div>
+      <div class="ub-res__card ub-res__card--2 ub-rv">
+        <img src="{{ 'ulefone-ip-9-2.webp' | asset_url }}" width="822" height="976" alt="Theme design example: the Ulefone Bear as a motorcycle rider" loading="lazy" decoding="async">
+        <span class="ub-res__n">02</span>
+        <div class="ub-res__body">
+          <h3>Theme Design<br>Inspiration</h3>
+          <a class="ub-btn" href="#" data-dl="02" download>Download</a>
+        </div>
+      </div>
+      <div class="ub-res__card ub-res__card--3 ub-rv">
+        <img src="{{ 'ulefone-ip-9-3.webp' | asset_url }}" width="686" height="814" alt="Six official Ulefone Bear animation examples" loading="lazy" decoding="async">
+        <span class="ub-res__n">03</span>
+        <div class="ub-res__body">
+          <h3>Animation<br>Inspiration</h3>
+          <a class="ub-btn" href="#" data-dl="03" download>Download</a>
+        </div>
+      </div>
+    </div>
+    <p class="ub-res__closed">The submission period has ended, and the official resources are no longer available for download.</p>
+  </div>
+</section>
+
+<!-- ============ 9. FAQ ============ -->
+<section class="ub-section" id="ub-faq" style="padding-top:24px">
+  <div class="ub-wrap">
+    <div class="ub-head ub-rv"><h2 class="ub-h2">FAQ</h2></div>
+    <div class="ub-faq">
+      <details><summary>1. Who can participate?</summary><div class="ub-faq__a"><p>The contest is open to creative enthusiasts worldwide who are at least 18 years old, except where prohibited or restricted by applicable law. Whether you&#x27;re a Ulefone fan, designer, animator, AI creator, or simply someone with a great idea, we&#x27;d love to see your creativity!</p></div></details>
+      <details><summary>2. Is the contest free to enter?</summary><div class="ub-faq__a"><p>Yes, participation is completely free! No purchase is necessary to enter or win.</p></div></details>
+      <details><summary>3. Can I enter more than one category or submit multiple entries?</summary><div class="ub-faq__a"><p>Absolutely! You can enter multiple categories and submit more than one entry, as long as each submission meets the requirements of its respective category.</p></div></details>
+      <details><summary>4. Can I use AI tools to create my submission?</summary><div class="ub-faq__a"><p>Yes! AI-assisted creation is welcome across all three categories. If you use AI tools, simply disclose which tools you used and briefly explain how they contributed to your work.</p><p>Please make sure your submission complies with the contest rules and does not knowingly infringe the rights of others.</p></div></details>
+      <details><summary>5. Do I need professional design or animation skills to participate?</summary><div class="ub-faq__a"><p>Not at all! Category A is open to anyone with a creative naming idea. For Categories B and C, you&#x27;re welcome to use AI tools, digital illustration, 3D design, animation software, or other creative methods that meet the submission requirements.</p></div></details>
+      <details><summary>6. Can I change the original Ulefone Bear design?</summary><div class="ub-faq__a"><p>You can get creative with the Bear&#x27;s clothing, accessories, expressions, poses, actions, and themed settings. However, please preserve its recognizable core features, including its body proportions and facial characteristics.</p><p>Our goal is to explore exciting new looks and expressions for the same Ulefone Bear, rather than create an entirely new character.</p></div></details>
+      <details><summary>7. What should I submit for each category?</summary><div class="ub-faq__a"><p><strong>Category A – Mascot Naming</strong></p><p>Submit your proposed name and briefly explain its meaning or inspiration.</p><p><strong>Category B – Mascot Theme Design</strong></p><p>Submit your themed mascot design, including the required cover image, additional design images, and a short creative description.</p><p><strong>Category C – Animated Mascot Expressions</strong></p><p>Submit at least one animated expression, gesture, or action, along with a short creative description. Static images are not accepted. Each animation must be submitted separately.</p><p>Please refer to the submission form for detailed file specifications and requirements.</p></div></details>
+      <details><summary>8. When is the submission deadline?</summary><div class="ub-faq__a"><p>Submissions open on November 4, 2026, and close on December 4, 2026. All dates and deadlines follow Beijing Time (UTC+8).</p></div></details>
+      <details><summary>9. How will the winners be selected?</summary><div class="ub-faq__a"><p><strong>Category A:</strong> The Ulefone team will shortlist ten candidate names and conduct preliminary trademark and legal checks. The shortlisted names will then enter public voting. The eligible name receiving the most valid votes will be selected as the winner, subject to final verification.</p><p><strong>Categories B and C:</strong> Winners will be selected by the Ulefone judging team based on creativity, originality, quality, brand suitability, and compliance with the contest rules. There will be no public voting for these categories.</p></div></details>
+      <details><summary>10. When will the winners be announced?</summary><div class="ub-faq__a"><p>The winners will be announced on January 7, 2027, through Ulefone&#x27;s official channels. Potential winners will also be contacted using the information provided during submission.</p></div></details>
+      <details><summary>11. What prizes can I win?</summary><div class="ub-faq__a"><p>The contest offers a total prize pool of <strong>€3,000</strong>:</p><ul><li><strong>Category A:</strong> One Grand Prize of €550 and nine Finalist Prizes of €50 each.</li><li><strong>Category B:</strong> Five winning entries, €200 each.</li><li><strong>Category C:</strong> Five winning entries, €200 each.</li></ul><p>Winners may choose cash rewards or Ulefone products of equivalent value, subject to availability and applicable rules.</p></div></details>
+      <details><summary>12. Do I need to pay taxes on my prize?</summary><div class="ub-faq__a"><p>Prize-related taxes and reporting requirements depend on applicable laws. Winners are responsible for any personal taxes or reporting obligations required by law. Where legally required, the Organizer may withhold or report applicable amounts.</p></div></details>
+      <details><summary>13. Who owns the rights to names submitted in Category A?</summary><div class="ub-faq__a"><p>Participants retain any rights they may legally hold in their submitted names, subject to the contest-related usage permissions described in the official Rules and Rights.</p><p>If your name is selected as the winning name, Ulefone may use it for branding, marketing, merchandise, software, and other commercial purposes. The Grand Prize winner must sign a separate Rights Confirmation Agreement before receiving the prize.</p><p>Ulefone may also apply to register the winning name as a trademark where appropriate, but is not required to do so.</p></div></details>
+      <details><summary>14. Who owns the rights to designs and animations submitted in Categories B and C?</summary><div class="ub-faq__a"><p>Participants retain their rights in non-winning entries, excluding Ulefone&#x27;s pre-existing brand assets and any third-party materials.</p><p>For winning entries, winners must sign an Intellectual Property Assignment Agreement to transfer all legally transferable rights they own or control in their winning works to Ulefone.</p><p>The prize serves as compensation for the rights transferred and other obligations specified in the agreement. Ulefone may then use the transferred rights for branding, merchandise, software, marketing, and other commercial applications.</p></div></details>
+      <details><summary>15. Can Ulefone modify a winning design or animation?</summary><div class="ub-faq__a"><p>Yes. Winning entries may serve as the starting point for further creative development.</p><p>Ulefone may modify, refine, redesign, or adapt winning works to meet branding, manufacturing, technical, legal, or other business requirements. The final version used commercially may differ from the original winning entry.</p><p>Such modifications will be governed by the applicable rights assignment agreement and relevant laws.</p></div></details>
+      <details><summary>16. Can I share my entry on social media?</summary><div class="ub-faq__a"><p>Of course! We&#x27;d love to see you share your creativity with the world.</p><p>You&#x27;re welcome to post your entry on social media, tag Ulefone&#x27;s official global account, and use <strong>#UlefoneBearContest</strong>.</p><p>Social media sharing is encouraged but not required to enter the Contest. Please make sure your post complies with the contest rules and applicable platform policies.</p></div></details>
+      <details><summary>17. Can I use my submitted work after the contest?</summary><div class="ub-faq__a"><p>For non-winning entries, you retain the rights to your original contributions and may continue using them, provided you respect Ulefone&#x27;s pre-existing brand assets and any applicable third-party rights.</p><p>For winning entries in Categories B and C, further use is subject to the Intellectual Property Assignment Agreement. Winners may identify themselves as the original creators and display their works in personal portfolios under the conditions specified in the agreement.</p><p>For more details, please refer to the official <a href="{{ mc_rules }}">Rules and Rights</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. RULES teaser ============ -->
+<section class="ub-section" id="ub-rules" style="padding-top:24px">
+  <div class="ub-wrap">
+    <div class="ub-head ub-rv"><h2 class="ub-h2">Rules and Rights</h2></div>
+    <div class="ub-rules">
+      <div class="ub-rules__clip">
+        <h3>1. Organizer and Eligibility</h3>
+        <p>The Ulefone Mascot Co-Creation Contest (the "Contest") is organized by Shenzhen Gotron Electronic Co., Ltd. (the "Organizer") under the Ulefone brand.</p>
+        <p>The Contest is free to enter and open to participants worldwide, except where prohibited or restricted by applicable law.</p>
+        <p>Participants must be at least 18 years old at the time of entry. Participants must provide accurate and valid contact information. The Organizer reserves the right to request reasonable proof of age, identity, or eligibility before awarding any prize.</p>
+        <p>By entering the Contest, participants confirm that they meet the eligibility requirements and agree to comply with these Rules and Rights (the "Rules").</p>
+        <h3>2. Contest Categories and Submissions</h3>
+        <p>Participants may enter one or more categories, provided that each submission meets the requirements of the relevant category.</p>
+        <ul>
+        <li>Category A: Mascot Naming — Submit a proposed name for the Ulefone Bear.</li>
+        <li>Category B: Mascot Theme Design — Create a themed version of the Ulefone Bear based on its official character design.</li>
+        <li>Category C: Animated Mascot Expressions — Create animations featuring the Ulefone Bear&#x27;s expressions, gestures, or actions.</li>
+        </ul>
+        <p>Static images are not accepted in Category C. Each animation must be submitted as a separate entry and will be evaluated individually.</p>
+        <p>Participants must follow the submission instructions, file format requirements, and deadlines published on the official Contest page.</p>
+        <p>Entries that are incomplete, inaccessible, submitted after the deadline, or otherwise fail to meet the published requirements may be rejected or disqualified.</p>
+        <p>No purchase is necessary to enter or win. Purchasing Ulefone products does not increase the chances of winning.</p>
+        <h3>3. Originality and Third-Party Rights</h3>
+        <p>Participants must have created their submissions themselves or obtained all necessary rights and permissions to submit them and comply with these Rules.</p>
+        <p>Submissions must not knowingly infringe the copyright, trademarks, design rights, privacy rights, publicity rights, or other legal rights of any third party.</p>
+        <p>Participants must not plagiarize, misappropriate, or unlawfully copy the work of others.</p>
+        <p>If a submission incorporates third-party elements, including images, illustrations, graphics, fonts, music, audio, or other materials, participants must ensure that their use of such elements is appropriately authorized.</p>
+        <p>Participants must not submit work subject to ownership disputes, conflicting exclusive licenses, or other restrictions that would prevent them from fulfilling their obligations if selected as winners.</p>
+        <p>For potential winning entries, the Organizer may request additional information or supporting documentation concerning originality, ownership, licenses, permissions, or other relevant rights.</p>
+        <p>If necessary, the Organizer may require certain elements to be modified, replaced, or appropriately licensed before confirming an award.</p>
+        <p>To the extent permitted by applicable law, participants are responsible for claims, direct losses, and reasonable costs arising from their material breach of these obligations.</p>
+      </div>
+      <div class="ub-rules__more"><a class="ub-btn ub-btn--yellow ub-btn--block" href="{{ mc_rules }}">Read More</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. FINAL CTA ============ -->
+<section class="ub-section" style="padding-top:0">
+  <div class="ub-wrap">
+    <div class="ub-cta ub-rv">
+      <h2>Ready to Create Something Bold?</h2>
+      <p>Whether it's a name, a new adventure, or a playful expression, your idea could become part of the Ulefone Bear's story.</p>
+      <a class="ub-btn ub-btn--yellow ub-btn--block" href="{{ mc_submit }}">Join the Contest</a>
+    </div>
+  </div>
+</section>
+
+{% render 'mascot-contest-config' %}
+<script src="{{ 'mascot-contest.js' | asset_url }}" defer></script>
+</div>

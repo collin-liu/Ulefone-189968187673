@@ -1,0 +1,291 @@
+{%- comment -%}
+  Ulefone Mascot Co-Creation Contest 2026 — submission form
+  Pages in Shopify admin (Online Store → Pages), each using its own template:
+    /pages/bear-contest          → template "page.mascot-contest"
+    /pages/bear-contest-submit   → template "page.mascot-contest-submit"
+    /pages/bear-contest-rules    → template "page.mascot-contest-rules"
+  If you use different handles, change the three lines below (same in all three templates).
+  Shared settings (Apps Script URL, video, download links): snippets/mascot-contest-config.liquid
+{%- endcomment -%}
+{%- assign mc_home = '/pages/bear-contest' -%}
+{%- assign mc_submit = '/pages/bear-contest-submit' -%}
+{%- assign mc_rules = '/pages/bear-contest-rules' -%}
+{{ 'mascot-contest.css' | asset_url | stylesheet_tag }}
+{{ 'mascot-submit.css' | asset_url | stylesheet_tag }}
+<div class="ub ub-subpage">
+<script>document.documentElement.classList.add('ub-js')</script>
+<!-- ============ FORM VIEW ============ -->
+<main data-view="form">
+  <header class="ub-sub-hero">
+    <div class="ub-wrap">
+      <a class="ub-back" href="{{ mc_home }}">← Back to contest</a>
+      <img src="{{ 'mascot-bear-avatar.webp' | asset_url }}" width="240" height="240" alt="" decoding="async">
+      <span class="ub-eyebrow">Ulefone Mascot Co-Creation Contest</span>
+      <h1>Submit Your Entry</h1>
+      <p>Let's Design the Ulefone Bear Together</p>
+    </div>
+  </header>
+
+  <form class="ub-form-wrap" data-form novalidate>
+    <div class="ub-window" data-window hidden></div>
+
+    <!-- 1. Category -->
+    <section class="ub-card">
+      <h2 class="ub-card__h"><span>1</span>Choose Your Category</h2>
+      <p class="ub-card__intro">Select the category you would like to enter. Please submit each entry separately.</p>
+      <div class="ub-pick" role="radiogroup" aria-label="Category">
+        <div><input type="radio" name="category" id="catA" value="A"><label for="catA"><small>CATEGORY A</small><strong>Mascot Naming</strong></label></div>
+        <div><input type="radio" name="category" id="catB" value="B"><label for="catB"><small>CATEGORY B</small><strong>Mascot Theme Design</strong></label></div>
+        <div><input type="radio" name="category" id="catC" value="C"><label for="catC"><small>CATEGORY C</small><strong>Animated Mascot Expressions</strong></label></div>
+      </div>
+      <!-- 上传要求 / 文件大小限制（从活动页移到这里） -->
+      <div class="ub-reqs" id="ub-requirements">
+        <h3 class="ub-reqs__h ub-reqs__h--form">Submission Requirements</h3>
+        <div class="ub-reqs__grid">
+          <div class="ub-reqs__card">
+            <small>CATEGORY A</small><h4>Mascot Naming</h4>
+            <dl>
+              <div><dt>Format</dt><dd>Text only — no files needed</dd></div>
+              <div><dt>Name</dt><dd>Up to 50 characters</dd></div>
+              <div><dt>Meaning</dt><dd>Up to 600 characters</dd></div>
+            </dl>
+          </div>
+          <div class="ub-reqs__card">
+            <small>CATEGORY B</small><h4>Mascot Theme Design</h4>
+            <p class="ub-reqs__way">Upload Design Files</p>
+            <dl>
+              <div><dt>Formats</dt><dd>JPG or PNG</dd></div>
+              <div><dt>File size</dt><dd><mark>Max 3 MB</mark> per image</dd></div>
+              <div><dt>Cover</dt><dd>1 image, 1500 × 1500 px</dd></div>
+              <div><dt>Additional</dt><dd>2–10 images, each at least 1500 × 1500 px</dd></div>
+            </dl>
+            <p class="ub-reqs__way">Submit a Link</p>
+            <p class="ub-reqs__linktxt">Files too large? Select “Submit a Link” on the form and share a publicly accessible link to your work.</p>
+          </div>
+          <div class="ub-reqs__card">
+            <small>CATEGORY C</small><h4>Animated Mascot Expressions</h4>
+            <p class="ub-reqs__way">Upload Animation File</p>
+            <dl>
+              <div><dt>Formats</dt><dd>Animated files only: GIF, MP4, MOV, WebM or animated WebP / PNG</dd></div>
+              <div><dt>File size</dt><dd><mark>Max 6 MB</mark> per file</dd></div>
+              <div><dt>Size</dt><dd>Min. 600 px on the shorter side (1080 px+ recommended)</dd></div>
+              <div><dt>Per entry</dt><dd>1 animation — static images are not accepted</dd></div>
+            </dl>
+            <p class="ub-reqs__way">Submit a Link</p>
+            <p class="ub-reqs__linktxt">Files too large? Select “Submit a Link” on the form and share a publicly accessible link to your work.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <div data-after-cat hidden>
+      <!-- 2. Your info -->
+      <section class="ub-card">
+        <h2 class="ub-card__h"><span>2</span>Your Info</h2>
+        <div class="ub-grid2">
+          <div class="ub-field"><label for="f-name">Name / Creator Name<span class="ub-req">*</span></label><input class="ub-input" id="f-name" name="name" autocomplete="name" maxlength="100" required><p class="ub-err">Please enter your name.</p></div>
+          <div class="ub-field"><label for="f-email">Email Address<span class="ub-req">*</span></label><input class="ub-input" id="f-email" name="email" type="email" autocomplete="email" maxlength="150" required><p class="ub-err">Please enter a valid email address.</p></div>
+          <div class="ub-field"><label for="f-country">Country / Region<span class="ub-req">*</span></label><select class="ub-select" id="f-country" name="country" autocomplete="country-name" required><option value="">Select your country / region</option></select><p class="ub-err">Please select your country / region.</p></div>
+          <div class="ub-field"><label for="f-phone">Phone Number</label><input class="ub-input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div class="ub-field"><label for="f-social">Social Media Profile Link</label><input class="ub-input" id="f-social" name="social" type="url" placeholder="https://" maxlength="300"><p class="ub-err">Please enter a valid link starting with https://</p></div>
+          <div class="ub-field"><label for="f-portfolio">Portfolio / Website</label><input class="ub-input" id="f-portfolio" name="portfolio" type="url" placeholder="https://" maxlength="300"><p class="ub-err">Please enter a valid link starting with https://</p></div>
+        </div>
+        <p class="ub-help" style="margin:0">Please provide accurate contact information. Your email address will be our primary way to contact you if your entry is selected for an award. Your phone number and social media profile link are optional and may be used as alternative contact methods if needed.</p>
+      </section>
+
+      <!-- 3. Entry details -->
+      <section class="ub-card">
+        <h2 class="ub-card__h"><span>3</span>Entry Details</h2>
+
+        <!-- A · Naming -->
+        <div data-cat-panel="A" hidden>
+          <div class="ub-guide">
+            <p><strong>Category A · Mascot Naming</strong></p>
+            <p>Enter the name you propose for the Ulefone Bear. You may draw inspiration from the following approaches:</p>
+            <ol>
+              <li><strong>Ulefone-Inspired Names</strong> — Combine "Ule" or "Ulefone" with other words or names to create a distinctive name connected to the brand.</li>
+              <li><strong>Familiar and Friendly Names</strong> — Choose a simple, memorable name that suits the Ulefone Bear's personality and is easy to pronounce and remember.</li>
+              <li><strong>Names with Meaning</strong> — Draw inspiration from historical figures, legendary characters, or meaningful names that reflect the Ulefone Bear's personality.</li>
+            </ol>
+            <p class="ub-guide__warn">Please note: Please avoid names that are widely known as existing brands or trademarks, especially in the consumer electronics sector. Ulefone reserves the right to review proposed names for potential conflicts before selecting a winning name.</p>
+          </div>
+          <div class="ub-field"><label for="a-name">Proposed Name<span class="ub-req">*</span></label><p class="ub-help">Enter the name you propose for the Ulefone Bear (maximum 50 characters).</p><input class="ub-input" id="a-name" name="a_name" maxlength="50" data-count required><div class="ub-count"></div><p class="ub-err">Please enter a name.</p></div>
+          <div class="ub-field"><label for="a-meaning">Meaning and Inspiration<span class="ub-req">*</span></label><p class="ub-help">Briefly explain the meaning behind the name and why you think it suits the Ulefone Bear (maximum 600 characters).</p><textarea class="ub-textarea" id="a-meaning" name="a_meaning" maxlength="600" data-count required></textarea><div class="ub-count"></div><p class="ub-err">Please tell us about the meaning and inspiration.</p></div>
+        </div>
+
+        <!-- B · Theme design -->
+        <div data-cat-panel="B" hidden>
+          <div class="ub-guide">
+            <p><strong>Category B · Mascot Theme Design</strong></p>
+            <p>Enter your theme design for the Ulefone Bear. Your work may draw inspiration from outdoor work, adventure, camping, and travel. Through clothing, gear, accessories, and styling, showcase the Ulefone Bear's reliability, resilience, adventurous spirit, and energetic personality, reflecting Ulefone's brand positioning and characteristics.</p>
+            <p>Your design should retain the Ulefone Bear's core visual features while demonstrating creativity, recognizability, and visual appeal. You may use AI tools, digital illustration, 3D design, or other creative methods to complete your work.</p>
+            <p class="ub-guide__warn">Please preserve the mascot's defining features and original shape, including its body proportions and facial details. You may customize its expressions, poses, and clothing.</p>
+          </div>
+          <div class="ub-field"><label for="b-title">Entry Title / Theme Name<span class="ub-req">*</span></label><p class="ub-help">Enter a title or theme name for your design (maximum 100 characters).</p><input class="ub-input" id="b-title" name="b_title" maxlength="100" data-count required><div class="ub-count"></div><p class="ub-err">Please enter a title.</p></div>
+          <div class="ub-field"><label for="b-desc">Design Description<span class="ub-req">*</span></label><p class="ub-help">Briefly describe your design theme, inspiration, and creative concept (maximum 1000 characters).</p><textarea class="ub-textarea" id="b-desc" name="b_desc" maxlength="1000" data-count required></textarea><div class="ub-count"></div><p class="ub-err">Please describe your design.</p></div>
+
+          <div class="ub-field" data-mode-field="B">
+            <span class="ub-field__label">Upload Your Design<span class="ub-req">*</span></span>
+            <p class="ub-help">How would you like to submit your design?</p>
+            <div class="ub-seg">
+              <input type="radio" name="b_mode" id="b-mode-up" value="upload"><label for="b-mode-up">Upload Design Files</label>
+              <input type="radio" name="b_mode" id="b-mode-link" value="link"><label for="b-mode-link">Submit a Link</label>
+            </div>
+            <p class="ub-err">Please choose how to submit your design.</p>
+          </div>
+
+          <div data-mode="B-upload" hidden>
+            <dl class="ub-limits">
+              <div><dt>File formats</dt><dd>JPG or PNG</dd></div>
+              <div><dt>File size</dt><dd>Maximum <b>3 MB</b> per image</dd></div>
+              <div><dt>Cover image</dt><dd>1 image, 1500 × 1500 px (square)</dd></div>
+              <div><dt>Additional images</dt><dd>2–10 images, each at least 1500 × 1500 px (at least 2 required)</dd></div>
+            </dl>
+            <div class="ub-field" data-upload="cover" data-max="1" data-maxmb="3" data-accept="image/jpeg,image/png" data-min="1500" data-square="1">
+              <p class="ub-subhead">Cover Image<span class="ub-req">*</span></p>
+              <label class="ub-drop"><input type="file" accept="image/jpeg,image/png"><div class="ub-drop__plus"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><strong>Click or drag your cover image here</strong><span>JPG / PNG · max 3 MB · 1500 × 1500 px</span></label>
+              <div class="ub-thumbs"></div><div class="ub-file-err"></div>
+              <p class="ub-err">Please upload a cover image.</p>
+            </div>
+            <div class="ub-field" data-upload="extra" data-max="10" data-minfiles="2" data-maxmb="3" data-accept="image/jpeg,image/png" data-min="1500">
+              <p class="ub-subhead">Additional High-Resolution Images<span class="ub-req">*</span><span class="ub-opt">2–10 images</span></p>
+              <label class="ub-drop"><input type="file" accept="image/jpeg,image/png" multiple><div class="ub-drop__plus"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><strong>Click or drag images here</strong><span>JPG / PNG · max 3 MB each · min 1500 × 1500 px · <b data-left>10</b> left</span></label>
+              <div class="ub-thumbs"></div><div class="ub-file-err"></div>
+              <p class="ub-err">Please upload at least 2 additional images.</p>
+            </div>
+          </div>
+          <div data-mode="B-link" hidden>
+            <div class="ub-field"><label for="b-link">Link to Your Work<span class="ub-req">*</span></label><p class="ub-help">Please provide a link to your work and make sure it is accessible for viewing or downloading without requesting additional permissions.</p><input class="ub-input" id="b-link" name="b_link" type="url" placeholder="https://" maxlength="500"><p class="ub-err">Please enter a valid link starting with https://</p></div>
+          </div>
+        </div>
+
+        <!-- C · Animation -->
+        <div data-cat-panel="C" hidden>
+          <div class="ub-guide">
+            <p><strong>Category C · Animated Mascot Expressions</strong></p>
+            <p>Create fun, expressive animations that bring the Ulefone Bear to life. Your work may feature everyday greetings and interactions (e.g., Hello, Goodbye, Thank You, OK, Yes, No), positive emotions (e.g., happiness, excitement, laughter, pride, celebration), reactions (e.g., confusion, surprise, curiosity, embarrassment), or other emotions (e.g., sadness, worry, apology, comfort). Outdoor adventure-themed animations are also welcome.</p>
+            <p>Animations should be clear, engaging, and suitable for use across social media, apps, and other digital experiences. <strong>Static images are not accepted.</strong> Each animation must be submitted as a separate entry and will be judged individually.</p>
+            <p class="ub-guide__warn">Please preserve the mascot's defining features and original shape, including its body proportions and facial details. You may customize its expressions, poses, and clothing.</p>
+          </div>
+          <div class="ub-field"><label for="c-title">Animation Title<span class="ub-req">*</span></label><p class="ub-help">Enter a title for your animation (maximum 100 characters).</p><input class="ub-input" id="c-title" name="c_title" maxlength="100" data-count required><div class="ub-count"></div><p class="ub-err">Please enter a title.</p></div>
+          <div class="ub-field"><label for="c-desc">Animation Description<span class="ub-req">*</span></label><p class="ub-help">Briefly describe the emotions, actions, or usage scenarios conveyed by your animation (maximum 1000 characters).</p><textarea class="ub-textarea" id="c-desc" name="c_desc" maxlength="1000" data-count required></textarea><div class="ub-count"></div><p class="ub-err">Please describe your animation.</p></div>
+
+          <div class="ub-field" data-mode-field="C">
+            <span class="ub-field__label">Upload Your Animation<span class="ub-req">*</span></span>
+            <p class="ub-help">How would you like to submit your animation?</p>
+            <div class="ub-seg">
+              <input type="radio" name="c_mode" id="c-mode-up" value="upload"><label for="c-mode-up">Upload Animation File</label>
+              <input type="radio" name="c_mode" id="c-mode-link" value="link"><label for="c-mode-link">Submit a Link</label>
+            </div>
+            <p class="ub-err">Please choose how to submit your animation.</p>
+          </div>
+
+          <div data-mode="C-upload" hidden>
+            <dl class="ub-limits">
+              <div><dt>File formats</dt><dd>GIF, MP4, MOV, WebM or animated WebP / PNG</dd></div>
+              <div><dt>File size</dt><dd>Maximum <b>6 MB</b> per file</dd></div>
+              <div><dt>Dimensions</dt><dd>Minimum 600 px on the shorter side; 1080 px or higher recommended</dd></div>
+              <div><dt>Files per entry</dt><dd>1 animation (submit each animation as a separate entry)</dd></div>
+            </dl>
+            <div class="ub-field" data-upload="anim" data-max="1" data-maxmb="6" data-accept="image/gif,video/mp4,video/quicktime,video/webm,image/webp,image/png,image/apng" data-min="600" data-animated="1">
+              <label class="ub-drop"><input type="file" accept=".gif,.mp4,.mov,.webm,.webp,.png,.apng,image/gif,video/mp4,video/quicktime,video/webm,image/webp,image/apng"><div class="ub-drop__plus"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><strong>Click or drag your animation here</strong><span>GIF / MP4 / MOV / WebM · max 6 MB · shorter side ≥ 600 px</span></label>
+              <div class="ub-thumbs"></div><div class="ub-file-err"></div>
+              <p class="ub-err">Please upload your animation.</p>
+            </div>
+          </div>
+          <div data-mode="C-link" hidden>
+            <div class="ub-field"><label for="c-link">Link to Your Animation<span class="ub-req">*</span></label><p class="ub-help">Please provide a link to your animation and make sure it is accessible for viewing or downloading without requesting additional permissions.</p><input class="ub-input" id="c-link" name="c_link" type="url" placeholder="https://" maxlength="500"><p class="ub-err">Please enter a valid link starting with https://</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. AI disclosure -->
+      <section class="ub-card">
+        <h2 class="ub-card__h"><span>4</span>AI Usage Disclosure</h2>
+        <div class="ub-field" data-ai-field>
+          <span class="ub-field__label">Did you use AI tools during the creative process?<span class="ub-req">*</span></span>
+          <div class="ub-seg" style="margin-top:8px">
+            <input type="radio" name="ai" id="ai-yes" value="Yes"><label for="ai-yes">Yes</label>
+            <input type="radio" name="ai" id="ai-no" value="No"><label for="ai-no">No</label>
+          </div>
+          <p class="ub-err">Please select Yes or No.</p>
+        </div>
+        <div data-ai-more hidden>
+          <p class="ub-help" style="margin-bottom:16px">If you used AI tools, please disclose the platform(s) used and how they contributed to your submission.</p>
+          <div class="ub-field"><label for="ai-platform">AI Platform(s) Used<span class="ub-req">*</span></label><input class="ub-input" id="ai-platform" name="ai_platform" maxlength="200" placeholder="e.g. Midjourney, ChatGPT, Stable Diffusion"><p class="ub-err">Please enter the AI platform(s) used.</p></div>
+          <div class="ub-field"><label for="ai-how">How Did AI Contribute to Your Submission?<span class="ub-req">*</span></label><textarea class="ub-textarea" id="ai-how" name="ai_how" maxlength="1000" data-count></textarea><div class="ub-count"></div><p class="ub-err">Please briefly explain how AI was used.</p></div>
+        </div>
+      </section>
+
+      <!-- 5. Declarations -->
+      <section class="ub-card">
+        <h2 class="ub-card__h"><span>5</span>Declarations and Agreements</h2>
+        <label class="ub-check" data-req><input type="checkbox" name="d_rights"><span><b>Third-Party Rights<span class="ub-req">*</span></b>I confirm that my submission does not knowingly infringe upon the rights of others and complies with the contest rules.</span></label>
+        <label class="ub-check" data-req><input type="checkbox" name="d_rules"><span><b>Contest Rules Acceptance<span class="ub-req">*</span></b>I have read and agree to the official <a href="{{ mc_rules }}" target="_blank" rel="noopener">Contest Rules and Rights</a>.</span></label>
+        <label class="ub-check"><input type="checkbox" name="d_share"><span><b>Social Media Sharing</b>I plan to share my entry on social media and tag the official Ulefone account using the contest hashtag #UlefoneBearContest.</span></label>
+      </section>
+
+      <!-- honeypot (anti-spam) -->
+      <div class="ub-hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="ub-submit">
+        <button class="ub-btn ub-btn--yellow" type="submit" data-submit>Submit Entry</button>
+        <p>Please review your information before submitting. Make sure all required fields are completed and your files or links are accessible.</p>
+      </div>
+    </div>
+  </form>
+</main>
+
+<!-- ============ UPLOAD PROGRESS ============ -->
+<div class="ub-progress" data-progress role="status" aria-live="polite">
+  <div class="ub-progress__box">
+    <div class="ub-spin"></div>
+    <h3 style="margin-top:20px" data-progress-title>Submitting your entry…</h3>
+    <div class="ub-progress__track"><div class="ub-progress__fill" data-progress-fill></div></div>
+    <p data-progress-text>Please keep this page open.</p>
+  </div>
+</div>
+
+<!-- ============ SUCCESS VIEW ============ -->
+<main class="ub-result ub-result--ok" data-view="ok" hidden>
+  <div class="ub-result__ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <span class="ub-eyebrow">Submission Successful</span>
+  <h1>Your Entry Is In!</h1>
+  <p>Thank you for being part of the Ulefone Bear's journey. We're excited to see your creativity!</p>
+  <div class="ub-ref">
+    <small>ENTRY REFERENCE</small>
+    <div class="ub-ref__id"><span data-entry-id>UB-A-000000</span><button class="ub-ref__copy" type="button" data-copy>Copy</button></div>
+    <p>Please keep your entry reference for future inquiries.</p>
+  </div>
+  <p class="ub-share">Want to share your creativity? Post your entry on social media, tag the official Ulefone account, and use <b>#UlefoneBearContest</b>.</p>
+  <div class="ub-result__btns">
+    <a class="ub-btn" href="{{ mc_submit }}">Submit Another Entry</a>
+    <a class="ub-btn ub-btn--ghost" href="{{ mc_home }}">Back to Contest</a>
+  </div>
+</main>
+
+<!-- ============ FAIL VIEW ============ -->
+<main class="ub-result ub-result--fail" data-view="fail" hidden>
+  <div class="ub-result__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></div>
+  <span class="ub-eyebrow">Submission Unsuccessful</span>
+  <h1>Sorry, we couldn't submit your entry.</h1>
+  <p>Please check the information below and try again.</p>
+  <div class="ub-whatnow">
+    <h3>What can you do?</h3>
+    <ul>
+      <li>Check that all required fields are completed.</li>
+      <li>Make sure your files meet the submission requirements.</li>
+      <li>Check your internet connection and try again.</li>
+    </ul>
+  </div>
+  <div class="ub-result__btns">
+    <button class="ub-btn ub-btn--yellow" type="button" data-retry>Try Again</button>
+    <a class="ub-btn ub-btn--ghost" href="{{ mc_submit }}">Back to Submission Form</a>
+  </div>
+  <p class="ub-result__foot">Your entry has not been submitted successfully. Please try again.</p>
+</main>
+
+{% render 'mascot-contest-config' %}
+<script src="{{ 'mascot-submit.js' | asset_url }}" defer></script>
+</div>

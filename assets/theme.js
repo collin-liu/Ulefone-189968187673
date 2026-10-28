@@ -693,7 +693,9 @@ $.fn.clickyBoxes = function(prefix){
 };
 // v1.0
 //Find out how wide scrollbars are on this browser
+// INP: cache result — it creates a temp element and forces a layout each call; the width doesn't change on a page
 $.scrollBarWidth = function(){
+  if (typeof $.scrollBarWidth._w === 'number') return $.scrollBarWidth._w;
   var $temp = $('<div/>').css({
     width: 100,
     height: 100,
@@ -703,6 +705,7 @@ $.scrollBarWidth = function(){
   }).prependTo('body');
   var w = $temp[0].offsetWidth - $temp[0].clientWidth;
   $temp.remove();
+  $.scrollBarWidth._w = w;
   return w;
 };//Restyle all select dropdowns
 //NOTE: Only for us on showcase until this can be replaced with jquery.selectreplace.v1.0.js
@@ -5436,8 +5439,8 @@ theme.OptionManager = new function(){
   }
 };
 ;
-theme.addControlPaddingToModal = function(){
-  $('.theme-modal.reveal > .inner').css('padding-top', theme.Nav().bar.height());
+theme.addControlPaddingToModal = function(navHeight){
+  $('.theme-modal.reveal > .inner').css('padding-top', typeof navHeight === 'number' ? navHeight : theme.Nav().bar.height());
 }
 
 theme.allowRTEFullWidthImages = function(container) {
@@ -7291,7 +7294,16 @@ jQuery(function($){
   });
 
   /// Some states are dependent on scroll position
+  // INP: coalesce to one run per frame — this handler reads layout (offset/outerHeight/getBoundingClientRect)
+  // and used to run on every scroll event, keeping the main thread busy right when users tap after scrolling
+  var scrollStateFrame = 0;
   $(window).on('scroll assessFeatureHeaders', function(){
+    if (!scrollStateFrame) {
+      scrollStateFrame = requestAnimationFrame(assessScrollState);
+    }
+  });
+  function assessScrollState(){
+    scrollStateFrame = 0;
     var scrollTop = $(window).scrollTop();
     var appearenceBuffer = 60;
     var windowBottom = scrollTop + $(window).height() - appearenceBuffer;
@@ -7305,7 +7317,7 @@ jQuery(function($){
       var height = $(this).outerHeight();
       return offset + height >= scrollTop && offset <= windowBottom;
     }).addClass('feature-header--visible');
-  });
+  }
 
   /// Side up and remove
   $.fn.slideUpAndRemove = function(speed = 200){
@@ -7647,20 +7659,27 @@ jQuery(function($){
 
   //Show existing modal container hidden on page
   window.showInPageModal = function($target){
+    // INP: do all layout reads before any DOM writes, so opening the menu forces at most one layout
+    var navHeight = theme.Nav().bar.height();
+    var scrollbarWidth = $.scrollBarWidth();
+    var needsScrollbarPad = scrollbarWidth > 0 && isPageScrollin(); // mobile: overlay scrollbars => 0, skip the measurement
+
     $target.removeClass('unreveal').addClass('reveal');
-    theme.addControlPaddingToModal();
+    theme.addControlPaddingToModal(navHeight);
     var $inputs = $target.find('.focus-me'); //Any inputs to highlight?
 
     $(this).addClass('active');
     //When body is under a modal, it is not allowed to scroll, so we need this to keep it the same width
-    if(isPageScrollin()) {
-      $('body, #site-control').css('padding-right', $.scrollBarWidth());
+    if(needsScrollbarPad) {
+      $('body, #site-control').css('padding-right', scrollbarWidth);
     }
     $('body').addClass('modal-active modal-opening').attr('data-modal-id', $target.attr('id'));
     $('a[tabindex]', $target).removeAttr('tabindex');
 
     if($inputs.length == 0) {
-      $target.closest('.theme-modal').focus(); // add focus for keyboard scrolling
+      // add focus for keyboard scrolling; preventScroll avoids a forced layout + scroll-into-view (modal is position:fixed)
+      var modalEl = $target.closest('.theme-modal')[0];
+      if (modalEl) { try { modalEl.focus({ preventScroll: true }); } catch (err) { modalEl.focus(); } }
     }else{
       if(theme.viewport.isSm()) {
         $inputs.focus();

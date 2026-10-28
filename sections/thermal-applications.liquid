@@ -1,0 +1,134 @@
+{%- comment -%}
+  Thermal Camera Applications landing page.
+  Performance: no JS, no extra stylesheet request — CSS is inlined and scoped to #ta-{{ section.id }}.
+  Images: first row eager (above the fold on desktop), the rest lazy; width/height always set to avoid CLS.
+{%- endcomment -%}
+{%- assign sid = 'ta-' | append: section.id -%}
+<style>
+#{{ sid }}{--ta-accent:#ffd100;--ta-ink:#111;--ta-muted:#5b5b5b;--ta-line:#e8e8e8;font-family:inherit;color:var(--ta-ink)}
+#{{ sid }} *{box-sizing:border-box}
+#{{ sid }} .ta-hero{background:#0e0e0f;color:#fff;text-align:center;padding:clamp(56px,8vw,104px) 20px clamp(48px,7vw,88px)}
+#{{ sid }} .ta-hero__in{max-width:820px;margin:0 auto}
+#{{ sid }} .ta-eyebrow{display:inline-block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ta-accent);margin:0 0 18px}
+#{{ sid }} .ta-hero h1{font-size:clamp(32px,4.2vw,54px);line-height:1.12;font-weight:600;margin:0 0 22px;color:#fff;letter-spacing:-.01em}
+#{{ sid }} .ta-hero p{font-size:clamp(16px,1.25vw,18px);line-height:1.7;color:#bdbdbd;margin:0}
+#{{ sid }} .ta-hero__bar{width:56px;height:3px;background:var(--ta-accent);margin:32px auto 0;border:0}
+#{{ sid }} .ta-wrap{max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px}
+#{{ sid }} .ta-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 32px}
+#{{ sid }} .ta-card{position:relative;display:flex;flex-direction:column;margin:0;text-align:left}
+#{{ sid }} .ta-media{display:block;aspect-ratio:210/109;border-radius:12px;overflow:hidden;background:#1a1a1a;margin:0 0 24px}
+#{{ sid }} .ta-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+#{{ sid }} .ta-card h2{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 12px;color:var(--ta-ink);text-align:inherit}
+#{{ sid }} .ta-card h2 a{color:inherit;text-decoration:none}
+#{{ sid }} .ta-card h2 a::after{content:"";position:absolute;inset:0;z-index:1}
+#{{ sid }} .ta-card p{font-size:15px;line-height:1.65;color:var(--ta-muted);margin:0 0 20px}
+#{{ sid }} .ta-cta{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--ta-ink);padding-bottom:4px;border-bottom:2px solid var(--ta-accent);align-self:flex-start}
+#{{ sid }} .ta-cta span{transition:transform .25s ease}
+#{{ sid }} .ta-card:hover .ta-media img{transform:scale(1.05)}
+#{{ sid }} .ta-card:hover .ta-cta span{transform:translateX(4px)}
+#{{ sid }} .ta-card h2 a:focus-visible{outline:none}
+#{{ sid }} .ta-card:focus-within{outline:2px solid var(--ta-ink);outline-offset:6px;border-radius:12px}
+#{{ sid }} .ta-products{margin:clamp(64px,7vw,96px) 0 0;padding:32px 36px;border:1px solid var(--ta-line);border-radius:14px;background:#fafafa;display:flex;gap:16px 40px;align-items:flex-start}
+#{{ sid }} .ta-products h3{flex:0 0 auto;font-size:17px;line-height:1.3;color:var(--ta-ink);font-weight:600;margin:7px 0 0}
+#{{ sid }} .ta-products .ta-list p{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+#{{ sid }} .ta-products .ta-list a{display:inline-block;font-size:14px;line-height:1;padding:10px 16px;border:1px solid #d6d6d6;border-radius:999px;color:var(--ta-ink);text-decoration:none;background:#fff;transition:border-color .2s,background .2s}
+#{{ sid }} .ta-products .ta-list a:hover{border-color:var(--ta-ink);background:var(--ta-accent)}
+@media (max-width:1099px){#{{ sid }} .ta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}}
+@media (max-width:749px){
+#{{ sid }} .ta-products{flex-direction:column;padding:24px 20px}
+#{{ sid }} .ta-products h3{margin:0}
+}
+@media (max-width:559px){
+#{{ sid }} .ta-wrap{padding:48px 16px}
+#{{ sid }} .ta-grid{grid-template-columns:1fr;gap:44px}
+#{{ sid }} .ta-media{margin-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){#{{ sid }} .ta-media img,#{{ sid }} .ta-cta span{transition:none}}
+</style>
+
+<div id="{{ sid }}">
+  <div class="ta-hero">
+    <div class="ta-hero__in">
+      {%- if section.settings.eyebrow != blank -%}<p class="ta-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1>{{ section.settings.heading | default: page.title | escape }}</h1>
+      {%- if section.settings.intro != blank -%}<p>{{ section.settings.intro | escape }}</p>{%- endif -%}
+      <hr class="ta-hero__bar">
+    </div>
+  </div>
+
+  <div class="ta-wrap">
+    <ul class="ta-grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign eager = false -%}
+        {%- if forloop.index <= 4 -%}{%- assign eager = true -%}{%- endif -%}
+        <li class="ta-card" {{ block.shopify_attributes }}>
+          <span class="ta-media">
+            {%- if block.settings.image != blank -%}
+              {%- if eager -%}
+                {{ block.settings.image | image_url: width: 800 | image_tag: widths: '320, 480, 640, 800', sizes: '(min-width: 1100px) 300px, (min-width: 560px) 46vw, 92vw', alt: block.settings.title, decoding: 'async' }}
+              {%- else -%}
+                {{ block.settings.image | image_url: width: 800 | image_tag: widths: '320, 480, 640, 800', sizes: '(min-width: 1100px) 300px, (min-width: 560px) 46vw, 92vw', alt: block.settings.title, loading: 'lazy', decoding: 'async' }}
+              {%- endif -%}
+            {%- elsif block.settings.image_fallback != blank -%}
+              <img src="{{ block.settings.image_fallback }}" alt="{{ block.settings.title | escape }}" width="210" height="109" decoding="async"{% unless eager %} loading="lazy"{% endunless %}>
+            {%- endif -%}
+          </span>
+          <h2><a href="{{ block.settings.url }}">{{ block.settings.title | escape }}</a></h2>
+          <p>{{ block.settings.text | escape }}</p>
+          <span class="ta-cta" aria-hidden="true">{{ section.settings.cta_label | escape }} <span>&rarr;</span></span>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- render 'thermal-devices', heading: section.settings.products_heading, handle: section.settings.devices_collection.handle -%}
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ section.settings.heading | default: page.title | json }},
+  "description": {{ section.settings.intro | json }},
+  "url": {{ canonical_url | json }},
+  "publisher": {"@type": "Organization", "name": "Ulefone", "url": {{ shop.url | json }}},
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": {{ section.blocks.size }},
+    "itemListElement": [
+      {%- for block in section.blocks -%}
+      {"@type": "ListItem", "position": {{ forloop.index }}, "name": {{ block.settings.title | json }}, "url": {{ shop.url | append: block.settings.url | json }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Thermal applications",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Thermal Imaging" },
+    { "type": "text", "id": "heading", "label": "Heading (H1)", "default": "Thermal Application Guides" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "cta_label", "label": "Card link label", "default": "Find Out More" },
+    { "type": "text", "id": "products_heading", "label": "Products heading", "default": "Devices with thermal imaging" },
+    { "type": "collection", "id": "devices_collection", "label": "Devices collection", "info": "Products shown as pills. Defaults to thermal-imaging-phone; also used by the 8 guide pages." }
+  ],
+  "blocks": [
+    {
+      "type": "application",
+      "name": "Application",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Recommended at least 800px wide. Overrides the fallback URL." },
+        { "type": "text", "id": "image_fallback", "label": "Fallback image URL", "info": "Used only when no image is picked above." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Description" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Thermal applications" }]
+}
+{% endschema %}

@@ -1,0 +1,340 @@
+{{ 'atom-3.css' | asset_url | stylesheet_tag: preload: true }}
+<style>
+@font-face {
+    font-family: Atom3-Demibold;
+    src: url('{{ 'MiSansLatin-Demibold.woff2' | asset_url }}') format('woff2');
+    font-display: swap;
+}
+@font-face {
+    font-family: Atom3-Regular;
+    src: url('{{ 'MiSansLatin-Regular.woff2' | asset_url }}') format('woff2');
+    font-display: swap;
+}
+</style>
+<link rel="preload" as="font" type="font/woff2" href="{{ 'MiSansLatin-Demibold.woff2' | asset_url }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ 'MiSansLatin-Regular.woff2' | asset_url }}" crossorigin>
+<link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-1.webp" fetchpriority="high" media="(min-width: 769px)">
+<link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-atom-3-01.webp" fetchpriority="high" media="(max-width: 768px)">
+<div class="for_nav">
+    <div id="faq_nav" style="">
+        <div class="wide">
+            <div class="sub_nav">
+                <div class="ProName fl">Atom 3</div>
+                <ul class="nav fr">
+                    <li id="features" class="tab current"><a href="/products/atom-3">Features</a></li>
+                    <li id="armorspec" class="tab"><a href="#" class="gesture">Specs</a></li>
+                    <!-- TODO: Buy Now 链接待确认 -->
+                </ul>
+                <div class="clear"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="featurescontent" class="atom3">
+    <!-- 1. Hero -->
+    <div class="section section-1">
+        <h1 class="a3-hero">ATOM 3<span class="atom3-sr"> Mini PC</span></h1>
+        <p class="a3-tag a3-tag-1">Triple Your Display.</p>
+        <p class="a3-tag a3-tag-2">Speed Up Your Day.</p>
+    </div>
+
+    <!-- 2. Highlights -->
+    <div class="section section-2">
+        <div class="a3-hl a3-hl-ram">16GB LPDDR4X</div>
+        <div class="a3-hl a3-hl-ssd">512GB M.2 <br class="m-br">2280 SSD</div>
+        <div class="a3-hl a3-hl-max">(4TB max.)</div>
+        <div class="a3-hl a3-hl-disp">Triple 4K Displays</div>
+        <div class="a3-hl a3-hl-cpu">Ryzen™ 3 <br class="pc-br">7330U</div>
+        <div class="a3-hl a3-hl-gpu">Radeon™ <br class="pc-br">Graphics</div>
+        <div class="a3-hl a3-hl-wifi">WiFi 6</div>
+        <div class="a3-hl a3-hl-bt">BT5.2</div>
+        <div class="a3-hl a3-hl-lan">1000Mbps LAN</div>
+        <div class="a3-hl a3-hl-cool">FrostCell <br>Cooling System</div>
+        <span class="atom3-sr">Windows 11 Pro</span>
+    </div>
+
+    <!-- 3. CPU -->
+    <div class="section section-3 atom3-lazy">
+        <h2 class="a3-h"><span class="a3-h-1">AMD RYZEN™ 3</span> <span class="a3-h-2">7330U Processor</span></h2>
+        <p class="a3-p">At the heart of Atom 3 is the AMD Ryzen™ 3 7330U processor, built on <br>TSMC’s advanced 7nm process. Featuring 4 cores, 8 threads, and boost <br>speeds up to 4.3 GHz, it delivers energy-efficient performance and fast <br>responsiveness for daily office tasks and seamless multitasking.</p>
+        <div class="a3-box a3-b1"><b>4</b> <small>Cores</small></div>
+        <div class="a3-box a3-b2"><b>8</b> <small>Threads</small></div>
+        <div class="a3-box a3-b3"><b>8MB</b> <small>L3 Cache</small></div>
+        <div class="a3-box a3-b4"><b>Max 4.3 GHz</b> <small>Boost Clock</small></div>
+        <div class="a3-box a3-b5"><b>TSMC 7nm FinFET</b> <small>Process Tech</small></div>
+    </div>
+
+    <!-- 4. GPU (stats baked into image; hidden text for SEO / AI) -->
+    <div class="section section-4 atom3-lazy">
+        <h2 class="a3-h">AMD RADEON™ GRAPHICS</h2>
+        <p class="a3-p">Deliver smooth video playback for clear multimedia entertainment <br>alongside sharp, fluid graphics designed for crisp casual gaming. <br>Experience immersive performance that brings your favorite <br class="m-br">gaming <br class="pc-br">moments to life.</p>
+        <ul class="atom3-sr">
+            <li>Radeon™: Advanced &amp; Efficient</li>
+            <li>Graphics Frequency: 1800 MHz</li>
+            <li>Graphics Core: 6-Core GPU</li>
+        </ul>
+    </div>
+
+    <!-- 5. Triple 4K -->
+    <div class="section section-5 atom3-lazy">
+        <h2 class="a3-h">Triple 4K Displays</h2>
+        <p class="a3-p">Boost your productivity with triple 4K output. Easily connect up to <br class="m-br">three displays at once for smooth, <br class="pc-br">immersive 60Hz visuals whether <br class="m-br">you’re multitasking, editing media, or streaming content.</p>
+        <span class="atom3-sr">HDMI + DP + Type-C</span>
+    </div>
+
+    <!-- 6. RAM + SSD -->
+    <div class="section section-6 atom3-lazy">
+        <h2 class="a3-h a3-pc"><span class="a3-big a3-big-1">16GB</span><span class="a3-big a3-big-2">LPDDR4</span><span class="a3-big a3-big-3">RAM</span><span class="a3-big a3-big-4">512GB SSD</span><span class="a3-big a3-big-5">Up to 4TB</span></h2>
+        <h2 class="a3-h a3-m"><span class="a3-mh-1">16GB LPDDR4 RAM</span> <span class="a3-mh-2">512GB SSD, Up to 4TB</span></h2>
+        <p class="a3-p">Power through large datasets and <br class="pc-br">complex workloads with 16GB <br class="m-br">LPDDR4 <br class="pc-br">RAM and a pre-installed 512GB SSD. <br class="pc-br">Featuring two SSD <br class="m-br">slots, you can <br class="pc-br">expand your storage up to 4TB total <br class="pc-br">(2TB per slot) for <br class="m-br">unlimited growth.</p>
+        <div class="a3-box a3-b1"><b>16GB LPDDR4</b> <small>High-Speed RAM</small></div>
+        <div class="a3-box a3-b2"><b>512GB</b> <small>Dual SSD, 4TB max</small></div>
+        <p class="a3-note">*Includes a pre-installed 512GB SSD. Features dual slots supporting <br class="m-br">up to two 2TB SSDs (4TB total). <br class="pc-br">Additional SSDs are not included.</p>
+    </div>
+
+    <!-- 7. Cooling (PC 卡片文字已在图里；移动端图里没有，用 HTML) -->
+    <div class="section section-7 atom3-lazy">
+        <h2 class="a3-h">FrostCell Silent Cooling</h2>
+        <p class="a3-p a3-pc">Designed for high performance and low noise, the FrostCell Silent Cooling system draws air from the <br>bottom and vents through dual exhausts to keep your system cool and stable under heavy workloads.</p>
+        <p class="a3-p a3-m">Designed with a Ulefone custom heatsink and smart airflow <br>system to ensure 24/7 continuous stability while keeping fan <br>noise as quiet as a whisper.</p>
+        <div class="a3-lab a3-lab-1">Large-Diameter Fan</div>
+        <div class="a3-lab a3-lab-2">Pro Airflow Structure</div>
+        <div class="a3-lab a3-lab-3">Dual Exhaust Vents</div>
+    </div>
+
+    <!-- 8. I/O -->
+    <div class="section section-8 atom3-lazy">
+        <h2 class="a3-h"><span class="a3-h-1">All-in-One I/O</span> <span class="a3-h-2">All Your Peripherals, Covered</span></h2>
+        <div class="a3-port a3-pt1">USB 3.2 Gen 2 Type-C <small>(10Gbps)</small></div>
+        <div class="a3-port a3-pt2">USB 3.2 <small>(10Gbps) x 2</small></div>
+        <div class="a3-port a3-pt3">CTIA</div>
+        <div class="a3-port a3-pt4">Power Button</div>
+        <div class="a3-port a3-pt5">Reset</div>
+        <div class="a3-port a3-pt6">HDMI 2.0 <small>(4K@60Hz)</small></div>
+        <div class="a3-port a3-pt7">DP 1.4b <small>(4K@60Hz)</small></div>
+        <div class="a3-port a3-pt8">Case Latch</div>
+        <div class="a3-port a3-pt9">USB 3.0 <small>(5Gbps) x 4</small></div>
+        <div class="a3-port a3-pt10">Kensington<br>Lock</div>
+        <div class="a3-port a3-pt11">DC Jack</div>
+        <div class="a3-port a3-pt12">1G LAN</div>
+        <div class="a3-port a3-pt13">USB 3.0 <small>(5Gbps) x 4</small></div>
+        <div class="a3-io a3-io-1">
+            <dl><dt>USB 3.2 Type-C</dt><dd>High-speed NVMe SSDs</dd><dd>USB-C Hubs</dd><dd>Smartphone Data Transfer</dd></dl>
+            <dl><dt>USB 3.2 Type-A</dt><dd>High-Speed Drives</dd><dd>HD Webcams</dd><dd>Audio Interfaces</dd></dl>
+            <dl><dt>USB3.0 Type-A</dt><dd>Keyboards</dd><dd>Mice</dd><dd>Printers</dd><dd>Barcode Scanners</dd><dd>External HDDs</dd></dl>
+        </div>
+        <div class="a3-io a3-io-2">
+            <dl><dt>HDMI + DP + Type-C</dt><dd>Monitors</dd><dd>TVs</dd><dd>Projectors</dd></dl>
+            <dl><dt>LAN</dt><dd>NAS</dd><dd>Surveillance</dd><dd>Camera</dd><dd>Routers</dd><dd>Switches</dd></dl>
+            <dl><dt>CTIA</dt><dd>Headsets</dd><dd>Speakers</dd></dl>
+        </div>
+    </div>
+
+    <!-- 9. Connectivity banner (text baked into image) -->
+    <div class="section section-9 atom3-lazy">
+        <h2 class="atom3-sr">WiFi 6 + BT5.2 + 1000Mbps LAN</h2>
+    </div>
+
+    <!-- 10. Network -->
+    <div class="section section-10 atom3-lazy">
+        <h3 class="a3-h a3-n1-h">1000Mbps <br class="pc-br">Gigabit Ethernet</h3>
+        <p class="a3-p a3-n1-p">Ultra-fast, rock-solid wired networking for <br class="pc-br">low-latency <br class="m-br">gaming and high-speed data <br class="pc-br">transfers.</p>
+        <h3 class="a3-h a3-n2-h">Next-Gen Wi-Fi 6</h3>
+        <p class="a3-p a3-n2-p">Up to 3x faster speeds than Wi-Fi 5 for seamless multitasking, <br>faster downloads, and lag-free streaming.</p>
+        <h3 class="a3-h a3-n3-h">BT5.2 Wireless</h3>
+        <p class="a3-p a3-n3-p">Swift, stable wireless connections <br class="pc-br">with lower power <br class="m-br">consumption for <br class="pc-br">all your modern peripherals.</p>
+    </div>
+
+    <!-- 11. Windows 11 Pro -->
+    <div class="section section-11 atom3-lazy">
+        <h2 class="atom3-sr">Windows 11 Pro</h2>
+        <p class="a3-p">Pre-installed with Windows 11 Pro to supercharge your <br class="m-br">productivity. Enjoy seamless collaboration, <br class="pc-br">advanced cloud <br class="m-br">management, and secure data and access protection.</p>
+    </div>
+
+    <!-- 12. Portable + VESA -->
+    <div class="section section-12 atom3-lazy">
+        <h2 class="a3-h a3-v-h">Hidden VESA <br>Mount Included</h2>
+        <p class="a3-p a3-v-p">Easily mount your Mini PC to the back of any <br>standard VESA-compatible monitor. Instantly <br>clear your desk space and enjoy an ultra-clean, <br>minimalist workspace setup.</p>
+        <h2 class="a3-h a3-g-h">Mini Size, Grab and Go</h2>
+        <p class="a3-p a3-g-p">Shrink your setup, not your performance. Plug in for a clutter-free <br>desk or slip it into your bag for instant productivity anywhere.</p>
+        <ul class="a3-dots">
+            <li class="a3-dot-1">Plug and Play</li>
+            <li class="a3-dot-2">Work Anywhere</li>
+        </ul>
+    </div>
+
+    <!-- 13. Scenarios -->
+    <div class="section section-13 atom3-lazy">
+        <h2 class="a3-h"><span class="a3-pc">One PC, Endless Possibilities</span><span class="a3-m">Power Work, Life, and Beyond</span></h2>
+        <p class="a3-p a3-pc">From home office productivity to home theater entertainment and <br>server setups, switch scenarios effortlessly with one versatile, <br>high-performance mini PC.</p>
+        <p class="a3-p a3-m">Designed for ultimate versatility, the Atom 3 <br>Mini PC fits seamlessly into any setup.</p>
+        <div class="a3-sc a3-sc-1">Home Entertainment</div>
+        <div class="a3-sc a3-sc-2">Online Education</div>
+        <div class="a3-sc a3-sc-3">Smart Office</div>
+        <div class="a3-sc a3-sc-4">Digital Signage &amp; Kiosks</div>
+        <div class="a3-sc a3-sc-5">Industrial IoT &amp; Automation</div>
+        <div class="a3-sc a3-sc-6">Finance &amp; Trading</div>
+        <div class="a3-sc a3-sc-7">Edge Computing &amp; <br class="m-br">Home Servers</div>
+        <div class="a3-sc a3-sc-8">Front Desk &amp; POS Systems</div>
+    </div>
+</div>
+
+<script>
+/* 背景图懒加载：进入视口前 600px 才给 section 加 .atom3-in，避免 11 张大图首屏一次性下载 */
+(function () {
+    var els = document.querySelectorAll('.atom3-lazy');
+    if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < els.length; i++) els[i].classList.add('atom3-in');
+        return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('atom3-in'); io.unobserve(e.target); }
+        });
+    }, { rootMargin: '600px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<noscript><style>#featurescontent .atom3-lazy{background-image:var(--atom3-bg)}</style></noscript>
+
+{% if request.page_type == 'product' %}
+<script src="{{ 'products-liu.js' | asset_url }}" defer></script>
+{% endif %}
+<div id="speccontent">
+    <div class="container spec">
+        <img class="note16pro-img1" alt="Ulefone Atom 3 Mini PC" src="https://cdn.shopify.com/s/files/1/0830/0573/5193/files/atom-3-mini-pc-spec-1.webp" loading="lazy" decoding="async" />
+        <p style="padding: 2% 0;">Color: Black</p>
+
+        <section class="section material">
+            <div class="row">
+                <div class="span-title col-md-4">Material</div>
+                <div class="col-md-6 size-spec1"><label>PC+ABS+Aluminum Alloy</label></div>
+            </div>
+        </section>
+        <section class="section sizeandweight">
+            <div class="row">
+                <div class="span-title col-md-12">Size and Weight</div>
+
+                <div class="col-md-offset-4" style="margin-top:4%;">
+                    <img alt="Ulefone Atom 3 Mini PC size" class="ule-img2" src="https://cdn.shopify.com/s/files/1/0830/0573/5193/files/atom-3-mini-pc-spec-2.webp" loading="lazy" decoding="async" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-offset-4 col-md-8">
+                    <div class="col-md-5 size-spec1"><label>Weight: 520.7g / 18.37 ounces</label></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">CPU</div>
+                <div class="col-md-6 size-spec1"><label>AMD Ryzen™ 3 7330U</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Quad-Core</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>8 Threads</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>7nm Process</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>4.3 GHz Turbo Boost</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>8MB L3 Cache</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>TDP 28W</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">GPU</div>
+                <div class="col-md-6 size-spec1"><label>AMD Radeon™ Graphics</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>6 Core</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Up to 1800 MHz</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Memory &amp; Storage</div>
+                <div class="col-md-6 size-spec1"><label>16GB RAM</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>LPDDR4 up to 3200 MT/s</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>512GB M.2 2280 SSD</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>SSD Expansion: Dual slots (supports up to 2 x 2TB, 4TB max total)</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Graphics Output</div>
+                <div class="col-md-6 size-spec1"><label>Triple output via HDMI + DP + Type-C</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Supports Triple 4K Displays</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Power Supply &amp; Adapter</div>
+                <div class="col-md-6 size-spec1"><label>DC Jack Power Connector</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Input: AC 100–240V, 50/60Hz</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Output: 19V ⎓ 3.42A (65W Max.)</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Security</div>
+                <div class="col-md-6 size-spec1"><label>Kensington Lock</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Network</div>
+                <div class="col-md-6 size-spec1"><label>Wi-Fi 6</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>BT5.2</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Gigabit LAN, 10M/100M/1000M</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Cooling System</div>
+                <div class="col-md-6 size-spec1"><label>Silent Cooling Fan</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Noise level as low as 38dB</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Indicator</div>
+                <div class="col-md-6 size-spec1"><label>Power On: Solid White</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Standby / Sleep: Flashing White</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>Power Off: Off</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">I/O Ports</div>
+                <div class="col-md-6 size-spec1"><label>1 x USB 3.2 Gen 2 Type-C (10Gbps)</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>2 x USB 3.2 Type-A (10Gbps)</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>4 x USB 3.0 Type-A (5Gbps)</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x HDMI 2.0 (Up to 4096 x 2160 @ 60Hz)</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x DisplayPort 1.4 (Up to 4096 x 2160 @ 60Hz)</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x 3.5mm Audio Jack</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x RJ45 Ethernet Port</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x DC Jack</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Operating System</div>
+                <div class="col-md-6 size-spec1"><label>Windows 11 Pro</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Language</div>
+                <div class="col-md-6 size-spec1"><label>American English (default), British English, German, French, Italian, Spanish, Chinese, Russian, Japanese</label></div>
+            </div>
+        </section>
+        <section class="section processor">
+            <div class="row">
+                <div class="span-title col-md-4">Packing List</div>
+                <div class="col-md-6 size-spec1"><label>1 x Atom 3 Mini PC</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x VESA Mount</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x Power Adapter</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x HDMI Cable</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x Screws Pack</label></div>
+                <div class="col-md-offset-4 col-md-6 size-spec1"><label>1 x User Manual</label></div>
+            </div>
+        </section>
+    </div>
+</div>

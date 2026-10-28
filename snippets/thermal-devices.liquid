@@ -1,0 +1,18 @@
+{%- comment -%}
+  "Devices with thermal imaging" pill list — shared by the thermal applications hub and all guide pages.
+  Products come straight from the collection, so the list stays in sync automatically.
+  Usage: {% render 'thermal-devices', heading: 'Devices with thermal imaging', handle: 'thermal-imaging-phone' %}
+  Styles: .ta-products rules live in the calling section (scoped by its wrapper id).
+{%- endcomment -%}
+{%- assign tdh = handle | default: 'thermal-imaging-phone' -%}
+{%- assign tdc = collections[tdh] -%}
+{%- if tdc.products_count > 0 -%}
+  <aside class="ta-products">
+    <h3>{{ heading | default: 'Devices with thermal imaging' | escape }}</h3>
+    <div class="ta-list"><p>
+      {%- for product in tdc.products limit: 30 -%}
+        <a href="{{ product.url }}" title="{{ product.title | escape }}">{{ product.title | escape }}</a>
+      {%- endfor -%}
+    </p></div>
+  </aside>
+{%- endif -%}

@@ -1,0 +1,239 @@
+{%- comment -%}
+  Ulefone Mascot Co-Creation Contest 2026 — Rules and Rights
+  Pages in Shopify admin (Online Store → Pages), each using its own template:
+    /pages/bear-contest          → template "page.mascot-contest"
+    /pages/bear-contest-submit   → template "page.mascot-contest-submit"
+    /pages/bear-contest-rules    → template "page.mascot-contest-rules"
+  If you use different handles, change the three lines below (same in all three templates).
+  Shared settings (Apps Script URL, video, download links): snippets/mascot-contest-config.liquid
+{%- endcomment -%}
+{%- assign mc_home = '/pages/bear-contest' -%}
+{%- assign mc_submit = '/pages/bear-contest-submit' -%}
+{%- assign mc_rules = '/pages/bear-contest-rules' -%}
+{{ 'mascot-contest.css' | asset_url | stylesheet_tag }}
+<div class="ub ub-subpage">
+<style>
+.ub-rules-page{max-width:1600px;margin:0 auto;padding:48px var(--ub-gutter) 96px;display:grid;gap:40px}
+@media (min-width:992px){.ub-rules-page{grid-template-columns:280px 1fr;gap:64px}}
+.ub-rules-toc{align-self:start;position:sticky;top:24px;background:var(--ub-bg-soft);border-radius:var(--ub-radius);padding:22px}
+.ub-rules-toc strong{display:block;font-size:13px;letter-spacing:.14em;color:var(--ub-muted);margin-bottom:10px}
+.ub-rules-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ub-rules-toc a{text-decoration:none;font-size:14px;color:var(--ub-text);display:block;padding:4px 0}
+.ub-rules-toc a:hover{color:var(--ub-ink);text-decoration:underline}
+@media (max-width:991px){.ub-rules-toc{position:static}}
+.ub-rule{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--ub-line);scroll-margin-top:24px}
+.ub .ub-rule h2{font-size:24px;margin-bottom:14px}
+.ub .ub-rule p,.ub .ub-rule li{color:var(--ub-text);font-size:16px}
+.ub-rule p+p{margin-top:12px}
+.ub-rule ul{margin:12px 0;padding-left:22px;display:grid;gap:6px}
+.ub-rule__tbl{overflow-x:auto;margin:14px 0}
+.ub-rule__tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+.ub-rule__tbl th,.ub-rule__tbl td{border:1px solid var(--ub-line);padding:10px 12px;text-align:left}
+.ub-rule__tbl th{background:var(--ub-bg-soft);color:var(--ub-ink);font-weight:600}
+.ub-rule__cat{background:var(--ub-bg-soft);border-left:4px solid var(--ub-yellow);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px !important}
+</style>
+<header class="ub-sub-hero" style="background:var(--ub-bg-soft);padding:48px 0 40px;text-align:center">
+  <div class="ub-wrap">
+    <a href="{{ mc_home }}" style="font-size:14px;font-weight:600;color:var(--ub-muted);text-decoration:none">← Back to contest</a>
+    <p class="ub-eyebrow" style="margin-top:20px">Ulefone Mascot Co-Creation Contest</p>
+    <h1 style="font-size:clamp(34px,5vw,56px);font-weight:900;margin-top:8px">Rules and Rights</h1>
+  </div>
+</header>
+<div class="ub-rules-page">
+  <nav class="ub-rules-toc" aria-label="Rules sections"><strong>CONTENTS</strong><ol>
+<li><a href="#r1">1. Organizer and Eligibility</a></li>
+<li><a href="#r2">2. Contest Categories and Submissions</a></li>
+<li><a href="#r3">3. Originality and Third-Party Rights</a></li>
+<li><a href="#r4">4. Use of Ulefone Brand Assets</a></li>
+<li><a href="#r5">5. Use of Artificial Intelligence</a></li>
+<li><a href="#r6">6. Judging and Public Voting</a></li>
+<li><a href="#r7">7. Rights to Names Submitted in Category A</a></li>
+<li><a href="#r8">8. License for Submissions in Categories B and C</a></li>
+<li><a href="#r9">9. Rights Assignment for Winning Entries in Categories B and C</a></li>
+<li><a href="#r10">10. Modification and Commercial Development of Winning Entries</a></li>
+<li><a href="#r11">11. Intellectual Property in Non-Winning Entries</a></li>
+<li><a href="#r12">12. Conflicting Rights and Duplicate Entries</a></li>
+<li><a href="#r13">13. Creator Credit and Portfolio Display</a></li>
+<li><a href="#r14">14. Winner Verification, Prize Forfeiture, and Replacement</a></li>
+<li><a href="#r15">15. Prizes and Prize Acceptance</a></li>
+<li><a href="#r16">16. Disqualification and Changes to the Contest</a></li>
+<li><a href="#r17">17. Participant Responsibilities and Liability</a></li>
+<li><a href="#r18">18. Personal Information and Privacy</a></li>
+<li><a href="#r19">19. General Provisions and Acceptance of the Rules</a></li>
+  </ol></nav>
+  <article>
+<section class="ub-rule" id="r1"><h2>1. Organizer and Eligibility</h2>
+<p>The Ulefone Mascot Co-Creation Contest (the "Contest") is organized by Shenzhen Gotron Electronic Co., Ltd. (the "Organizer") under the Ulefone brand.</p>
+<p>The Contest is free to enter and open to participants worldwide, except where prohibited or restricted by applicable law.</p>
+<p>Participants must be at least 18 years old at the time of entry. Participants must provide accurate and valid contact information. The Organizer reserves the right to request reasonable proof of age, identity, or eligibility before awarding any prize.</p>
+<p>By entering the Contest, participants confirm that they meet the eligibility requirements and agree to comply with these Rules and Rights (the "Rules").</p>
+</section>
+<section class="ub-rule" id="r2"><h2>2. Contest Categories and Submissions</h2>
+<p>Participants may enter one or more categories, provided that each submission meets the requirements of the relevant category.</p>
+<ul>
+<li>Category A: Mascot Naming — Submit a proposed name for the Ulefone Bear.</li>
+<li>Category B: Mascot Theme Design — Create a themed version of the Ulefone Bear based on its official character design.</li>
+<li>Category C: Animated Mascot Expressions — Create animations featuring the Ulefone Bear&#x27;s expressions, gestures, or actions.</li>
+</ul>
+<p>Static images are not accepted in Category C. Each animation must be submitted as a separate entry and will be evaluated individually.</p>
+<p>Participants must follow the submission instructions, file format requirements, and deadlines published on the official Contest page.</p>
+<p>Entries that are incomplete, inaccessible, submitted after the deadline, or otherwise fail to meet the published requirements may be rejected or disqualified.</p>
+<p>No purchase is necessary to enter or win. Purchasing Ulefone products does not increase the chances of winning.</p>
+</section>
+<section class="ub-rule" id="r3"><h2>3. Originality and Third-Party Rights</h2>
+<p>Participants must have created their submissions themselves or obtained all necessary rights and permissions to submit them and comply with these Rules.</p>
+<p>Submissions must not knowingly infringe the copyright, trademarks, design rights, privacy rights, publicity rights, or other legal rights of any third party.</p>
+<p>Participants must not plagiarize, misappropriate, or unlawfully copy the work of others.</p>
+<p>If a submission incorporates third-party elements, including images, illustrations, graphics, fonts, music, audio, or other materials, participants must ensure that their use of such elements is appropriately authorized.</p>
+<p>Participants must not submit work subject to ownership disputes, conflicting exclusive licenses, or other restrictions that would prevent them from fulfilling their obligations if selected as winners.</p>
+<p>For potential winning entries, the Organizer may request additional information or supporting documentation concerning originality, ownership, licenses, permissions, or other relevant rights.</p>
+<p>If necessary, the Organizer may require certain elements to be modified, replaced, or appropriately licensed before confirming an award.</p>
+<p>To the extent permitted by applicable law, participants are responsible for claims, direct losses, and reasonable costs arising from their material breach of these obligations.</p>
+</section>
+<section class="ub-rule" id="r4"><h2>4. Use of Ulefone Brand Assets</h2>
+<p>All brand assets provided by Ulefone for this Contest, including the Ulefone name and logo, original mascot design, reference images, visual materials, and other brand-related assets, remain the property of Ulefone or their respective rights holders.</p>
+<p>Participants are granted limited, non-exclusive, non-transferable, and revocable permission to use these assets solely for preparing and submitting Contest entries and, where permitted, publicly sharing their participation in the Contest.</p>
+<p>Such permission does not grant participants ownership or independent commercial rights in Ulefone&#x27;s brand assets.</p>
+<p>Without prior written authorization from Ulefone, participants must not sell, license, distribute, or independently commercialize the provided assets or derivative materials incorporating them.</p>
+<p>Participants must not use these assets in a manner that falsely suggests official endorsement, damages Ulefone&#x27;s reputation, or infringes the rights of Ulefone or other rights holders.</p>
+<p>All rights not expressly granted are reserved by Ulefone or the relevant rights holders.</p>
+</section>
+<section class="ub-rule" id="r5"><h2>5. Use of Artificial Intelligence</h2>
+<p>AI-assisted creation is welcome.</p>
+<p>Participants who use AI tools must disclose the AI platforms or tools used and briefly explain how AI contributed to their submissions, as requested in the submission form.</p>
+<p>Participants are responsible for ensuring that their submissions comply with these Rules and do not knowingly infringe third-party rights, regardless of whether AI tools were used.</p>
+<p>For entries selected as potential winners, the Organizer may request additional information about AI-generated elements, creative contributions, and applicable usage rights where reasonably necessary to verify the rights required for commercial use.</p>
+<p>If any element presents legal, ownership, or licensing concerns, the Organizer may request modifications, replacement materials, or additional permissions before confirming the award.</p>
+<p>Participants acknowledge that AI-generated elements may not qualify for copyright protection in every jurisdiction and that the availability and scope of transferable rights depend on applicable law.</p>
+<p>Failure to disclose material AI use or provide reasonably required rights information may result in disqualification or forfeiture of the relevant prize.</p>
+</section>
+<section class="ub-rule" id="r6"><h2>6. Judging and Public Voting</h2>
+<p>Entries will be evaluated based on creativity, originality, quality, suitability for the Ulefone Bear and the Ulefone brand, and compliance with these Rules.</p>
+<p>Category A will involve internal shortlisting followed by public voting. Categories B and C will be evaluated by the Ulefone judging team without public voting.</p>
+<p>For Category A, the Organizer will shortlist ten candidate names and conduct preliminary trademark and legal checks before public voting begins.</p>
+<p>The eligible name receiving the highest number of valid public votes will be selected as the winning name, subject to final eligibility and rights verification.</p>
+<p>The Organizer may investigate suspected automated voting, duplicate voting, vote manipulation, fraud, or other irregularities and invalidate affected votes or entries.</p>
+<p>If a shortlisted or winning name is subsequently found to present legal or rights-related concerns, the Organizer may exclude it and consider the next highest-ranked eligible name.</p>
+<p>The Organizer&#x27;s judging and eligibility decisions are final to the extent permitted by applicable law.</p>
+</section>
+<section class="ub-rule" id="r7"><h2>7. Rights to Names Submitted in Category A</h2>
+<p>Participants retain any rights they may lawfully hold in the names they submit, subject to the terms below.</p>
+<p>By entering Category A, participants grant the Organizer and its affiliates a worldwide, non-exclusive, royalty-free license to display, reproduce, publish, and use submitted names for purposes related to the administration, judging, promotion, reporting, and documentation of the Contest.</p>
+<p>If a name is selected as the winning name, the winner agrees that Ulefone may use it worldwide for branding, marketing, promotional, and other commercial purposes without additional compensation beyond the awarded prize.</p>
+<p>Ulefone may use the winning name independently or in connection with the Ulefone Bear mascot, products, services, merchandise, software, digital experiences, and other commercial activities.</p>
+<p>Ulefone may, at its discretion, apply to register the winning name as a trademark where appropriate, but is under no obligation to do so.</p>
+<p>To the extent permitted by applicable law, the winner agrees not to register, commercially exploit, license, or authorize third parties to use the winning name in a manner that conflicts with Ulefone&#x27;s commercial use of the name.</p>
+<p>The winner must sign a separate Rights Confirmation Agreement before receiving the prize. The agreement will specify the relevant rights, permissions, restrictions, and any reasonable cooperation required from the winner.</p>
+<p>Nothing in these Rules guarantees trademark registration or grants Ulefone exclusive rights against third parties beyond those available under applicable law.</p>
+</section>
+<section class="ub-rule" id="r8"><h2>8. License for Submissions in Categories B and C</h2>
+<p>Participants retain their intellectual property rights in submissions to Categories B and C unless and until the relevant rights are transferred under a separate agreement for a winning entry.</p>
+<p>By submitting an entry, participants grant the Organizer and its affiliates a worldwide, non-exclusive, royalty-free license to reproduce, display, publish, communicate, and reasonably adapt the submission for purposes related to the Contest.</p>
+<p>Such purposes include Contest administration, judging, promotion, winner announcements, publication on official websites and social media platforms, online or offline exhibitions, and Contest documentation.</p>
+<p>The Organizer may retain reasonable archival records of submitted entries and Contest-related publications, subject to applicable law.</p>
+<p>This license does not authorize the Organizer to independently manufacture, sell, or commercially exploit non-winning submissions as standalone products or creative assets.</p>
+<p>The license does not transfer ownership of non-winning entries to the Organizer.</p>
+</section>
+<section class="ub-rule" id="r9"><h2>9. Rights Assignment for Winning Entries in Categories B and C</h2>
+<p>Winners in Categories B and C must sign a formal Intellectual Property Assignment Agreement with Shenzhen Gotron Electronic Co., Ltd. or its designated rights-holding entity before receiving their prizes.</p>
+<p>Subject to the terms of that agreement and applicable law, winners must assign all transferable intellectual property rights that they own or control in their winning entries, including copyright and other transferable economic rights in their original contributions.</p>
+<p>The assigned rights will cover worldwide use for the full legal duration of those rights, including permitted renewals and extensions.</p>
+<p>Such rights include, where applicable, the rights to reproduce, publish, distribute, display, communicate, modify, adapt, redesign, translate, combine with other materials, develop derivative works, manufacture, market, sell, license, sublicense, and otherwise commercially exploit the winning entry, in whole or in part, across existing and future media, platforms, products, and services.</p>
+<p>Permitted commercial applications may include:</p>
+<ul>
+<li>Physical mascot figures, toys, themed merchandise, accessories, and promotional products.</li>
+<li>Animated expressions, digital stickers, apps, software, user interfaces, and other digital experiences.</li>
+<li>Product packaging, advertising, websites, social media, marketing campaigns, and other brand-related materials.</li>
+<li>Future adaptations, redesigns, combinations, and derivative products.</li>
+</ul>
+<p>The Organizer may authorize its affiliates, manufacturers, distributors, commercial partners, and service providers to exercise the relevant rights as necessary for authorized business activities.</p>
+<p>Where certain rights cannot legally be assigned, winners must, to the extent permitted by applicable law, grant the necessary licenses or other lawful permissions for the intended uses, as specified in the formal agreement.</p>
+<p>Any moral rights or other non-transferable rights will be addressed in accordance with applicable law and the formal agreement.</p>
+<p>Winners must disclose relevant third-party or AI-generated elements whose rights may be restricted and provide reasonably necessary source files, editable files, project files, supporting materials, and rights documentation.</p>
+<p>The awarded prize constitutes the full agreed compensation for the assignment, licenses, and deliverables specified in the formal agreement, except where additional compensation is required by applicable law.</p>
+<p>The assignment does not affect Ulefone&#x27;s ownership of its pre-existing brand assets, including the original mascot design.</p>
+</section>
+<section class="ub-rule" id="r10"><h2>10. Modification and Commercial Development of Winning Entries</h2>
+<p>Winning entries may serve as the basis for further creative development and commercial applications.</p>
+<p>The Organizer reserves the right to modify, refine, redesign, adapt, or create derivative works based on winning entries to meet branding, production, technical, legal, or other business requirements.</p>
+<p>The final versions used in products, merchandise, software, advertising, or other commercial applications may differ from the originally awarded entries.</p>
+<p>The Organizer may retain the key characteristics of the Ulefone Bear and the winning theme design while adjusting other elements as necessary.</p>
+<p>Such modifications may include changes to appearance, clothing, accessories, props, colors, proportions, movements, animation details, and other design elements.</p>
+<p>Subject to the applicable rights assignment agreement and applicable law, these modifications and commercial uses will not require additional approval from or compensation to the original creator.</p>
+<p>The Organizer may also decide not to commercially develop or use a winning entry.</p>
+</section>
+<section class="ub-rule" id="r11"><h2>11. Intellectual Property in Non-Winning Entries</h2>
+<p>Except for Ulefone&#x27;s pre-existing intellectual property and any third-party materials, the intellectual property rights in non-winning entries remain with their respective rights holders.</p>
+<p>Participants may continue to use their own original contributions, subject to the Contest-related license granted under Section 8, applicable third-party rights, and the other provisions of these Rules.</p>
+<p>Nothing in these Rules grants participants ownership of or independent commercial rights in Ulefone&#x27;s name, trademarks, original mascot design, or other protected brand assets.</p>
+<p>Participants must obtain Ulefone&#x27;s prior written authorization before independently commercializing materials incorporating Ulefone&#x27;s protected brand assets.</p>
+</section>
+<section class="ub-rule" id="r12"><h2>12. Conflicting Rights and Duplicate Entries</h2>
+<p>Participants must not submit entries that are subject to rights, licenses, or other contractual obligations that conflict with these Rules.</p>
+<p>During the Contest and until the selection process is completed, participants must not assign, exclusively license, or otherwise encumber their submitted work in a manner that prevents them from fulfilling their obligations if selected as winners.</p>
+<p>Participants must disclose any existing rights arrangements or restrictions that could materially affect the Organizer&#x27;s intended use of a potential winning entry.</p>
+<p>Multiple submissions are permitted, provided that each entry meets the applicable requirements and any submission limits published on the official Contest page.</p>
+<p>The Organizer may reject or disqualify entries whose rights cannot be reasonably verified or cleared for the intended uses.</p>
+</section>
+<section class="ub-rule" id="r13"><h2>13. Creator Credit and Portfolio Display</h2>
+<p>Winners may identify themselves as the creators of their original contributions, subject to applicable law, confidentiality obligations, and the relevant winner agreements.</p>
+<p>Winners in Categories B and C may display their winning entries in personal portfolios for non-commercial self-promotion after the Organizer has publicly announced or released the relevant work, unless otherwise agreed in writing.</p>
+<p>Such portfolio use must not imply continued ownership of transferred rights, independent authority to license the winning work, or official Ulefone endorsement of unrelated products or services.</p>
+<p>The Organizer will make reasonable efforts to credit the original creator where appropriate and reasonably practicable, subject to applicable law and the relevant agreement.</p>
+<p>Nothing in this section limits any creator rights that cannot lawfully be waived or transferred.</p>
+</section>
+<section class="ub-rule" id="r14"><h2>14. Winner Verification, Prize Forfeiture, and Replacement</h2>
+<p>Potential winners will be contacted using the information provided during submission.</p>
+<p>Winners must respond within the period specified in the winner notification and provide the information, documentation, agreements, and deliverables reasonably required to verify eligibility and complete prize acceptance.</p>
+<p>If a potential winner declines the prize, cannot be contacted after reasonable attempts, fails to satisfy the eligibility or rights requirements, or does not complete the required agreement or deliverables within the specified period, the Organizer may declare the relevant prize forfeited.</p>
+<p>In such circumstances, the Organizer may select an eligible replacement winner according to the applicable judging criteria or voting results.</p>
+<p>The replacement winner will be subject to the same eligibility, prize acceptance, and rights-related requirements.</p>
+<p>The Organizer may grant a reasonable extension where appropriate.</p>
+<p>For winning entries requiring a separate signed agreement, the relevant rights assignment or exclusive commercial-use arrangement will be completed in accordance with that agreement and applicable law.</p>
+</section>
+<section class="ub-rule" id="r15"><h2>15. Prizes and Prize Acceptance</h2>
+<p>The Contest offers a total prize pool of €3,000, distributed as follows:</p>
+<div class="ub-rule__tbl"><table><thead><tr><th>Category</th><th>Award</th><th>Number of Winners</th><th>Prize per Winner</th></tr></thead><tbody><tr><td>A – Mascot Naming</td><td>Grand Prize</td><td>1</td><td>€550</td></tr><tr><td>A – Mascot Naming</td><td>Finalist Prize</td><td>9</td><td>€50</td></tr><tr><td>B – Mascot Theme Design</td><td>Winning Entry</td><td>5</td><td>€200</td></tr><tr><td>C – Animated Mascot Expressions</td><td>Winning Entry</td><td>5</td><td>€200</td></tr></tbody></table></div>
+<p>Winners may choose to receive their prizes as cash rewards or Ulefone products of equivalent value, subject to product availability and applicable law.</p>
+<p>The equivalent value of Ulefone products will be determined using the applicable retail value communicated by the Organizer at the time of prize selection.</p>
+<p>Where cash payment or product delivery is unavailable or impractical due to legal, payment, shipping, customs, or regional restrictions, the Organizer may offer vouchers or other lawful alternative rewards of comparable value, subject to applicable law and relevant redemption terms.</p>
+<p>Any alternative that materially changes the nature or value of a prize will require the winner&#x27;s agreement, unless otherwise permitted by applicable law.</p>
+<p>Winners are responsible for any personal taxes or reporting obligations imposed by applicable law. The Organizer may withhold or report amounts where legally required.</p>
+<p>The prize awarded to the Category A Grand Prize winner is subject to the Rights Confirmation Agreement described in Section 7.</p>
+<p>Prizes awarded to winners in Categories B and C are subject to the Intellectual Property Assignment Agreement described in Section 9.</p>
+<p>The relevant prize constitutes the agreed compensation for the rights, licenses, commitments, and deliverables specified in the applicable agreement, except where additional compensation is required by law.</p>
+</section>
+<section class="ub-rule" id="r16"><h2>16. Disqualification and Changes to the Contest</h2>
+<p>The Organizer reserves the right to reject or disqualify entries involving fraud, vote manipulation, false information, intellectual property infringement, unauthorized materials, unlawful content, or material violations of these Rules.</p>
+<p>Entries containing hateful, threatening, sexually explicit, or otherwise unlawful content, or content that is inconsistent with the published creative requirements, may also be disqualified.</p>
+<p>The Organizer may reasonably modify, suspend, postpone, or cancel the Contest where necessary due to technical failures, security incidents, fraud, legal requirements, force majeure, or other circumstances materially affecting the fair or lawful operation of the Contest.</p>
+<p>Material changes will be communicated through the official Contest page where reasonably practicable.</p>
+<p>Except where required by law or necessary to address fraud or serious violations, the Organizer will not apply material changes retroactively in a manner that unfairly deprives participants of rights or prizes already earned.</p>
+</section>
+<section class="ub-rule" id="r17"><h2>17. Participant Responsibilities and Liability</h2>
+<p>Participants are responsible for the accuracy of their submissions and the rights and permissions necessary for their participation.</p>
+<p>To the extent permitted by applicable law, participants are responsible for direct losses, reasonable costs, and third-party claims arising from their material breach of these Rules, unlawful conduct, or infringement of third-party rights.</p>
+<p>The Organizer may request reasonable cooperation from participants in investigating or resolving claims relating to their submissions.</p>
+<p>The Organizer is not responsible for technical failures, interruptions, or events beyond its reasonable control, except to the extent such liability cannot lawfully be excluded.</p>
+</section>
+<section class="ub-rule" id="r18"><h2>18. Personal Information and Privacy</h2>
+<p>The Organizer will process personal information collected in connection with the Contest for purposes including entry administration, eligibility verification, judging, public voting, winner notification, prize delivery, legal compliance, and Contest-related publicity, as described in the applicable Privacy Notice.</p>
+<p>Personal information will be collected, used, shared, transferred, retained, and protected in accordance with applicable data protection laws and the Privacy Notice.</p>
+<p>Where required by law, the Organizer will provide appropriate information about international data transfers and applicable safeguards.</p>
+<p>Participation in the Contest does not automatically constitute consent to receive unrelated marketing communications.</p>
+<p>Any optional marketing communications will be subject to applicable consent and privacy requirements.</p>
+<p>For further details, please refer to the Organizer&#x27;s Privacy Notice.</p>
+</section>
+<section class="ub-rule" id="r19"><h2>19. General Provisions and Acceptance of the Rules</h2>
+<p>By submitting an entry, participants confirm that they have read, understood, and agreed to these Rules and Rights.</p>
+<p>The Organizer may publish additional clarifications concerning submission procedures and technical requirements, provided that such clarifications are consistent with these Rules and applicable law.</p>
+<p>If any provision of these Rules is found invalid or unenforceable, the remaining provisions will continue to apply to the extent permitted by law.</p>
+<p>The separate Rights Confirmation Agreement for the Category A Grand Prize winner and the Intellectual Property Assignment Agreements for Categories B and C winners will govern the specific rights and obligations relating to the relevant winning entries.</p>
+<p>In the event of a conflict concerning assigned or licensed rights, the applicable signed agreement will prevail to the extent permitted by law.</p>
+<p>Organizer: Shenzhen Gotron Electronic Co., Ltd.</p>
+<p>Effective Date: November 2, 2026</p>
+</section>
+    <p style="text-align:center;margin-top:12px"><a class="ub-btn ub-btn--yellow" href="{{ mc_submit }}">Submit Your Entry</a></p>
+  </article>
+</div>
+</div>
