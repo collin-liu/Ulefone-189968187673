@@ -163,7 +163,7 @@
 
 /* ---------- 4. Timeline ---------- */
 .ub-tl{list-style:none;padding:0;margin:0;display:grid;gap:0}
-.ub-tl li{position:relative;color:var(--ub-ink)}
+.ub-tl li{list-style: none;position:relative;color:var(--ub-ink)}
 .ub-tl__ic{width:30px;height:30px;color:var(--ub-ink);display:block}
 .ub-tl__ic svg{width:100%;height:100%;background:none}
 .ub-tl__ic svg *:not([fill="currentColor"]){fill:none !important}

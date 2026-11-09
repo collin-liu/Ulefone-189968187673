@@ -213,7 +213,7 @@
               <a data-cc-animate-click class="view-all-link" href="{{ blog.url }}">
                 <!--加 >>-->
                                {% if localization.language.iso_code == 'en' %}
-  View all >>
+  {% if template.name == 'index' %}View All News{% else %}View all >>{% endif %}
 {% else %}
   {{ 'blogs.general.view_all' | t }}
 {% endif %}

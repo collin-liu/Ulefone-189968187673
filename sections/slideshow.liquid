@@ -74,6 +74,8 @@
         if block.settings.heading_h1
           assign heading_tag = "h1"
         endif
+        assign slide_alt = block.settings.image_alt | default: block.settings.image.alt | escape
+        assign slide_alt_mobile = block.settings.image_alt | default: block.settings.mobile_image.alt | escape
         assign is_first = false
         if forloop.index == 1
           assign is_first = true
@@ -87,6 +89,7 @@
    class="track-custom-banner" 
    data-banner-name="{{ block.settings.tracking_name | default: block.settings.title | strip_html | escape }}" 
    data-banner-position="{{ forloop.index }}"
+   {% if slide_alt != blank %}aria-label="{{ slide_alt }}"{% endif %}
    {% if block.settings.slide_link contains 'http' %}{% unless block.settings.slide_link contains shop.domain %}target="_blank"{% endunless %}{% endif %}
 >
 {%- endunless -%}
@@ -113,7 +116,7 @@
                     {{ block.settings.image | image_url: width: 2560 }} 2560w
                 "
                 sizes="100vw"
-                alt="{{ block.settings.image.alt | escape }}"
+                alt="{{ slide_alt }}"
                 fetchpriority="high"
                 loading="eager"
                 decoding="async"
@@ -123,7 +126,7 @@
               {%- if block.settings.mobile_image != blank -%}</picture>{%- endif -%}
               <noscript>
                 <div class="rimage-wrapper" style="padding-top:{{ 1 | divided_by: block.settings.image.aspect_ratio | times: 100 }}%">
-                  <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.image.alt | escape }}" class="rimage__image"/>
+                  <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ slide_alt }}" class="rimage__image"/>
                 </div>
               </noscript>
             </div>
@@ -149,7 +152,7 @@
               {%- endif -%}
               <noscript>
                 <div class="rimage-wrapper" style="padding-top:{{ 1 | divided_by: block.settings.image.aspect_ratio | times: 100 }}%">
-                  <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.image.alt | escape }}" class="rimage__image"/>
+                  <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ slide_alt }}" class="rimage__image"/>
                 </div>
               </noscript>
             </div>
@@ -175,7 +178,7 @@
                     {{ block.settings.mobile_image | image_url: width: 960 }} 960w
                   "
                   sizes="100vw"
-                  alt="{{ block.settings.mobile_image.alt | escape }}"
+                  alt="{{ slide_alt_mobile }}"
                   fetchpriority="high"
                   loading="eager"
                   decoding="async"
@@ -185,7 +188,7 @@
                 </picture>
                 <noscript>
                   <div class="rimage-wrapper" style="padding-top:{{ 1 | divided_by: block.settings.mobile_image.aspect_ratio | times: 100 }}%">
-                    <img src="{{ block.settings.mobile_image | image_url: width: 750 }}" alt="{{ block.settings.mobile_image.alt | escape }}" class="rimage__image"/>
+                    <img src="{{ block.settings.mobile_image | image_url: width: 750 }}" alt="{{ slide_alt_mobile }}" class="rimage__image"/>
                   </div>
                 </noscript>
               </div>
@@ -208,7 +211,7 @@
                 {%- endif -%}
                 <noscript>
                   <div class="rimage-wrapper" style="padding-top:{{ 1 | divided_by: block.settings.mobile_image.aspect_ratio | times: 100 }}%">
-                    <img src="{{ block.settings.mobile_image | image_url: width: 750 }}" alt="{{ block.settings.mobile_image.alt | escape }}" class="rimage__image"/>
+                    <img src="{{ block.settings.mobile_image | image_url: width: 750 }}" alt="{{ slide_alt_mobile }}" class="rimage__image"/>
                   </div>
                 </noscript>
               </div>
@@ -339,6 +342,7 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image", "info": "2048 x 1024px recommended" },
         { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "960 x 1200px recommended" },
+        { "type": "text", "id": "image_alt", "label": "Banner alt 文本", "info": "描述 Banner 内容（英文），用于无障碍和 SEO；留空则使用图片自带的 alt" },
         { 
           "type": "text", 
           "id": "tracking_name", 

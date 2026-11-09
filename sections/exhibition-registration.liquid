@@ -1,0 +1,375 @@
+{% style %}
+  #ExhibitionRegistration--{{ section.id }}, #ExhibitionRegistration--{{ section.id }} * { box-sizing: border-box; }
+  #ExhibitionRegistration--{{ section.id }} {
+    padding: {{ section.settings.desktop_padding_top }}px 40px {{ section.settings.desktop_padding_bottom }}px;
+    color: #111; background: #fff; font-family: 'MiSans-Regular', Arial, sans-serif;
+  }
+  #ExhibitionRegistration--{{ section.id }} .exr__inner { max-width: {{ section.settings.content_width }}px; margin: 0 auto; }
+  #ExhibitionRegistration--{{ section.id }} .exr__title { margin: 0 0 12px; font-family: 'MiSans-Bold', Arial, sans-serif; font-size: {{ section.settings.desktop_title_size }}px; font-weight: 700; line-height: 1.25; text-align: center; color: #111; }
+  #ExhibitionRegistration--{{ section.id }} .exr__subtitle { max-width: none; margin: 0 auto 72px; text-align: center; font-size: 28px; line-height: 1.5; }
+  #ExhibitionRegistration--{{ section.id }} .exr__form { margin: 0; }
+  #ExhibitionRegistration--{{ section.id }} .exr__row { display: grid; grid-template-columns: 3fr 5fr; gap: 72px; margin-bottom: 30px; }
+  #ExhibitionRegistration--{{ section.id }} .exr__row--contact { grid-template-columns: 5fr 3fr; }
+  #ExhibitionRegistration--{{ section.id }} .exr__field { min-width: 0; }
+  #ExhibitionRegistration--{{ section.id }} label { display: block; margin: 0 0 10px; color: #111; font-size: 28px; font-weight: 700; line-height: 1.3; }
+  #ExhibitionRegistration--{{ section.id }} input,
+  #ExhibitionRegistration--{{ section.id }} select,
+  #ExhibitionRegistration--{{ section.id }} textarea { display: block; width: 100%; max-width: none; margin: 0; border: 1px solid #d4d4d4; border-radius: 16px; padding: 12px 18px; background: #fff; color: #111; font: inherit; font-size: 20px; box-shadow: none; }
+  #ExhibitionRegistration--{{ section.id }} input, #ExhibitionRegistration--{{ section.id }} select { height: 80px; }
+  #ExhibitionRegistration--{{ section.id }} select { appearance: none; padding-right: 55px; cursor: pointer; }
+  #ExhibitionRegistration--{{ section.id }} .exr__select { position: relative; }
+  #ExhibitionRegistration--{{ section.id }} .exr__select::after { content: ''; position: absolute; right: 30px; top: 50%; transform: translateY(-25%); border: 9px solid transparent; border-top-color: #111; pointer-events: none; }
+  #ExhibitionRegistration--{{ section.id }} .exr__field--wide { margin-bottom: 30px; }
+  #ExhibitionRegistration--{{ section.id }} textarea { min-height: 250px; resize: vertical; }
+  #ExhibitionRegistration--{{ section.id }} input:focus-visible, #ExhibitionRegistration--{{ section.id }} select:focus-visible, #ExhibitionRegistration--{{ section.id }} textarea:focus-visible, #ExhibitionRegistration--{{ section.id }} button:focus-visible { outline: 2px solid #b28a00; outline-offset: 3px; }
+  #ExhibitionRegistration--{{ section.id }} .exr__submit { display: block; width: 100%; min-height: 80px; margin: 0; padding: 12px 20px; border: 0; border-radius: 8px; background: {{ section.settings.button_color }}; color: #111; font: 700 28px/1.3 'MiSans-Bold', Arial, sans-serif; text-transform: none; letter-spacing: 0; cursor: pointer; }
+  #ExhibitionRegistration--{{ section.id }} .exr__submit:hover { background: {{ section.settings.button_color }}; filter: brightness(.96); color: #111; }
+  #ExhibitionRegistration--{{ section.id }} .exr__submit:disabled { opacity: .65; cursor: wait; }
+  #ExhibitionRegistration--{{ section.id }} .exr__status { margin: 12px 0 0; text-align: center; font-size: 15px; }
+  #ExhibitionRegistration--{{ section.id }} .exr__status:empty { display: none; }
+  #ExhibitionRegistration--{{ section.id }} .exr__status[data-error='true'] { color: #b3261e; }
+  @media (min-width: 750px) and (max-width: 1600px) {
+    #ExhibitionRegistration--{{ section.id }} .exr__title { font-size: min({{ section.settings.desktop_title_size }}px, 3.3vw); }
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle { font-size: 20px; margin-bottom: 45px; }
+    #ExhibitionRegistration--{{ section.id }} label { font-size: 18px; }
+    #ExhibitionRegistration--{{ section.id }} input, #ExhibitionRegistration--{{ section.id }} select { height: 52px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__row { gap: 40px; margin-bottom: 24px; }
+    #ExhibitionRegistration--{{ section.id }} textarea { min-height: 180px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__submit { min-height: 52px; font-size: 18px; }
+  }
+  @media (max-width: 749.98px) {
+    #ExhibitionRegistration--{{ section.id }} { padding: {{ section.settings.mobile_padding_top }}px 32px {{ section.settings.mobile_padding_bottom }}px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__title { font-size: clamp(23px, 7.2vw, {{ section.settings.mobile_title_size }}px); margin-bottom: 12px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle { max-width: 330px; margin-bottom: 28px; font-size: 14px; line-height: 1.5; }
+    #ExhibitionRegistration--{{ section.id }} .exr__row, #ExhibitionRegistration--{{ section.id }} .exr__row--contact { grid-template-columns: 1fr; gap: 20px; margin-bottom: 20px; }
+    #ExhibitionRegistration--{{ section.id }} label { margin-bottom: 10px; font-size: 16px; }
+    #ExhibitionRegistration--{{ section.id }} input, #ExhibitionRegistration--{{ section.id }} select { height: 36px; padding: 5px 10px; font-size: 16px; border-radius: 0; }
+    #ExhibitionRegistration--{{ section.id }} select { padding-right: 35px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__select::after { right: 12px; border-width: 6px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide { margin-bottom: 20px; }
+    #ExhibitionRegistration--{{ section.id }} textarea { min-height: 185px; border-radius: 0; font-size: 16px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__submit { min-height: 28px; padding: 5px 10px; border-radius: 2px; font-size: 12px; }
+  }
+  #ExhibitionRegistration--{{ section.id }} .exr__subtitle-mobile { display: none; }
+  @media (max-width: 749.98px) {
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle-mobile { display: inline; }
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle-desktop { display: none; }
+    #ExhibitionRegistration--{{ section.id }} .exr__title { font-size: clamp(20px, 6.2vw, {{ section.settings.mobile_title_size }}px); margin-bottom: 10px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle { font-size: 11px; line-height: 1.45; margin-bottom: 28px; }
+    #ExhibitionRegistration--{{ section.id }} label { font-size: 13px; }
+    #ExhibitionRegistration--{{ section.id }} input, #ExhibitionRegistration--{{ section.id }} select { height: 30px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__row { gap: 14px; margin-bottom: 18px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__row--contact { margin-bottom: 14px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide { margin-bottom: 18px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide:has(textarea) { margin-bottom: 12px; }
+    #ExhibitionRegistration--{{ section.id }} textarea { min-height: 144px; height: 144px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__submit { min-height: 24px; height: 24px; padding: 4px 10px; font-size: 10px; }
+  }
+  @media (min-width: 1601px) {
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle { margin-bottom: 68px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__row { margin-bottom: 44px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__row--contact { margin-bottom: 48px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide { margin-bottom: 50px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide:has(textarea) { margin-bottom: 38px; }
+  }
+  @media (max-width: 749.98px) {
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle { margin-bottom: 24px; }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide:has(textarea) { margin-bottom: 8px; }
+  }
+  /* Keep the supplied 2560px desktop / 360px logical mobile layout proportional. */
+  #ExhibitionRegistration--{{ section.id }} { --ex-u: calc(100vw / 360); }
+  @media (min-width: 750px) {
+    #ExhibitionRegistration--{{ section.id }} { --ex-u: min(1px, calc(100vw / 2560)); padding: calc({{ section.settings.desktop_padding_top }} * var(--ex-u)) calc(40 * var(--ex-u)) calc({{ section.settings.desktop_padding_bottom }} * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__inner { width: calc({{ section.settings.content_width }} * var(--ex-u)); max-width: 100%; }
+    #ExhibitionRegistration--{{ section.id }} .exr__title { font-size: calc({{ section.settings.desktop_title_size }} * var(--ex-u)); margin-bottom: calc(12 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle { font-size: calc(28 * var(--ex-u)); margin-bottom: calc(68 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} label { font-size: calc(28 * var(--ex-u)); margin-bottom: calc(10 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__row { gap: calc(72 * var(--ex-u)); margin-bottom: calc(44 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__row--contact { margin-bottom: calc(48 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} input, #ExhibitionRegistration--{{ section.id }} select { height: calc(80 * var(--ex-u)); font-size: calc(20 * var(--ex-u)); padding: calc(12 * var(--ex-u)) calc(18 * var(--ex-u)); border-radius: calc(16 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__select::after { right: calc(30 * var(--ex-u)); border-width: calc(9 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide { margin-bottom: calc(50 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide:has(textarea) { margin-bottom: calc(38 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} textarea { height: calc(250 * var(--ex-u)); min-height: calc(250 * var(--ex-u)); padding: calc(12 * var(--ex-u)) calc(18 * var(--ex-u)); font-size: calc(20 * var(--ex-u)); line-height: 1.2; border-radius: calc(16 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__submit { min-height: calc(80 * var(--ex-u)); padding: calc(12 * var(--ex-u)) calc(20 * var(--ex-u)); font-size: calc(28 * var(--ex-u)); border-radius: calc(8 * var(--ex-u)); }
+  }
+  @media (max-width: 749.98px) {
+    #ExhibitionRegistration--{{ section.id }} { padding: calc({{ section.settings.mobile_padding_top }} * var(--ex-u)) calc(32 * var(--ex-u)) calc({{ section.settings.mobile_padding_bottom }} * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__title { font-size: min(calc({{ section.settings.mobile_title_size }} * var(--ex-u)), 6.2vw); margin-bottom: calc(10 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__subtitle { max-width: none; font-size: calc(11 * var(--ex-u)); margin-bottom: calc(24 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} label { font-size: calc(13 * var(--ex-u)); margin-bottom: calc(10 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__row { gap: calc(14 * var(--ex-u)); margin-bottom: calc(18 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__row--contact { margin-bottom: calc(14 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} input, #ExhibitionRegistration--{{ section.id }} select { height: calc(30 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__select::after { right: calc(12 * var(--ex-u)); border-width: calc(6 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide { margin-bottom: calc(18 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__field--wide:has(textarea) { margin-bottom: calc(8 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} textarea { height: calc(144 * var(--ex-u)); min-height: calc(144 * var(--ex-u)); }
+    #ExhibitionRegistration--{{ section.id }} .exr__submit { min-height: calc(24 * var(--ex-u)); height: calc(24 * var(--ex-u)); font-size: calc(10 * var(--ex-u)); padding: calc(4 * var(--ex-u)) calc(10 * var(--ex-u)); }
+  }
+{% endstyle %}
+
+<section id="ExhibitionRegistration--{{ section.id }}" aria-labelledby="ExrTitle--{{ section.id }}" data-exhibition-registration>
+  <div class="exr__inner">
+    <h2 id="ExrTitle--{{ section.id }}" class="exr__title">{{ section.settings.form_title | escape }}</h2>
+    {% if section.settings.form_subtitle != blank %}<p class="exr__subtitle"><span class="exr__subtitle-desktop">{{ section.settings.form_subtitle | escape | newline_to_br }}</span><span class="exr__subtitle-mobile">{{ section.settings.form_subtitle_mobile | default: section.settings.form_subtitle | escape | newline_to_br }}</span></p>{% endif %}
+    <form class="exr__form" data-endpoint="{{ section.settings.google_sheet_url | escape }}" data-sending="{{ section.settings.sending_label | escape }}" data-success="{{ section.settings.success_message | escape }}" data-error="{{ section.settings.error_message | escape }}">
+      <div class="exr__row">
+        <div class="exr__field"><label for="ExrName--{{ section.id }}">{{ section.settings.full_name_label | escape }}<span aria-hidden="true">*</span></label><input id="ExrName--{{ section.id }}" name="full_name" autocomplete="name" type="text" maxlength="200" required></div>
+        <div class="exr__field"><label for="ExrCompany--{{ section.id }}">{{ section.settings.company_label | escape }}<span aria-hidden="true">*</span></label><input id="ExrCompany--{{ section.id }}" name="company" autocomplete="organization" type="text" maxlength="200" required></div>
+      </div>
+      <div class="exr__row exr__row--contact">
+        <div class="exr__field"><label for="ExrEmail--{{ section.id }}">{{ section.settings.email_label | escape }}<span aria-hidden="true">*</span></label><input id="ExrEmail--{{ section.id }}" name="email" autocomplete="email" type="email" maxlength="254" required></div>
+        <div class="exr__field"><label for="ExrPhone--{{ section.id }}">{{ section.settings.phone_label | escape }}</label><input id="ExrPhone--{{ section.id }}" name="phone" autocomplete="tel" type="tel" maxlength="80"></div>
+      </div>
+      <div class="exr__field exr__field--wide">
+        <label for="ExrRole--{{ section.id }}">{{ section.settings.role_label | escape }} <span aria-hidden="true">*</span></label>
+        <div class="exr__select"><select id="ExrRole--{{ section.id }}" class="original-selector noreplace" name="interests" required><option value="" selected disabled></option>{% for block in section.blocks %}{% if block.settings.label != blank %}<option value="{{ block.settings.label | escape }}">{{ block.settings.label | escape }}</option>{% endif %}{% endfor %}</select></div>
+      </div>
+      <div class="exr__field exr__field--wide"><label for="ExrMessage--{{ section.id }}">{{ section.settings.message_label | escape }}</label><textarea id="ExrMessage--{{ section.id }}" name="message" rows="6" maxlength="5000"></textarea></div>
+      <button class="exr__submit" type="submit">{{ section.settings.submit_label | escape }}</button>
+      <p class="exr__status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<script src="{{ 'exhibition-registration.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "展会 · 参观报名",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "header",
+      "content": "内容与收件设置"
+    },
+    {
+      "type": "text",
+      "id": "form_title",
+      "label": "标题",
+      "default": "Register Your Visit"
+    },
+    {
+      "type": "textarea",
+      "id": "form_subtitle",
+      "label": "说明文字",
+      "default": "We warmly welcome you to visit our booth."
+    },
+    {
+      "type": "textarea",
+      "id": "form_subtitle_mobile",
+      "label": "手机说明文字（可独立换行，留空沿用 PC）"
+    },
+    {
+      "type": "text",
+      "id": "google_sheet_url",
+      "label": "Google Sheet Web App URL",
+      "info": "沿用原报名接口。更换展会时可改为新的收集地址。"
+    },
+    {
+      "type": "paragraph",
+      "content": "下拉选项在此板块的“身份选项”区块中添加、删除或排序。必填项：姓名、公司、邮箱和身份。"
+    },
+    {
+      "type": "header",
+      "content": "表单文字"
+    },
+    {
+      "type": "text",
+      "id": "full_name_label",
+      "label": "姓名字段",
+      "default": "Full Name"
+    },
+    {
+      "type": "text",
+      "id": "company_label",
+      "label": "公司字段",
+      "default": "Company / Organization"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "邮箱字段",
+      "default": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "电话字段",
+      "default": "Phone Number"
+    },
+    {
+      "type": "text",
+      "id": "role_label",
+      "label": "身份字段",
+      "default": "Which best describes you?"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "留言字段",
+      "default": "Message"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "提交按钮",
+      "default": "Submit"
+    },
+    {
+      "type": "text",
+      "id": "sending_label",
+      "label": "提交中文字",
+      "default": "Submitting…"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "发送后提示",
+      "default": "Thank you! Your registration request has been sent."
+    },
+    {
+      "type": "text",
+      "id": "error_message",
+      "label": "失败提示",
+      "default": "Submission failed. Please try again."
+    },
+    {
+      "type": "header",
+      "content": "外观与间距"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "按钮颜色",
+      "default": "#FFD500"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "内容最大宽度",
+      "min": 900,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1500
+    },
+    {
+      "type": "range",
+      "id": "desktop_title_size",
+      "label": "PC 标题字号",
+      "min": 24,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "mobile_title_size",
+      "label": "手机标题字号",
+      "min": 20,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "PC 顶部间距",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "PC 底部间距",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "手机顶部间距",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "手机底部间距",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "role",
+      "name": "身份选项",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "选项文字",
+          "default": "Supplier / Business Partner"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "展会 · 参观报名",
+      "blocks": [
+        {
+          "type": "role",
+          "settings": {
+            "label": "Distributor / Retailer"
+          }
+        },
+        {
+          "type": "role",
+          "settings": {
+            "label": "Media / Journalist"
+          }
+        },
+        {
+          "type": "role",
+          "settings": {
+            "label": "Influencer / Content Creator"
+          }
+        },
+        {
+          "type": "role",
+          "settings": {
+            "label": "Supplier / Business Partner"
+          }
+        },
+        {
+          "type": "role",
+          "settings": {
+            "label": "Tech Enthusiast / Consumer"
+          }
+        },
+        {
+          "type": "role",
+          "settings": {
+            "label": "Other"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

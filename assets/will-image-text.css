@@ -387,7 +387,7 @@
         color: #000;
         word-break: break-word;
         text-align:left;
-          font-family: DIN Neuzeit Grotesk,sans-serif;
+          font-family: MiSans-Regular,sans-serif;
     font-weight: 300;
     font-size: 14px;
     font-style: normal;
@@ -432,10 +432,16 @@
   }
  
   @media screen and (max-width: 567px){
+    /* #8 手机端左侧大卡的 Learn More 与右侧小卡统一为黑色 16px 文字链接 */
     .lf-card-box .btn {
-      background-color: #ffffff !important;
-      border: 2px solid transparent !important;
-      color:#757575 !important;
+      background-color: transparent !important;
+      border: 0 !important;
+      color:#000 !important;
+      font-size: 16px !important;
+      font-weight: 400 !important;
+      padding: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
     }
   }
 
@@ -1629,4 +1635,19 @@ html[dir=rtl] .category-intro-components .category-intro-text-box .category-btn-
         max-width: 17vw;
     }
    
+}
+
+/* ===== 2026-10 首页设计评审修改（#11 触控区域）===== */
+/* #11 手机端文字链接点击区域不小于 44px */
+@media only screen and (max-width: 991.98px) {
+  .products-display-box .card-btn.btn--text,
+  .products-display-box .lf-card-box .card-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .products-display-box .rg-card-box .card-btn-group {
+    height: auto !important;
+    min-height: 44px;
+  }
 }

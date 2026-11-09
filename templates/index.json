@@ -12,11 +12,31 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
+        "image_NgtwQC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ulefone-ip-banner-pc.webp",
+            "mobile_image": "shopify://shop_images/ulefone-ip-banner-m.webp",
+            "image_alt": "Ulefone Bear Contest",
+            "tracking_name": "UlefoneBearContest",
+            "slide_link": "shopify://pages/bear-contest",
+            "subheading": "",
+            "title": "",
+            "title_size": 60,
+            "title_width": 12,
+            "heading_h1": false,
+            "text": "",
+            "enlarge_text": true,
+            "button_label": "",
+            "overlay_position": "position--hcenter position--vcenter"
+          }
+        },
         "image_9EL9Ri": {
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/Omni-Sentinel-banner-pc.webp",
             "mobile_image": "shopify://shop_images/Omni-Sentinel-banner-m.webp",
+            "image_alt": "Omni Sentinel mobile AI security and trail camera app running on a Ulefone rugged phone mounted on a tripod",
             "tracking_name": "Omni Sentinel 哨兵APP",
             "slide_link": "shopify://pages/software-omni-sentinel",
             "subheading": "",
@@ -35,6 +55,7 @@
           "settings": {
             "image": "shopify://shop_images/Android-16-OTA-banner-pc.webp",
             "mobile_image": "shopify://shop_images/Android-16-OTA-banner-m.webp",
+            "image_alt": "Ulefone Android 16 OTA rollout for Ulefone rugged phones and tablets",
             "tracking_name": "Android-16-OTA-Rollout-Event",
             "slide_link": "shopify://pages/android-16-ota-rollout",
             "subheading": "",
@@ -50,9 +71,11 @@
         },
         "image_xpP7zD": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/store-halloween-banner-pc.webp",
             "mobile_image": "shopify://shop_images/store-halloween-banner-m.webp",
+            "image_alt": "Ulefone Store Halloween Night Adventure sale, family watching a movie on an outdoor projector",
             "tracking_name": "Store Halloween Event",
             "slide_link": "https://bit.ly/trick-treat-toughness",
             "subheading": "",
@@ -71,6 +94,7 @@
           "settings": {
             "image": "shopify://shop_images/armor-watch-ultra-banner-pc.webp",
             "mobile_image": "shopify://shop_images/armor-watch-ultra-banner-m.webp",
+            "image_alt": "Ulefone Armor Watch Ultra multisport GPS rugged smartwatch in orange and black",
             "tracking_name": "Armor Watch Ultra",
             "slide_link": "shopify://products/armor-watch-ultra",
             "subheading": "",
@@ -89,6 +113,7 @@
           "settings": {
             "image": "shopify://shop_images/armor-24-pro-banner-pc.webp",
             "mobile_image": "shopify://shop_images/armor-24-pro-banner-m.webp",
+            "image_alt": "Ulefone Armor 24 Pro rugged phone with 22000mAh battery and LED camping light at a night campsite",
             "tracking_name": "Armor 24 Pro",
             "slide_link": "shopify://products/armor-24-pro",
             "subheading": "",
@@ -104,6 +129,7 @@
         }
       },
       "block_order": [
+        "image_NgtwQC",
         "image_9EL9Ri",
         "image_AKF7Br",
         "image_xpP7zD",
@@ -293,7 +319,7 @@
         "e8e35eff-63db-4346-b884-e865eaaa5b52"
       ],
       "custom_css": [
-        ".card-title {word-break: break-word; color: #000; font-family: \"Proxima_Nova_Regular\";}",
+        ".card-title {word-break: break-word; color: #000; font-family: MiSans-Regular, sans-serif;}",
         ".price {font-weight: 400; font-size: 1.56rem;}",
         ".prices {font-weight: 400; font-size: 1rem;}"
       ],
@@ -302,7 +328,7 @@
         "main_title": "Flagship Rugged Phones",
         "main_sub_title": "Armor Series",
         "main_banner_title": "The top-of-the-line flagship Armor series combines high-end performance with rugged durability.",
-        "banner_btn_text": "View all Flagship Rugged Phones",
+        "banner_btn_text": "View All Flagship Rugged Phones",
         "banner_btn_link": "shopify://collections/flagship-rugged-phone"
       }
     },
@@ -315,7 +341,7 @@
             "main_image": "shopify://shop_images/armor-x32-pro-orange-1.webp",
             "main_title": "Armor X32 Pro",
             "selling_points": "Dimensity 6300 5G SoC | 25MP Night Vision Camera | Glare Flashlight | Up to 16GB+256GB",
-            "button_label": "Learn More  >",
+            "button_label": "Learn More >",
             "cta_link": "shopify://products/armor-x32-pro"
           }
         },
@@ -325,7 +351,7 @@
             "main_image": "shopify://shop_images/rugking-5-pro-Black-1.webp",
             "main_title": "RugKing 5 Pro",
             "selling_points": "6.78\" Max 910 nits Display | 20000mAh Mega Battery | IP68/IP69K | 8GB + 256GB",
-            "button_label": "Leam More >",
+            "button_label": "Learn More >",
             "cta_link": "shopify://products/rugking-5-pro"
           }
         },
@@ -368,7 +394,7 @@
         "872d36df-827e-462f-82f0-f0df163f1582"
       ],
       "custom_css": [
-        ".card-title {word-break: break-word; color: #000; font-family: DIN Neuzeit Grotesk, sans-serif;}",
+        ".card-title {word-break: break-word; color: #000; font-family: MiSans-Regular, sans-serif;}",
         ".price {font-weight: 400; font-size: 1.56rem;}",
         ".prices {font-weight: 400; font-size: 1rem;}"
       ],
@@ -377,7 +403,7 @@
         "main_title": "Classic Tough Phones",
         "main_sub_title": "Armor X Series | RugKing Series",
         "main_banner_title": "The Armor X series presents affordable mid-class rugged smartphones with strong performance and a smooth system designed to thrive in challenging environments.",
-        "banner_btn_text": "View all Classic Tough Phones",
+        "banner_btn_text": "View All Classic Tough Phones",
         "banner_btn_link": "shopify://collections/classic-tough-phone"
       }
     },
@@ -443,7 +469,7 @@
         "d94f10bd-e402-4757-9027-f86ccaf3e1cf"
       ],
       "custom_css": [
-        ".card-title {word-break: break-word; color: #000; font-family: DIN Neuzeit Grotesk, sans-serif;}",
+        ".card-title {word-break: break-word; color: #000; font-family: MiSans-Regular, sans-serif;}",
         ".price {font-weight: 400; font-size: 1.56rem;}",
         ".prices {font-weight: 400; font-size: 1rem;}"
       ],
@@ -452,7 +478,7 @@
         "main_title": "Smartphones",
         "main_sub_title": "Note Series",
         "main_banner_title": "Premium performance paired with an appealing appearance for an enjoyable Note series using experience.",
-        "banner_btn_text": "View all Smartphone",
+        "banner_btn_text": "View All Smartphones",
         "banner_btn_link": "shopify://collections/smartphones"
       }
     },
@@ -526,7 +552,7 @@
         "main_title": "Rugged Tablets",
         "main_sub_title": "Armor Pad Series",
         "main_banner_title": "Perfect for fieldwork and entertainment with ultimate durability, while without sacrificing performance.",
-        "banner_btn_text": "View all Rugged Tablets",
+        "banner_btn_text": "View All Rugged Tablets",
         "banner_btn_link": "shopify://collections/tablets"
       }
     },
@@ -596,7 +622,7 @@
         "main_title": "Tablets",
         "main_sub_title": "Tab Series",
         "main_banner_title": "Your go-to tablet for work, play, and everything in between. Experience immersive entertainment and productivity on the go.",
-        "banner_btn_text": "View all Tablets",
+        "banner_btn_text": "View All Tablets",
         "banner_btn_link": "shopify://collections/tab-series"
       }
     },
@@ -670,7 +696,7 @@
         "main_title": "Accessories",
         "main_sub_title": "",
         "main_banner_title": "Creative and practical accessory ecosystem, making your life more efficient.",
-        "banner_btn_text": "View all Accessories",
+        "banner_btn_text": "View All Accessories",
         "banner_btn_link": "shopify://collections/accessories"
       }
     },
@@ -681,6 +707,7 @@
           "type": "image",
           "disabled": true,
           "settings": {
+            "image_alt": "",
             "tracking_name": "",
             "slide_link": "",
             "subheading": "Event",

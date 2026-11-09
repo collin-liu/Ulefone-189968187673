@@ -16,13 +16,7 @@
   assign base_font_italic = base_font | font_modify: 'style', 'italic'
   assign base_font_bold_italic = base_font_bold | font_modify: 'style', 'italic'
 -%}
-{%- unless nav_font.system? -%}
-  <link rel="preload" as="font" href="{{ nav_font | font_url }}" type="font/woff2" crossorigin>
-{%- endunless -%}
-
-{%- unless heading_font.system? or heading_font.family == nav_font.family and heading_font.weight == nav_font.weight -%}
-  <link rel="preload" as="font" href="{{ heading_font | font_url }}" type="font/woff2" crossorigin>
-{%- endunless -%}
+{%- comment -%} 全站统一使用 MiSans：已移除主题字体（nav/heading）的 preload，避免下载未使用的字体 {%- endcomment -%}
 
 {%- if canonical_url != blank  -%}
   <link rel="canonical" href="{{ canonical_url }}" />

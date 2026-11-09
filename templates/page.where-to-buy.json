@@ -136,7 +136,7 @@
         "store_06": {
           "type": "store",
           "settings": {
-            "name": "Ulefone Espa\u00f1a",
+            "name": "Ulefone España",
             "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-ulefone.png",
             "country": "Spain",
             "country_code": "es",
@@ -409,18 +409,6 @@
             "url": "https://bit.ly/ulefone-denmark"
           }
         },
-        "store_29": {
-          "type": "store",
-          "settings": {
-            "name": "Arbalest",
-            "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-WheretoBuy-Arbalest.png",
-            "country": "South Africa",
-            "country_code": "za",
-            "region": "Middle East & Africa",
-            "type": "retailer",
-            "url": "https://bit.ly/Ulefone-Arbalest"
-          }
-        },
         "store_30": {
           "type": "store",
           "settings": {
@@ -469,6 +457,18 @@
             "url": "https://bit.ly/intelec-co-cr"
           }
         },
+        "store_41": {
+          "type": "store",
+          "settings": {
+            "name": "Ulefone Argentina",
+            "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-ulefone.png",
+            "country": "Argentina",
+            "country_code": "ar",
+            "region": "Americas",
+            "type": "local",
+            "url": "https://www.ulefone.com.ar/"
+          }
+        },
         "store_34": {
           "type": "store",
           "settings": {
@@ -484,13 +484,13 @@
         "store_35": {
           "type": "store",
           "settings": {
-            "name": "yeniyeni",
-            "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/yeniyeni.png",
-            "country": "T\u00fcrkiye",
+            "name": "MATTECHHUB",
+            "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-ulefone.png",
+            "country": "Türkiye",
             "country_code": "tr",
             "region": "Middle East & Africa",
             "type": "retailer",
-            "url": "https://bit.ly/turkiye-yeniyeni"
+            "url": "https://www.mattechhub.com"
           }
         },
         "store_36": {
@@ -515,6 +515,18 @@
             "region": "Middle East & Africa",
             "type": "retailer",
             "url": "https://bit.ly/ruggedsa-co-za"
+          }
+        },
+        "store_29": {
+          "type": "store",
+          "settings": {
+            "name": "Arbalest",
+            "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-WheretoBuy-Arbalest.png",
+            "country": "South Africa",
+            "country_code": "za",
+            "region": "Middle East & Africa",
+            "type": "retailer",
+            "url": "https://bit.ly/Ulefone-Arbalest"
           }
         },
         "store_38": {
@@ -594,6 +606,7 @@
         "store_31",
         "store_32",
         "store_33",
+        "store_41",
         "store_34",
         "store_35",
         "store_36",

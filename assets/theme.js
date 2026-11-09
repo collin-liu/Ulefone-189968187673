@@ -4495,8 +4495,8 @@ theme.initContentSlider = function(target, afterChange){
       cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
       lazyLoad: $(this).find('[data-lazy]').length > 0 ? 'ondemand' : null,
       customPaging : function(slider, i) {
-        return `<button class="custom-dot" type="button" data-role="none" role="button" tabindex="0">` +
-          `<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30px" height="30px" viewBox="0 0 30 30" xml:space="preserve">` +
+        return `<button class="custom-dot" type="button" data-role="none" role="button" tabindex="0" aria-label="Go to slide ${i + 1} of ${slider.slideCount}">` +
+          `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30px" height="30px" viewBox="0 0 30 30" xml:space="preserve">` +
           `<circle class="circle-one" cx="15" cy="15" r="13" />` +
           `<circle class="circle-two" cx="15" cy="15" r="13" style="animation-duration: ${autoplaySpeed + speed}ms" />` +
           `</svg>` +

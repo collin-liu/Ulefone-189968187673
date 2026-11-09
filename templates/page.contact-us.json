@@ -38,18 +38,8 @@
             "department": "marketing",
             "name": "Lena",
             "region": "Worldwide",
-            "photo": "shopify://shop_images/Page-Contactus-Lena.jpg",
+            "photo": "shopify://shop_images/Lena.jpg",
             "email": "marketing@ulefone.com"
-          }
-        },
-        "person_f44qzx": {
-          "type": "person",
-          "settings": {
-            "department": "marketing",
-            "name": "Johannes",
-            "region": "Sales & Marketing Germany",
-            "photo": "shopify://shop_images/Johannes.jpg",
-            "email": "johannes@ulefone.com"
           }
         },
         "person_48pXhy": {
@@ -58,7 +48,7 @@
             "department": "b2b",
             "name": "Phoebe",
             "region": "",
-            "photo": "shopify://shop_images/Page-Contactus-Phoebe.jpg",
+            "photo": "shopify://shop_images/Phoebe.jpg",
             "email": "phoebe@ulefone.com"
           }
         },
@@ -68,7 +58,7 @@
             "department": "b2b",
             "name": "Shelly",
             "region": "",
-            "photo": "shopify://shop_images/Page-Contactus-Shelly.jpg",
+            "photo": "shopify://shop_images/Shelly.jpg",
             "email": "shelly.chen@ulefone.com"
           }
         },
@@ -78,7 +68,7 @@
             "department": "b2b",
             "name": "Sarah",
             "region": "",
-            "photo": "shopify://shop_images/Page-Contactus-Sarah.jpg",
+            "photo": "shopify://shop_images/Sarah.jpg",
             "email": "sarah.xing@ulefone.com"
           }
         },
@@ -88,7 +78,7 @@
             "department": "b2b",
             "name": "Sienna",
             "region": "",
-            "photo": "shopify://shop_images/Page-Contactus-sienna.png",
+            "photo": "shopify://shop_images/Sienna.jpg",
             "email": "sienna@ulefone.com"
           }
         },
@@ -98,7 +88,7 @@
             "department": "b2b",
             "name": "Nancy",
             "region": "",
-            "photo": "shopify://shop_images/Page-Contactus-Nancy.png",
+            "photo": "shopify://shop_images/Nancy.jpg",
             "email": "nancy@ulefone.com"
           }
         },
@@ -108,7 +98,7 @@
             "department": "b2b",
             "name": "Harry",
             "region": "",
-            "photo": "shopify://shop_images/Page-Contactus-Harry.png",
+            "photo": "shopify://shop_images/Harry.jpg",
             "email": "harry@ulefone.com"
           }
         },
@@ -118,7 +108,7 @@
             "department": "b2b",
             "name": "Mandy",
             "region": "",
-            "photo": "shopify://shop_images/mandy.webp",
+            "photo": "shopify://shop_images/Mandy.jpg",
             "email": "mandy@ulefone.com"
           }
         },
@@ -128,7 +118,7 @@
             "department": "b2b",
             "name": "Cynthia",
             "region": "",
-            "photo": "shopify://shop_images/cynthia.jpg",
+            "photo": "shopify://shop_images/Cynthia_200286a0-c93f-44bc-bc6a-b2a165b4059b.jpg",
             "email": "cynthia@ulefone.com"
           }
         },
@@ -138,7 +128,7 @@
             "department": "b2b",
             "name": "Yuki",
             "region": "CIS Region",
-            "photo": "shopify://shop_images/yuki.jpg",
+            "photo": "shopify://shop_images/Yuki_d328394d-df17-4a87-821a-02a553ee6452.jpg",
             "email": "yuki.tang@ulefone.com"
           }
         },
@@ -148,7 +138,7 @@
             "department": "oem",
             "name": "Joanna",
             "region": "",
-            "photo": "shopify://shop_images/Page-Contactus-Joanna.jpg",
+            "photo": "shopify://shop_images/Joanna.jpg",
             "email": "joanna.zhang@gotron.hk"
           }
         }
@@ -156,7 +146,6 @@
       "block_order": [
         "person_jEpGNm",
         "person_eNMraf",
-        "person_f44qzx",
         "person_48pXhy",
         "person_F7BppJ",
         "person_6Wc9Yc",

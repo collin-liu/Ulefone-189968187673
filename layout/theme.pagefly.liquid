@@ -23,15 +23,7 @@ If you plan to remove PageFly, please see the guide in our help center first: ht
   -%}
 
   <style>
-    {{ base_font | font_face: font_display: 'swap' }}
-    {{ base_font_medium | font_face: font_display: 'swap' }}
-    {{ base_font_semibold | font_face: font_display: 'swap' }}
-    {{ base_font_bold | font_face: font_display: 'swap' }}
-    {{ base_font_italic | font_face: font_display: 'swap' }}
-    {{ base_font_bold_italic | font_face: font_display: 'swap' }}
-    {{ heading_font | font_face: font_display: 'swap' }}
-    {{ nav_font | font_face: font_display: 'swap' }}
-    {{ logo_font | font_face: font_display: 'swap' }}
+    {%- comment -%} 全站统一使用 MiSans，不再输出主题设置里 Shopify 字体（DM Sans / DIN 等）的 @font-face {%- endcomment -%}
   </style>
 
   <meta name="theme-color" content="{{ settings.col_btn_bg }}">
@@ -180,7 +172,7 @@ If you plan to remove PageFly, please see the guide in our help center first: ht
     }
    .site-control.nav-inline-desktop:hover .contains-children .button_group a{
       color:#000000 !important;
-      font-family: DIN Neuzeit Grotesk,sans-serif !important;
+      font-family: MiSans-Regular,sans-serif !important;
     }
     .site-control:hover:after{
         content: '';
