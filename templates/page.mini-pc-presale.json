@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "campaign": {
+      "type": "mini-pc-presale",
+      "settings": {}
+    }
+  },
+  "order": [
+    "campaign"
+  ]
+}

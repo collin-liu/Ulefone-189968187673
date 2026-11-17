@@ -1,0 +1,263 @@
+{{ 'mini-pc-presale.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mini-pc-presale.js' | asset_url }}" defer></script>
+{%- style -%}
+@font-face {
+  font-family: "Atom Presale";
+  src: url("{{ 'MiSansLatin-Regular.woff2' | asset_url }}") format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atom Presale";
+  src: url("{{ 'MiSansLatin-Demibold.woff2' | asset_url }}") format('woff2');
+  font-weight: 600 800;
+  font-display: swap;
+}
+{%- endstyle -%}
+
+<div class="atom-presale campaign" data-atom-presale lang="en">
+  <section class="panel hero" aria-labelledby="atom-presale-hero-title">
+    <picture class="art">
+      <source media="(max-width: 900px)" srcset="{{ 'mini-pc-presale-page-atom-series-01.webp' | asset_url }}" width="1080" height="1575">
+      <img src="{{ 'mini-pc-presale-page-atom-series-1.webp' | asset_url }}" width="2560" height="1440" alt="" fetchpriority="high">
+    </picture>
+    <h1 class="pin hero-title" id="atom-presale-hero-title">Atom 3 &amp; Atom 4 <strong>Mini PC</strong></h1>
+    <p class="pin hero-tagline">Small Footprint. Big Performance.</p>
+    <p class="pin hero-description">AMD Ryzen Powered. Windows 11 Pro.<br>Two New Mini PCs Built for Your Desk.</p>
+    <p class="pin launch-date">Global Launch Sale | <time datetime="2026-11-11">November 11, 2026</time></p>
+    <p class="pin price hero-price-3">
+      <span class="price-label">Atom 3 · Launch price</span>
+      <strong class="sale-price">$489<span>.99</span></strong> <s>$549.99</s>
+    </p>
+    <p class="pin price hero-price-4">
+      <span class="price-label">Atom 4 · Launch price</span>
+      <strong class="sale-price">$389<span>.99</span></strong> <s>$449.99</s>
+    </p>
+    <button type="button" class="pin buy hero-buy" data-purchase-open="choose" aria-haspopup="dialog" aria-controls="atom-presale-purchase-dialog" aria-label="Buy now: Choose Atom 3 or Atom 4">BUY NOW &gt;</button>
+  </section>
+
+  <section class="panel offer offer-3" id="atom-presale-atom-3" aria-labelledby="atom-presale-atom-3-title">
+    <picture class="art">
+      <source media="(max-width: 900px)" srcset="{{ 'mini-pc-presale-page-atom-series-02.webp' | asset_url }}" width="1080" height="1330">
+      <img src="{{ 'mini-pc-presale-page-atom-series-2.webp' | asset_url }}" width="2560" height="1060" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 class="pin offer-title" id="atom-presale-atom-3-title">Atom 3 Mini PC</h2>
+    <ul class="pin offer-specs offer-specs-primary" aria-label="Atom 3 performance">
+      <li>AMD Ryzen™ 3 7330U</li>
+      <li>AMD Radeon™ Graphics</li>
+      <li>16GB LPDDR4 / 512GB SSD, 4TB max</li>
+    </ul>
+    <ul class="pin offer-specs offer-specs-secondary" aria-label="Atom 3 connectivity and operating system">
+      <li>Triple 4K Display</li>
+      <li>WiFi 6 + BT 5.2</li>
+      <li>Windows 11 Pro</li>
+    </ul>
+    <p class="pin price offer-price">
+      <span class="price-label">Atom 3 · Launch price</span>
+      <strong class="sale-price">$489<span>.99</span></strong> <s>$549.99</s>
+    </p>
+    <button type="button" class="pin buy offer-buy" data-purchase-open="atom3" aria-haspopup="dialog" aria-controls="atom-presale-purchase-dialog" aria-label="Buy now: Atom 3 Mini PC">BUY NOW &gt;</button>
+  </section>
+
+  <section class="panel features features-3" aria-labelledby="atom-presale-features-3-title">
+    <picture class="art">
+      <source media="(max-width: 900px)" srcset="{{ 'mini-pc-presale-page-atom-series-03.webp' | asset_url }}" width="1080" height="1595">
+      <img src="{{ 'mini-pc-presale-page-atom-series-3.webp' | asset_url }}" width="2560" height="1540" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 class="pin features-title" id="atom-presale-features-3-title">
+      <span>What's</span> the Features on <strong>Atom 3?</strong>
+    </h2>
+    <div class="pin feature-cpu">
+      <h3>AMD Ryzen™ <br class="mobile-only">3 7330U —<br><span class="process">7nm Process</span></h3>
+      <p class="desktop-only">4 cores / 8 threads, up to 4.3GHz boost,<br>8MB L3 cache — smooth daily<br>productivity and multitasking.</p>
+    </div>
+    <div class="pin feature-display">
+      <h3>Triple 4K@60Hz <br class="mobile-only">Display Support</h3>
+      <p class="desktop-only">HDMI 2.0 + DP 1.4 + USB-C — effortlessly power<br>three 4K monitors to expand your workspace.</p>
+    </div>
+    <div class="pin feature-windows">
+      <h3 class="atom-presale-sr">Windows 11 Pro</h3>
+      <p class="desktop-only">Ready out of the box; supports RTC scheduled<br>power-on and PXE diskless boot.</p>
+    </div>
+    <div class="pin feature-secondary">
+      <h3>Wi-Fi 6 &amp; <br class="mobile-only">Bluetooth 5.2</h3>
+      <p class="desktop-only">Fast, stable wireless connections with<br>low-latency Bluetooth pairing.</p>
+    </div>
+    <div class="feature-lower feature-left">
+      <h3 class="pin">Rich &amp; High-Speed I/O</h3>
+      <p class="pin desktop-only">Includes 10Gbps USB-C, 2× USB-A 3.2, and 4× USB-A 3.0<br>for complete connectivity.</p>
+    </div>
+    <div class="feature-lower feature-right">
+      <h3 class="pin">Dual SSD Slots<span class="desktop-only"> — </span><br class="mobile-only">Up to 4TB</h3>
+      <p class="pin desktop-only">Two M.2 2280 slots for flexible storage expansion up to 4TB total.</p>
+    </div>
+  </section>
+
+  <section class="panel offer offer-4" aria-labelledby="atom-presale-atom-4">
+    <picture class="art">
+      <source media="(max-width: 900px)" srcset="{{ 'mini-pc-presale-page-atom-series-04.webp' | asset_url }}" width="1080" height="1330">
+      <img src="{{ 'mini-pc-presale-page-atom-series-4.webp' | asset_url }}" width="2560" height="1060" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 class="pin offer-title" id="atom-presale-atom-4">Atom 4 Mini PC</h2>
+    <ul class="pin offer-specs offer-specs-primary" aria-label="Atom 4 performance and size">
+      <li>AMD Ryzen™ 5 3501U</li>
+      <li>AMD Radeon™ Vega 8 Graphics</li>
+      <li>16GB DDR4 / 512GB M.2 SSD</li>
+      <li>Ultra-compact 100.6×100.6×34mm, 265g</li>
+    </ul>
+    <ul class="pin offer-specs offer-specs-secondary" aria-label="Atom 4 display, cooling and operating system">
+      <li>4K@60Hz Dual Display</li>
+      <li>21dB Ultra-quiet Cooling</li>
+      <li>Windows 11 Pro</li>
+    </ul>
+    <p class="pin price offer-price">
+      <span class="price-label">Atom 4 · Launch price</span>
+      <strong class="sale-price">$389<span>.99</span></strong> <s>$449.99</s>
+    </p>
+    <button type="button" class="pin buy offer-buy" data-purchase-open="atom4" aria-haspopup="dialog" aria-controls="atom-presale-purchase-dialog" aria-label="Buy now: Atom 4 Mini PC">BUY NOW &gt;</button>
+  </section>
+
+  <section class="panel features features-4" aria-labelledby="atom-presale-features-4-title">
+    <picture class="art">
+      <source media="(max-width: 900px)" srcset="{{ 'mini-pc-presale-page-atom-series-05.webp' | asset_url }}" width="1080" height="1595">
+      <img src="{{ 'mini-pc-presale-page-atom-series-5.webp' | asset_url }}" width="2560" height="1540" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 class="pin features-title" id="atom-presale-features-4-title">
+      <span>What's</span> the Features on <strong>Atom 4?</strong>
+    </h2>
+    <div class="pin feature-cpu">
+      <h3>AMD Ryzen™ 5 3501U<br>Radeon™ Vega 8</h3>
+      <p class="desktop-only">4 cores / 8 threads with integrated<br>graphics — smoothly handles daily office<br>tasks and light creative work.</p>
+    </div>
+    <div class="pin feature-display">
+      <h3>Dual 4K@60Hz <br class="mobile-only">Display Output</h3>
+      <p class="desktop-only">HDMI 2.0 + DP 1.4 ports easily drive two 4K<br>screens simultaneously.</p>
+    </div>
+    <div class="pin feature-windows">
+      <h3 class="atom-presale-sr">Windows 11 Pro</h3>
+      <p class="desktop-only">Ready out of the box; supports RTC scheduled<br>power-on and PXE diskless boot.</p>
+    </div>
+    <div class="pin feature-secondary">
+      <h3>21dB Library-<br class="mobile-only">Quiet Cooling</h3>
+      <p class="desktop-only">Whisper-quiet thermal system running as low<br>as 21dB for a distraction-free workspace.</p>
+    </div>
+    <div class="feature-lower feature-left">
+      <h3 class="pin">Ultra-Compact <br class="mobile-only">&amp; VESA Mountable</h3>
+      <p class="pin desktop-only">Weighs just 265g with a 3.96″×3.96″ palm-sized body —<br>mounts neatly behind your monitor for zero desk clutter.</p>
+    </div>
+    <div class="feature-lower feature-right">
+      <h3 class="pin">16GB DDR4 <br class="mobile-only">+ 512GB SSD</h3>
+      <p class="pin desktop-only">Generous memory and high-speed storage out of<br>the box, with SSD expandable up to 2TB.</p>
+    </div>
+  </section>
+
+  <section class="panel comparison" aria-labelledby="atom-presale-comparison-title">
+    <picture class="art">
+      <source media="(max-width: 900px)" srcset="{{ 'mini-pc-presale-page-atom-series-06.webp' | asset_url }}" width="1080" height="2755">
+      <img src="{{ 'mini-pc-presale-page-atom-series-6.webp' | asset_url }}" width="2560" height="2020" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 class="atom-presale-sr" id="atom-presale-comparison-title">Compare Atom 3 and Atom 4</h2>
+    <article class="pin spec-card spec-card-3" aria-labelledby="atom-presale-spec-3-title">
+      <h3 class="pin spec-title" id="atom-presale-spec-3-title">Atom 3</h3>
+      <p class="pin spec-price">$489.99</p>
+      <p class="pin spec-speed"><strong>4.3</strong><span>Up to<br><b>GHz</b></span></p>
+      <p class="pin spec-chip"><strong>AMD Ryzen 3 7330U</strong><br>7 nm · 4 Cores / 8 Threads</p>
+      <p class="pin spec-gpu"><strong>AMD Radeon Graphics,</strong><br>6 cores @ 1800 MHz</p>
+      <p class="pin spec-storage"><strong>16 GB LPDDR4 <b>(up to 3200 MT/s)</b><br>512 GB M.2 2280</strong><br>Dual M.2 slots (up to 2 x 2 TB, 4 TB total max)</p>
+      <p class="pin spec-wifi"><strong>Wi-Fi 6,</strong> 2.4 GHz / 5 GHz (802.11a/b/g/n/ac/ax)</p>
+      <p class="pin spec-ports">1 x USB-C 3.2 Gen 2 (10 Gbps);<br>2 x USB-A 3.2 (10 Gbps);<br>4 x USB-A 3.0 (5 Gbps)<br>HDMI 2.0 + DisplayPort 1.4 + USB-C<br><b>(up to 4096 x 2160 @ 60 Hz)</b></p>
+      <dl class="pin spec-details">
+        <div><dt>TDP</dt><dd>28 W</dd></div>
+        <div><dt>Dimensions</dt><dd class="accent">127.4 x 127.4 x 41.7 mm</dd></div>
+        <div><dt>Weight</dt><dd>520.7 g</dd></div>
+        <div><dt>Bluetooth</dt><dd>BT 5.2</dd></div>
+        <div><dt>Audio</dt><dd>3.5 mm audio jack</dd></div>
+        <div><dt>Operating System</dt><dd>Windows 11 Pro</dd></div>
+      </dl>
+    </article>
+    <article class="pin spec-card spec-card-4" aria-labelledby="atom-presale-spec-4-title">
+      <h3 class="pin spec-title" id="atom-presale-spec-4-title">Atom 4</h3>
+      <p class="pin spec-price">$389.99</p>
+      <p class="pin spec-speed"><strong>3.7</strong><span>Up to<br><b>GHz</b></span></p>
+      <p class="pin spec-chip"><strong>AMD Ryzen 5 3501U</strong><br>12 nm · 4 Cores / 8 Threads</p>
+      <p class="pin spec-gpu"><strong>AMD Radeon Vega 8 Graphics,</strong><br>8 cores @ 1200 MHz</p>
+      <p class="pin spec-storage"><strong>16 GB DDR4 <b>(up to 2400 MT/s)</b><br>512 GB M.2 2280</strong><br>(user-replaceable, up to 2TB)</p>
+      <p class="pin spec-wifi"><strong>Wi-Fi 5,</strong> 2.4 GHz / 5 GHz (802.11a/b/g/n/ac)</p>
+      <p class="pin spec-ports">2 x USB-A 3.0 (5 Gbps);<br>2 x USB-A 2.0 (480 Mbps);<br>HDMI 2.0 + DisplayPort 1.4<br><b>(up to 4096 x 2160 @ 60 Hz)</b></p>
+      <dl class="pin spec-details">
+        <div><dt>TDP</dt><dd>15 W</dd></div>
+        <div><dt>Dimensions</dt><dd class="accent">100.6 x 100.6 x 34 mm</dd></div>
+        <div><dt>Weight</dt><dd>265 g</dd></div>
+        <div><dt>Bluetooth</dt><dd>BT 4.2</dd></div>
+        <div><dt>Audio</dt><dd>3.5 mm audio jack</dd></div>
+        <div><dt>Operating System</dt><dd>Windows 11 Pro</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="panel benefits" aria-labelledby="atom-presale-benefits-title">
+    <picture class="art">
+      <source media="(max-width: 900px)" srcset="{{ 'mini-pc-presale-page-atom-series-07.webp' | asset_url }}" width="1080" height="1180">
+      <img src="{{ 'mini-pc-presale-page-atom-series-7.webp' | asset_url }}" width="2560" height="862" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 class="pin benefits-title" id="atom-presale-benefits-title">Why Order Now</h2>
+    <div class="pin benefit benefit-price">
+      <h3>Limited Launch Pricing</h3>
+      <p>Lock in the 11.11 deal before the price <br class="desktop-only">goes back to regular retail.</p>
+    </div>
+    <div class="pin benefit benefit-vesa">
+      <h3>Free VESA Mount Included</h3>
+      <p>Every box includes VESA mount kit — <br class="desktop-only">mount it behind your monitor instantly.</p>
+    </div>
+    <div class="pin benefit benefit-shipping">
+      <h3>Global Shipping</h3>
+      <p>Ships worldwide from official warehouses.</p>
+    </div>
+  </section>
+
+  <section class="panel closing" aria-labelledby="atom-presale-closing-title">
+    <picture class="art">
+      <source media="(max-width: 900px)" srcset="{{ 'mini-pc-presale-page-atom-series-08.webp' | asset_url }}" width="1080" height="984">
+      <img src="{{ 'mini-pc-presale-page-atom-series-8.webp' | asset_url }}" width="2560" height="1033" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 class="pin closing-title" id="atom-presale-closing-title">Atom 3 &amp; Atom 4</h2>
+    <p class="pin closing-tagline">Small Footprint. Big Performance.</p>
+    <ul class="closing-perks" aria-label="Included benefits">
+      <li class="pin perk-shipping">Global Shipping</li>
+      <li class="pin perk-vesa">Free VESA Mount</li>
+      <li class="pin perk-warranty">1-Year Warranty</li>
+    </ul>
+    <button type="button" class="pin buy closing-buy" data-purchase-open="choose" aria-haspopup="dialog" aria-controls="atom-presale-purchase-dialog" aria-label="Buy now: Choose Atom 3 or Atom 4">BUY NOW &gt;</button>
+  </section>
+
+  <dialog class="purchase-dialog" id="atom-presale-purchase-dialog" aria-labelledby="atom-presale-purchase-title">
+    <div class="purchase-card">
+      <form method="dialog">
+        <button class="purchase-close" type="submit" aria-label="Close purchase options" autofocus>&times;</button>
+      </form>
+      <h2 class="purchase-title" id="atom-presale-purchase-title">Buy Atom 3 Mini PC</h2>
+      <div class="purchase-models" role="group" aria-label="Choose your Mini PC model" hidden>
+        <button type="button" data-purchase-model="atom3" aria-pressed="true">Atom 3</button>
+        <button type="button" data-purchase-model="atom4" aria-pressed="false">Atom 4</button>
+      </div>
+      <div class="purchase-links">
+        <a class="purchase-link" data-atom3="https://bit.ly/4BSiB7n" data-atom4="https://bit.ly/4ivUi7D" target="_blank" rel="noopener">
+          <img src="{{ 'mini-pc-presale-purchase-aliexpress.svg' | asset_url }}" width="200" height="32" alt="AliExpress" loading="lazy">
+        </a>
+        <a class="purchase-link" data-atom3="https://bit.ly/4etMUXY" data-atom4="https://bit.ly/3VhHt7Z" target="_blank" rel="noopener">
+          <img src="{{ 'mini-pc-presale-purchase-ulefone.svg' | asset_url }}" width="200" height="32" alt="Ulefone Official Store" loading="lazy">
+        </a>
+        <a class="purchase-link" data-atom3="https://bit.ly/48aYJyF" data-atom4="https://bit.ly/4zaHbOc" target="_blank" rel="noopener">
+          <img src="{{ 'mini-pc-presale-purchase-ozon.svg' | asset_url }}" width="200" height="32" alt="Ozon" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+{% schema %}
+{
+  "name": "Atom Mini PC Presale",
+  "settings": []
+}
+{% endschema %}

@@ -469,6 +469,18 @@
             "url": "https://www.ulefone.com.ar/"
           }
         },
+        "store_43": {
+          "type": "store",
+          "settings": {
+            "name": "Meltec (ulefone.com.co)",
+            "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-ulefone.png",
+            "country": "Colombia",
+            "country_code": "co",
+            "region": "Americas",
+            "type": "retailer",
+            "url": "https://www.ulefone.com.co/"
+          }
+        },
         "store_34": {
           "type": "store",
           "settings": {
@@ -607,6 +619,7 @@
         "store_32",
         "store_33",
         "store_41",
+        "store_43",
         "store_34",
         "store_35",
         "store_36",

@@ -8,8 +8,80 @@
 {% unless page.handle == 'rugking-5-pro-launch-event' %}<!--加个外包装去掉当前活动页面00-->
 {% if section.settings.mode != 'disabled' %}
 
-  <section class="section-{{ section.id }} cc-popup cc-popup--{{ section.settings.position }}"
-    data-freeze-scroll="false"
+  {%- assign atom_launch_popup = false -%}
+  {%- if section.settings.position == 'center' and section.settings.image == blank and section.settings.title == blank and section.settings.text == blank and section.settings.custom_html contains 'promo_entry=popup_minipcseries' -%}
+    {%- assign atom_launch_popup = true -%}
+    <style>
+      .cc-popup--atom-launch.cc-popup--visible .cc-popup-background {
+        background-color: rgb(8 12 20 / 62%) !important;
+        pointer-events: auto;
+      }
+
+      .cc-popup--atom-launch.cc-popup--center .cc-popup-modal {
+        width: min(360px, calc(100% - 40px), calc((100vh - 40px) / 1.5));
+        width: min(360px, calc(100% - 40px), calc((100dvh - 40px) / 1.5));
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        border-radius: 20px !important;
+        background: #10131a;
+        box-shadow: 0 20px 64px rgb(0 0 0 / 42%), 0 0 0 1px rgb(255 255 255 / 18%);
+      }
+
+      .cc-popup--atom-launch .cc-popup-custom-html a,
+      .cc-popup--atom-launch .cc-popup-custom-html img {
+        display: block;
+        width: 100%;
+      }
+
+      .cc-popup--atom-launch .cc-popup-custom-html img {
+        height: auto;
+        aspect-ratio: 2 / 3;
+      }
+
+      .cc-popup--atom-launch .cc-popup-modal .cc-popup-close {
+        display: grid;
+        place-items: center;
+        z-index: 2;
+        inset: 8px 8px auto auto;
+        padding: 0;
+        border: 1px solid rgb(255 255 255 / 35%);
+        border-radius: 50%;
+        background-color: #252833;
+        color: #fff !important;
+      }
+
+      [dir=rtl] .cc-popup--atom-launch .cc-popup-modal .cc-popup-close {
+        inset: 8px auto auto 8px;
+      }
+
+      .cc-popup--atom-launch .cc-popup-modal .cc-popup-close:hover {
+        background-color: #414654;
+      }
+
+      .cc-popup--atom-launch .cc-popup-modal .cc-popup-close svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor !important;
+      }
+
+      .cc-popup--atom-launch .cc-popup-close:focus-visible,
+      .cc-popup--atom-launch .cc-popup-custom-html a:focus-visible {
+        outline: 2px solid #ffcf00;
+        outline-offset: -4px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cc-popup.cc-popup--atom-launch,
+        .cc-popup--atom-launch.cc-popup--center .cc-popup-modal {
+          transition: none;
+        }
+      }
+    </style>
+  {%- endif -%}
+
+  <section class="section-{{ section.id }} cc-popup cc-popup--{{ section.settings.position }}{% if atom_launch_popup %} cc-popup--atom-launch{% endif %}"
+    data-freeze-scroll="{% if atom_launch_popup %}true{% else %}false{% endif %}"
     data-section-id="{{ section.id }}"
     data-section-type="newsletter-popup"
     data-dismiss-for-days="{{ section.settings.popup_dismiss_for_days }}"
@@ -18,7 +90,7 @@
     <div class="cc-popup-background"></div>
     <div class="cc-popup-modal {% if section.settings.image != blank %} cc-popup-modal--has-image{% endif %}"
          role="dialog"
-         aria-modal="true">
+         aria-modal="true"{% if atom_launch_popup %} aria-label="Atom 3 and Atom 4 Mini PC launch offer"{% endif %}>
 
       <button type="button" class="cc-popup-close" aria-label="{{ 'general.accessibility_labels.close' | t | escape }}">
         {% render 'popup-close' %}
@@ -102,7 +174,11 @@
        <!--改成活动页面弹窗2-->      
               {%- if section.settings.custom_html != blank -%}
   <div class="cc-popup-custom-html">
-    {{ section.settings.custom_html }}
+    {%- if atom_launch_popup -%}
+      {{ section.settings.custom_html | replace_first: 'alt=""', 'alt="Atom 3 and Atom 4 Mini PC launch offer. Buy now."' }}
+    {%- else -%}
+      {{ section.settings.custom_html }}
+    {%- endif -%}
   </div>
 {%- endif -%}
  <!--改成活动页面弹窗22end--> 

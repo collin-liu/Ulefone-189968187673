@@ -13,13 +13,14 @@
       "type": "exhibition-banner",
       "name": "展会 · 首屏",
       "settings": {
+        "use_default_images": true,
         "image_alt": "JOIN ULEFONE AT GITEX GLOBAL 2026",
         "full_width": true,
         "heading": "JOIN ULEFONE AT\nGITEX GLOBAL\n2026",
         "heading_mobile": "",
         "heading_tag": "h2",
         "subheading": "",
-        "subheading_color": "#FFFFFF",
+        "subheading_color": "#ffffff",
         "gradient_color_1": "#000000",
         "gradient_color_2": "#000000",
         "gradient_color_3": "#000000",
@@ -43,14 +44,13 @@
         "button_label": "",
         "button_link": "",
         "button_new_tab": false,
-        "button_bg_color": "#E8B96A",
-        "button_text_color": "#1A1A1A",
+        "button_bg_color": "#e8b96a",
+        "button_text_color": "#1a1a1a",
         "button_radius": 4,
-        "use_default_images": true,
         "desktop_x_offset": 0.3,
         "desktop_y_offset": 0.5,
-        "mobile_line_height": 113,
-        "mobile_y_offset": -0.3
+        "mobile_y_offset": -0.3,
+        "mobile_line_height": 113
       }
     },
     "exhibition_2_UUM6kh": {
@@ -60,14 +60,16 @@
           "type": "item",
           "settings": {
             "label": "Date",
-            "value": "8-11 Dec 2026"
+            "value": "8-11 Dec 2026",
+            "small_value": false
           }
         },
         "item_pxcPLY": {
           "type": "item",
           "settings": {
             "label": "Booth",
-            "value": "H42-B10, Hall 42"
+            "value": "H41-B50, Hall 41",
+            "small_value": false
           }
         },
         "item_QTeDXR": {
@@ -86,22 +88,24 @@
       ],
       "name": "展会 · 时间地点",
       "settings": {
+        "use_default_images": true,
         "heading": "Ulefone\nGITEX GLOBAL 2026",
         "heading_mobile": "Ulefone | GITEX GLOBAL 2026",
         "heading_tag": "h2",
-        "gradient_color_1": "#FBE6B4",
-        "gradient_color_2": "#F5C87E",
-        "gradient_color_3": "#EFA04A",
+        "gradient_color_1": "#fbe6b4",
+        "gradient_color_2": "#f5c87e",
+        "gradient_color_3": "#efa04a",
         "gradient_angle": 150,
         "gradient_angle_mobile": 100,
+        "image": "shopify://shop_images/ulefone-p2.png",
         "image_alt": "GITEX GLOBAL 2026 booth H42-B10, Hall 42",
         "image_link": "",
         "image_radius": 4,
         "note": "*This map is for reference only. Final floor plan may vary.",
         "background_color": "#000000",
-        "label_color": "#D6D6D6",
-        "value_color": "#FFFFFF",
-        "note_color": "#9A9A9A",
+        "label_color": "#d6d6d6",
+        "value_color": "#ffffff",
+        "note_color": "#9a9a9a",
         "font_family": "heading",
         "custom_font_family": "",
         "title_weight": "700",
@@ -142,7 +146,6 @@
         "event_place": "Dubai Exhibition Centre (DEC)",
         "event_address": "Expo City Dubai, Dubai, United Arab Emirates",
         "event_organizer": "Ulefone",
-        "use_default_images": true,
         "desktop_title_offset": 12,
         "mobile_title_offset": -2
       }
@@ -153,6 +156,7 @@
         "card_jVEj6n": {
           "type": "card",
           "settings": {
+            "default_artwork": "1",
             "image_alt": "ARMOR SERIES",
             "title": "ARMOR SERIES",
             "subtitle": "Three stunning new products on display",
@@ -160,13 +164,13 @@
             "column": "left",
             "ratio": 85,
             "link": "",
-            "default_artwork": "1",
             "natural_ratio": true
           }
         },
         "card_mJY7im": {
           "type": "card",
           "settings": {
+            "default_artwork": "5",
             "image_alt": "Note Series",
             "title": "Note Series",
             "subtitle": "Note 23 Pro and Note 24 Pro make their debut",
@@ -174,55 +178,13 @@
             "column": "left",
             "ratio": 140,
             "link": "",
-            "default_artwork": "5",
-            "natural_ratio": true
-          }
-        },
-        "card_Ewfkmb": {
-          "type": "card",
-          "settings": {
-            "image_alt": "ARMOR X SERIES",
-            "title": "ARMOR X SERIES",
-            "subtitle": "Introducing the all-new Armor X18 Pro",
-            "font_style": "techno",
-            "column": "right",
-            "ratio": 130,
-            "link": "",
-            "default_artwork": "2",
-            "natural_ratio": true
-          }
-        },
-        "card_iKTfNx": {
-          "type": "card",
-          "settings": {
-            "image_alt": "ARMOR PAD SERIES",
-            "title": "ARMOR PAD SERIES",
-            "subtitle": "Armor Pad 6 Ultra goes on display for the first time",
-            "font_style": "techno",
-            "column": "right",
-            "ratio": 160,
-            "link": "",
-            "default_artwork": "3",
-            "natural_ratio": true
-          }
-        },
-        "card_xmYJ7B": {
-          "type": "card",
-          "settings": {
-            "image_alt": "Tab A Series",
-            "title": "Tab A Series",
-            "subtitle": "Two new products to be unveiled soon",
-            "font_style": "regular",
-            "column": "right",
-            "ratio": 200,
-            "link": "",
-            "default_artwork": "4",
             "natural_ratio": true
           }
         },
         "card_Ry8zk9": {
           "type": "card",
           "settings": {
+            "default_artwork": "6",
             "image_alt": "Watch Kids Series",
             "title": "Watch Kids Series",
             "subtitle": "A first look at our smartwatch series designed for kids",
@@ -230,13 +192,55 @@
             "column": "left",
             "ratio": 200,
             "link": "",
-            "default_artwork": "6",
+            "natural_ratio": true
+          }
+        },
+        "card_Ewfkmb": {
+          "type": "card",
+          "settings": {
+            "default_artwork": "2",
+            "image_alt": "ARMOR X SERIES",
+            "title": "ARMOR X SERIES",
+            "subtitle": "Introducing the all-new Armor X18 Pro",
+            "font_style": "techno",
+            "column": "right",
+            "ratio": 130,
+            "link": "",
+            "natural_ratio": true
+          }
+        },
+        "card_iKTfNx": {
+          "type": "card",
+          "settings": {
+            "default_artwork": "3",
+            "image_alt": "ARMOR PAD SERIES",
+            "title": "ARMOR PAD SERIES",
+            "subtitle": "Armor Pad 6 Ultra goes on display for the first time",
+            "font_style": "techno",
+            "column": "right",
+            "ratio": 160,
+            "link": "",
+            "natural_ratio": true
+          }
+        },
+        "card_xmYJ7B": {
+          "type": "card",
+          "settings": {
+            "default_artwork": "4",
+            "image_alt": "Tab A Series",
+            "title": "Tab A Series",
+            "subtitle": "Two new products to be unveiled soon",
+            "font_style": "regular",
+            "column": "right",
+            "ratio": 200,
+            "link": "",
             "natural_ratio": true
           }
         },
         "card_dLhKDy": {
           "type": "card",
           "settings": {
+            "default_artwork": "7",
             "image_alt": "Mini PC Series",
             "title": "Mini PC Series",
             "subtitle": "Atom 4 goes on display for the first time",
@@ -244,7 +248,6 @@
             "column": "right",
             "ratio": 200,
             "link": "",
-            "default_artwork": "7",
             "natural_ratio": true
           }
         }
@@ -265,9 +268,9 @@
         "heading_align": "center",
         "heading_weight": "700",
         "heading_color": "#111111",
-        "background_color": "#FFFFFF",
-        "card_title_color": "#FFFFFF",
-        "card_sub_color": "#E6E6E6",
+        "background_color": "#ffffff",
+        "card_title_color": "#ffffff",
+        "card_sub_color": "#e6e6e6",
         "card_title_weight": "700",
         "techno_font_family": "'BatmanForeverAlternate',sans-serif",
         "techno_letter_spacing": 0,
@@ -306,31 +309,6 @@
     },
     "page_form_mKDcGn": {
       "type": "exhibition-registration",
-      "name": "展会 · 参观报名",
-      "settings": {
-        "google_sheet_url": "https://script.google.com/macros/s/AKfycbwFerB2fpGgAoOxJ-Lt7PR0l_zrqhkYWiqRcW-jIN478xDzTNWnv1eAM0I0FMwc1Ga5/exec",
-        "form_title": "Register Your Visit",
-        "form_subtitle": "We warmly welcome you to visit our booth at GITEX GLOBAL 2026.",
-        "role_label": "Which best describes you?",
-        "full_name_label": "Full Name",
-        "company_label": "Company / Organization",
-        "email_label": "Email Address",
-        "phone_label": "Phone Number",
-        "message_label": "Message",
-        "submit_label": "Submit",
-        "button_color": "#FFD500",
-        "content_width": 1500,
-        "desktop_title_size": 52,
-        "mobile_title_size": 24,
-        "desktop_padding_top": 68,
-        "desktop_padding_bottom": 32,
-        "mobile_padding_top": 12,
-        "mobile_padding_bottom": 16,
-        "success_message": "Thank you! Your registration request has been sent.",
-        "error_message": "Submission failed. Please try again.",
-        "sending_label": "Submitting…",
-        "form_subtitle_mobile": "We warmly welcome you to visit our booth at\nGITEX GLOBAL 2026."
-      },
       "blocks": {
         "role_1": {
           "type": "role",
@@ -376,19 +354,46 @@
         "role_4",
         "role_5",
         "role_6"
-      ]
+      ],
+      "name": "展会 · 参观报名",
+      "settings": {
+        "form_title": "Register Your Visit",
+        "form_subtitle": "We warmly welcome you to visit our booth at GITEX GLOBAL 2026.",
+        "form_subtitle_mobile": "We warmly welcome you to visit our booth at\nGITEX GLOBAL 2026.",
+        "google_sheet_url": "https://script.google.com/macros/s/AKfycbywZ3rLG_RFFuGwGFATzJowAwSFlWO9Ua4inb2CmTacTNUzLXQTqE05Pp6TaZXEtJfS/exec",
+        "full_name_label": "Full Name",
+        "company_label": "Company / Organization",
+        "email_label": "Email Address",
+        "phone_label": "Phone Number",
+        "role_label": "Which best describes you?",
+        "message_label": "Message",
+        "submit_label": "Submit",
+        "sending_label": "Submitting…",
+        "success_message": "Thank you! Your registration request has been sent.",
+        "error_message": "Submission failed. Please try again.",
+        "button_color": "#ffd500",
+        "content_width": 1500,
+        "desktop_title_size": 52,
+        "mobile_title_size": 24,
+        "desktop_padding_top": 68,
+        "desktop_padding_bottom": 32,
+        "mobile_padding_top": 12,
+        "mobile_padding_bottom": 16
+      }
     },
     "zhanhuibankuai_G9hUgB": {
       "type": "exhibition-story",
       "name": "展会 · 图文介绍",
       "settings": {
-        "heading": "",
-        "text": "<p>At this year’s show, Ulefone is proud to showcase a series of groundbreaking advancements. The Armor Series will officially introduce Ulefone’s most advanced laser rangefinder rugged phone to date, alongside multiple new product launches. In addition, Ulefone’s latest ecosystem products will be showcased at GITEX GLOBAL 2026, bringing even more exciting possibilities for exploration.</p>",
-        "button_text": "Learn More >",
-        "button_link": "https://www.ulefone.com/blogs/newsroom",
-        "bg_color": "#ffffff",
+        "image": "shopify://shop_images/GITEX-GLOBAL-2026-5.png",
+        "image_mobile": "shopify://shop_images/GITEX-GLOBAL-2026-05.png",
         "use_default_images": true,
         "image_alt": "Dubai exhibition venue",
+        "heading": "",
+        "text": "<p>As a global pioneer in rugged mobile technology, Ulefone warmly invites industry partners, tech enthusiasts, and media representatives to join us at GITEX GLOBAL 2026 from December 8 to 11, 2026, at the Dubai Exhibition Centre (DEC), Expo City Dubai.</p>",
+        "button_text": "Learn More >",
+        "button_link": "shopify://blogs/newsroom/ulefone-invites-you-to-experience-next-gen-rugged-innovations-at-gitex-global-2026",
+        "bg_color": "#ffffff",
         "content_width": 1500,
         "image_width": 55.5,
         "desktop_gap": 32,
