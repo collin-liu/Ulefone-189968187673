@@ -190,3 +190,223 @@
     tick(); timer = setInterval(tick, 1000);
   }
 })();
+
+
+/* BEGIN Ulefone Bear automatic submission cutoff — 2026-12-04 */
+(function () { if (!document.getElementById("ub-top") || document.getElementById("ub-deadline-styles")) return; var style = document.createElement("style"); style.id = "ub-deadline-styles"; style.textContent = "/* Add-on for the existing Ulefone Bear contest page. */\n#ub-top .ub-deadline-notice {\n  padding: 22px 24px;\n  background: #fff5cd;\n  border-block: 1px solid #edda8e;\n  color: #232323;\n  text-align: center;\n}\n#ub-top .ub-deadline-notice strong {\n  display: block;\n  margin-bottom: 5px;\n  font-size: 21px;\n  line-height: 1.3;\n}\n#ub-top .ub-deadline-notice p { margin: 0; font-size: 15px; line-height: 1.6; }\n#ub-top .ub-deadline-preview {\n  padding: 9px 18px;\n  background: #202938;\n  color: #fff;\n  font: 13px/1.5 Arial, sans-serif;\n  text-align: center;\n}\n#ub-top [data-ub-entry][aria-disabled=\"true\"],\n#ub-top [data-dl][aria-disabled=\"true\"] { cursor: not-allowed; pointer-events: auto; }\n#ub-top .ub-btn[aria-disabled=\"true\"],\n#ub-top .ub-btn[aria-disabled=\"true\"]:hover {\n  background: #dfe1e4;\n  border-color: #dfe1e4;\n  color: #535963 !important;\n  opacity: 1;\n  box-shadow: none;\n  transform: none;\n}\n#ub-top [data-ub-entry][aria-disabled=\"true\"]:focus-visible,\n#ub-top [data-dl][aria-disabled=\"true\"]:focus-visible {\n  outline: 3px solid #a87700;\n  outline-offset: 4px;\n}\n#ub-top .ub-hero__link[aria-disabled=\"true\"] { position: relative; }\n#ub-top .ub-hero__closed-label {\n  position: absolute;\n  left: 8.6%;\n  top: 81.8%;\n  width: 13%;\n  height: 5.8%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: clamp(4px, .8vw, 18px);\n  background: #dfe1e4;\n  color: #535963;\n  font: 700 clamp(10px, 1.05vw, 23px)/1 Arial, sans-serif;\n  white-space: nowrap;\n}\n#ub-top.ub-submissions-closed .ub-live { background: #737982; animation: none; }\n.ub-deadline-tip {\n  position: fixed;\n  z-index: 2147483647;\n  box-sizing: border-box;\n  width: max-content;\n  max-width: min(310px, calc(100vw - 24px));\n  padding: 11px 15px;\n  border: 1px solid #ffffff24;\n  border-radius: 9px;\n  background: #252a32;\n  color: #fff;\n  box-shadow: 0 5px 22px #0003;\n  font: 14px/1.6 Arial, sans-serif;\n  text-align: left;\n  white-space: normal;\n}\n.ub-deadline-tip[hidden],\n#ub-top .ub-deadline-notice[hidden],\n#ub-top .ub-hero__closed-label[hidden] { display: none !important; }\n@media (max-width: 767px) {\n  #ub-top .ub-deadline-notice { padding: 18px 20px; }\n  #ub-top .ub-deadline-notice strong { font-size: 19px; }\n  #ub-top .ub-hero__closed-label { left: 34.8%; top: 29.5%; width: 30.4%; height: 5.8%; font-size: clamp(10px, 2.7vw, 20px); }\n}\n"; document.head.appendChild(style); })();
+/*
+ * Install AFTER the existing mascot-contest.js script in the Shopify template.
+ * Real visitors use the current time. ?now=YYYY-MM-DD previews Beijing noon.
+ * A date preview only changes this page; it never submits or changes contest data.
+ */
+(function () {
+  'use strict';
+
+  function init() {
+    var root = document.getElementById('ub-top');
+    if (!root || root.hasAttribute('data-ub-deadline-ready')) return;
+    root.setAttribute('data-ub-deadline-ready', '');
+
+    var config = window.UB_CONFIG || {};
+    var deadline = Date.parse(config.deadline || '2026-12-04T23:59:59+08:00');
+    if (!Number.isFinite(deadline)) return;
+    // The configured deadline includes its final second: close at Dec 5, 00:00:00.
+    var closesAt = deadline + 1000;
+    var start = Date.parse(config.start || '2026-11-04T00:00:00+08:00');
+    var rawPreview = new URLSearchParams(location.search).get('now') || config.previewNow || '';
+    var previewTime = parsePreview(String(rawPreview));
+    var isPreview = Number.isFinite(previewTime);
+    var closedMessage = 'Submissions closed on December 4, 2026 at 23:59:59 (Beijing Time, UTC+8). Thank you for your interest!';
+    var downloadMessage = 'The submission period has ended. Official resources are no longer available for download.';
+    var closed = false;
+    var previousState;
+    var activeTip;
+    var hideTimer;
+    var tooltip = document.createElement('div');
+    tooltip.id = 'ub-deadline-tip';
+    tooltip.className = 'ub-deadline-tip';
+    tooltip.setAttribute('role', 'tooltip');
+    tooltip.hidden = true;
+    document.body.appendChild(tooltip);
+
+    function parsePreview(value) {
+      // Interpret timezone-free input in Beijing Time on every visitor's device.
+      var match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?)?$/.exec(value);
+      if (!match) return NaN;
+      var calendar = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
+      if (calendar.getUTCFullYear() !== +match[1] || calendar.getUTCMonth() !== +match[2] - 1 || calendar.getUTCDate() !== +match[3]) return NaN;
+      if (+match[4] > 23 || +match[5] > 59 || +match[6] > 59) return NaN;
+      return Date.parse(value + (value.length === 10 ? 'T12:00:00+08:00' : match[7] ? '' : '+08:00'));
+    }
+
+    function now() { return isPreview ? previewTime : Date.now(); }
+    function setText(selector, value) {
+      var element = root.querySelector(selector);
+      if (element && element.textContent !== value) element.textContent = value;
+    }
+
+    var notice = document.createElement('div');
+    notice.className = 'ub-deadline-notice';
+    notice.setAttribute('role', 'status');
+    notice.hidden = true;
+    notice.innerHTML = '<strong>Submissions Closed</strong><p>The submission period has ended. Thank you to everyone who entered!</p>';
+    var hero = root.querySelector('.ub-hero');
+    if (hero) hero.insertAdjacentElement('afterend', notice);
+    else root.prepend(notice);
+
+    if (isPreview) {
+      var preview = document.createElement('div');
+      preview.className = 'ub-deadline-preview';
+      preview.textContent = 'Date preview: ' + new Date(previewTime).toLocaleString('en-GB', {
+        timeZone: 'Asia/Shanghai', year: 'numeric', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }) + ' (Beijing Time, UTC+8)';
+      root.prepend(preview);
+    }
+
+    var entries = Array.from(root.querySelectorAll('a[href]')).filter(function (a) {
+      try { return /\/pages\/bear-contest-submit\/?$/.test(new URL(a.href, location.href).pathname); }
+      catch (_) { return false; }
+    });
+    var downloads = Array.from(root.querySelectorAll('[data-dl]'));
+    var resources = root.querySelector('[data-resources]');
+    var resourceEnd = resources ? Date.parse(resources.dataset.offlineAfter) : NaN;
+    var snapshots = new Map();
+    var attributes = ['href', 'role', 'tabindex', 'aria-label', 'aria-disabled', 'aria-describedby', 'title'];
+    entries.concat(downloads).forEach(function (a) {
+      var saved = { text: a.textContent, attributes: {} };
+      attributes.forEach(function (key) { saved.attributes[key] = a.getAttribute(key); });
+      snapshots.set(a, saved);
+      if (entries.indexOf(a) !== -1) a.setAttribute('data-ub-entry', '');
+      a.addEventListener('pointerenter', function (event) { showTip(a, event); });
+      a.addEventListener('pointermove', function (event) { if (activeTip === a) positionTip(a, event); });
+      a.addEventListener('pointerleave', function () {
+        if (document.activeElement !== a) scheduleHide();
+      });
+      a.addEventListener('focus', function () { showTip(a); });
+      a.addEventListener('blur', hideTip);
+    });
+    var heroLink = root.querySelector('.ub-hero__link');
+    var heroLabel;
+    if (heroLink && entries.indexOf(heroLink) !== -1) {
+      heroLabel = document.createElement('span');
+      heroLabel.className = 'ub-hero__closed-label';
+      heroLabel.textContent = 'Submissions Closed';
+      heroLabel.hidden = true;
+      heroLink.appendChild(heroLabel);
+    }
+
+    function setDisabled(a, disabled, message) {
+      var saved = snapshots.get(a);
+      if (disabled) {
+        // Remove the destination as well as blocking events, including middle-click.
+        a.removeAttribute('href');
+        a.setAttribute('role', 'link');
+        a.setAttribute('tabindex', '0');
+        a.setAttribute('aria-disabled', 'true');
+        a.setAttribute('aria-describedby', [saved.attributes['aria-describedby'], tooltip.id].filter(Boolean).join(' '));
+        a.setAttribute('title', message);
+        if (entries.indexOf(a) !== -1) {
+          if (a.classList.contains('ub-btn')) a.textContent = 'Submissions Closed';
+          else a.setAttribute('aria-label', 'Submissions Closed — Ulefone Bear Contest');
+        }
+      } else if (a.getAttribute('aria-disabled') === 'true') {
+        attributes.forEach(function (key) {
+          if (saved.attributes[key] === null) a.removeAttribute(key);
+          else a.setAttribute(key, saved.attributes[key]);
+        });
+        if (a.classList.contains('ub-btn') && entries.indexOf(a) !== -1) a.textContent = saved.text;
+      }
+    }
+
+    function sync() {
+      var current = now();
+      closed = current >= closesAt;
+      var resourcesClosed = current >= (Number.isFinite(resourceEnd) ? resourceEnd + 1000 : closesAt);
+      var state = String(closed) + String(resourcesClosed);
+      if (state !== previousState) {
+        previousState = state;
+        root.classList.toggle('ub-submissions-closed', closed);
+        notice.hidden = !closed;
+        if (heroLabel) heroLabel.hidden = !closed;
+        entries.forEach(function (a) { setDisabled(a, closed, closedMessage); });
+        if (resources) resources.classList.toggle('is-res-closed', resourcesClosed);
+        downloads.forEach(function (a) { setDisabled(a, resourcesClosed, downloadMessage); });
+      }
+      // Keep status text independent from the asynchronous entries statistics.
+      if (closed) {
+        setText('[data-live-label]', 'Final count');
+        setText('[data-cap]', 'creative entries from around the world. Thank you, creators!');
+        setText('[data-days]', 'Closed');
+        setText('[data-days-label]', 'Submissions');
+        setText('.ub-cta h2', 'Thank You, Creators!');
+        setText('.ub-cta p', "Thank you for being part of the Ulefone Bear's story. The submission period has ended.");
+      } else if (Number.isFinite(deadline)) {
+        setText('[data-live-label]', 'Entries so far');
+        setText('[data-cap]', 'creative entries from around the world — and counting.');
+        setText('[data-days-label]', 'Days Left to Submit');
+        setText('[data-days]', String(Math.max(0, Math.ceil((closesAt - current) / 86400000))));
+      }
+      var pre = root.querySelector('[data-pre]');
+      if (pre && current >= start) pre.hidden = true;
+      var timeline = Array.from(root.querySelectorAll('[data-timeline] li'));
+      var currentIndex = -1;
+      timeline.forEach(function (li, index) { if (Date.parse(li.dataset.date) <= current) currentIndex = index; });
+      timeline.forEach(function (li, index) {
+        li.classList.toggle('is-done', index < currentIndex);
+        li.classList.toggle('is-now', index === currentIndex);
+      });
+    }
+
+    function positionTip(a, event) {
+      var rect = a.getBoundingClientRect();
+      var x = event && event.clientX !== undefined ? event.clientX : rect.left + rect.width / 2;
+      var y = event && event.clientY !== undefined ? event.clientY + 18 : rect.bottom + 10;
+      var width = tooltip.offsetWidth;
+      var height = tooltip.offsetHeight;
+      if (y + height > window.innerHeight - 12) y = (event ? event.clientY : rect.top) - height - 12;
+      tooltip.style.left = Math.max(12, Math.min(x - width / 2, window.innerWidth - width - 12)) + 'px';
+      tooltip.style.top = Math.max(12, y) + 'px';
+    }
+    function showTip(a, event) {
+      if (a.getAttribute('aria-disabled') !== 'true') return;
+      clearTimeout(hideTimer);
+      activeTip = a;
+      tooltip.textContent = a.getAttribute('title');
+      tooltip.hidden = false;
+      positionTip(a, event);
+    }
+    function hideTip() { tooltip.hidden = true; activeTip = null; }
+    function scheduleHide() { clearTimeout(hideTimer); hideTimer = setTimeout(hideTip, 140); }
+    tooltip.addEventListener('pointerenter', function () { clearTimeout(hideTimer); });
+    tooltip.addEventListener('pointerleave', scheduleHide);
+
+    function blockActivation(event) {
+      if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+      var a = event.target.closest && event.target.closest('[data-ub-entry], [data-dl]');
+      if (!a || !root.contains(a)) return;
+      sync();
+      if (a.getAttribute('aria-disabled') !== 'true') return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showTip(a, event.type === 'keydown' ? undefined : event);
+    }
+    ['click', 'auxclick', 'keydown'].forEach(function (type) { root.addEventListener(type, blockActivation, true); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') hideTip(); });
+    document.addEventListener('pointerdown', function (event) {
+      if (!event.target.closest || !event.target.closest('[data-ub-entry], [data-dl], .ub-deadline-tip')) hideTip();
+    });
+    window.addEventListener('scroll', hideTip, true);
+    window.addEventListener('resize', hideTip);
+    window.addEventListener('pageshow', sync);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
+    sync();
+    // Also handles visitors leaving the page open across the deadline.
+    setInterval(sync, 1000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* END Ulefone Bear automatic submission cutoff */

@@ -3,6 +3,12 @@
 @font-face{font-family:A35-Demibold;src:url('{{ 'MiSansLatin-Demibold.woff2' | asset_url }}') format('woff2');font-display:swap}
 @font-face{font-family:A35-Regular;src:url('{{ 'MiSansLatin-Regular.woff2' | asset_url }}') format('woff2');font-display:swap}
 @font-face{font-family:BatmanForeverAlternate;src:url('https://cdn.shopify.com/s/files/1/0830/0573/5193/files/BatmanForeverAlternate.woff2?v=1787916468') format('woff2');font-display:swap}
+#faq_nav .sub_nav .nav>.a35-launch-item{display:flex;align-items:center}
+#faq_nav .sub_nav .nav li .a35-launch-event{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:85px;margin:0;padding:0 16px;transform:none;line-height:1;white-space:nowrap;text-transform:none}
+@media(max-width:767px){
+  #faq_nav .sub_nav .nav li .a35-launch-event{font-size:14px!important}
+  #faq_nav .sub_nav .nav li .a35-launch-event::after{content:none}
+}
 </style>
 <link rel="preload" as="font" type="font/woff2" href="{{ 'MiSansLatin-Demibold.woff2' | asset_url }}" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="{{ 'MiSansLatin-Regular.woff2' | asset_url }}" crossorigin>
@@ -17,6 +23,7 @@
                 <ul class="nav fr">
                     <li id="features" class="tab current"><a href="/products/armor-35-pro">Features</a></li>
                     <li id="armorspec" class="tab"><a href="#" class="gesture">Specs</a></li>
+                    <li class="a35-launch-item"><a href="https://www.ulefone.com/pages/armor-35-pro-launch-event?promo_entry=buynow_armor35pro" class="button a35-launch-event" target="_blank" rel="noopener">Launch Event</a></li>
                 </ul>
                 <div class="clear"></div>
             </div>
@@ -27,14 +34,14 @@
 <div class="g g1">
 <div class="bg b1"></div>
 <h1 class="t fb e1">ARMOR 35 PRO</h1>
-<p class="t fd e2">1.2 KM Precision. Measure Beyond Limits</p>
+<p class="t fd e2">1.2 KM Laser Rangefinder.<br>Measure Beyond Limits</p>
 </div>
 <div class="g g2">
 <div class="bg b2 lz"></div>
 <h3 class="t fd e3">Versatile LED Light</h3>
 <h3 class="t fd e4">Vibe Light</h3>
 <h3 class="t fd e5">6nm SoC</h3>
-<h3 class="t fd e6">1.2KM Laser Ranging</h3>
+<h3 class="t fd e6">1.2KM Laser Rangefinder</h3>
 <h3 class="t fd e7">12GB RAM, 256GB ROM</h3>
 <h3 class="t fd e8">Loud, Hi-Fi Sound</h3>
 <h3 class="t fd e9">11000mAh</h3>
@@ -626,9 +633,9 @@ els.forEach(function(el){io.observe(el);});})();
     <section class="section rearcamera">
         <div class="row">
             <div class="span-title col-md-4">Rear Camera</div>
-            <div class="col-md-6 size-spec2"><label>50MP main camera + 20MP night vision camera + 16MP ultra-wide macro camera</label></div>
+            <div class="col-md-6 size-spec2"><label>50MP OIS main camera + 20MP night vision camera+16MP Ultra-Wide Macro Camera</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec2"><label>50MP main camera</label></div>
-            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Sony IMX766 CMOS sensor</label></div>
+            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Sony IMX766 OIS CMOS sensor</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>1.0μm, FOV84°</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>ƒ/1.88 large aperture, 6 piece lens</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>LED Flash</label></div>
@@ -637,11 +644,11 @@ els.forEach(function(el){io.observe(el);});})();
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>FOV77.4°</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>ƒ/1.8 large aperture</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec2"><label>16MP ultra-wide macro camera</label></div>
-            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Sony IMX489 CMOS sensor</label></div>
+            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Sony IMX498 CMOS sensor</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>1.2μm, FOV123°</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>ƒ/2.2 large aperture, 6 piece lens</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec2"><label>Rear camera photography features</label></div>
-            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Normal mode, Night vision, Night mode, Film, 50MP, Document correction, Beauty, Group photo, Motion photo, GIF, Portrait, Sports, Pro mode, Panorama</label></div>
+            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Normal mode, Night vision, Night mode, Film, 50MP, Document correction, Beauty, Group photo, Motion photo, GIF, Portrait, Sports, Pro mode, Panorama, Macro</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>Google lens, HDR, AI, Filter, Level, Location info, Watermark, Camera mute, Touch shooting, Self timer, Grid line, Volume key feature, Anti flicker, Long press</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec2 margin-10"><label>Rear camera video features</label></div>
             <div class="col-md-offset-4 col-md-6">
@@ -802,6 +809,14 @@ els.forEach(function(el){io.observe(el);});})();
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>Supports Bluetooth 5.2</label></div>
         </div>
     </section>
+        <section class="section operatingsystem">
+        <div class="row">
+            <div class="span-title col-md-4">Audio</div>
+            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Dual Speakers</label></div>
+            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Total Rated Power: 6.5W</label></div>
+            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Max Loudness: 107dB</label></div>
+        </div>
+    </section>
     <section class="section operatingsystem">
         <div class="row">
             <div class="span-title col-md-4">Navigation and positioning</div>
@@ -830,7 +845,7 @@ els.forEach(function(el){io.observe(el);});})();
             <div class="col-md-6 size-spec2"><label>Android 16</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>Pure Android System</label></div>
             <div class="col-md-offset-4 col-md-6 size-spec1"><label>No ads</label></div>
-            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Supports an OTA upgrade to Android 18</label></div>
+            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Supports 2 major Android OS upgrades up to Android 18.</label></div>
         </div>
     </section>
     <section class="section buttons">
@@ -892,7 +907,7 @@ els.forEach(function(el){io.observe(el);});})();
         <div class="row">
             <div class="span-title col-md-4">Card slot</div>
             <div class="col-md-6 size-spec1"><label>Built-in eSIM</label></div>
-            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Physical SIM cards: three(3), Nano SIM + Nano SIM + microSD</label></div>
+            <div class="col-md-offset-4 col-md-6 size-spec1"><label>Physical card slot: three(3), Nano SIM + Nano SIM+microSD</label></div>
         </div>
     </section>
     <section class="section cardslot">

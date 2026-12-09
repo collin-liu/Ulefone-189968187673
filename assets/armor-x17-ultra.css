@@ -254,12 +254,15 @@
 .x17 .s35-2{top:1.684cqw;left:20.742cqw;font-size:1.438cqw;line-height:1.870cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#fff}
 .x17 .s35-3{top:6.197cqw;left:16.445cqw;font-size:1.158cqw;line-height:1.415cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
 .x17 .s35-4{top:6.273cqw;left:53.008cqw;font-size:1.157cqw;line-height:1.412cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#fff}
-.x17 .b36{height:56.641cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-36.webp)}
+/* Armor Case 2.0 uses complete desktop/mobile artwork at its natural ratio. */
+.x17 .g35-s picture{display:block}
+.x17 .g35-s img{display:block;width:100%;height:auto}
+.x17 .b36{height:44.922cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-36.webp)}
 .x17 .s36-1{top:3.496cqw;left:0;width:100%;text-align:center;font-size:2.424cqw;line-height:2.807cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
-.x17 .s36-2{top:18.712cqw;left:17.422cqw;font-size:1.945cqw;line-height:2.344cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
-.x17 .s36-3{top:24.673cqw;left:17.461cqw;font-size:1.148cqw;line-height:1.538cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
-.x17 .s36-4{top:40.982cqw;left:50.215cqw;font-size:1.927cqw;line-height:2.346cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
-.x17 .s36-5{top:47.225cqw;left:49.883cqw;font-size:1.154cqw;line-height:1.546cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
+.x17 .s36-2{top:7.000cqw;left:17.422cqw;font-size:1.945cqw;line-height:2.344cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000;width:36cqw;white-space:normal}
+.x17 .s36-3{top:13.050cqw;left:17.422cqw;font-size:1.148cqw;line-height:1.538cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000;width:36cqw;white-space:normal}
+.x17 .s36-4{top:29.250cqw;left:50.215cqw;font-size:1.927cqw;line-height:2.346cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000;width:22cqw;white-space:normal}
+.x17 .s36-5{top:35.350cqw;left:50.215cqw;font-size:1.154cqw;line-height:1.546cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000;width:23cqw;white-space:normal}
 .x17 .b37{height:68.359cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-37.webp)}
 .x17 .s37-1{top:4.390cqw;left:16.849cqw;font-size:1.930cqw;line-height:2.329cqw;font-family:X17D,MiSans-Demibold,sans-serif;color:#000}
 .x17 .s37-2{top:12.539cqw;left:16.562cqw;font-size:1.153cqw;line-height:1.545cqw;font-family:X17R,MiSans-Regular,sans-serif;color:#000}
@@ -545,12 +548,13 @@
 .x17 .s35-2{top:10.366cqw;left:25.969cqw;text-align:center;transform:translateX(-50%);font-size:3.416cqw;line-height:4.444cqw}
 .x17 .s35-3{top:24.600cqw;left:26.059cqw;text-align:center;transform:translateX(-50%);font-size:2.738cqw;line-height:3.340cqw}
 .x17 .s35-4{top:24.773cqw;left:75.215cqw;text-align:center;transform:translateX(-50%);font-size:2.727cqw;line-height:3.323cqw}
-.x17 .b36{height:111.111cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-036.webp)}
+
+.x17 .b36{height:92.593cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-036.webp)}
 .x17 .s36-1{top:4.740cqw;font-size:4.596cqw;line-height:5.547cqw}
-.x17 .s36-2{top:28.509cqw;left:6.528cqw;font-size:3.455cqw;line-height:4.435cqw}
-.x17 .s36-3{top:42.897cqw;left:5.833cqw;font-size:2.105cqw;line-height:2.784cqw}
-.x17 .s36-4{top:64.616cqw;left:52.870cqw;font-size:3.421cqw;line-height:4.450cqw}
-.x17 .s36-5{top:104.726cqw;left:52.037cqw;font-size:2.199cqw;line-height:2.946cqw}
+.x17 .s36-2{top:17.300cqw;left:6cqw;font-size:clamp(12px,3.455cqw,27px);line-height:1.25;width:47cqw}
+.x17 .s36-3{top:32cqw;left:6cqw;font-size:clamp(10px,2.3cqw,17px);line-height:1.4;width:44cqw}
+.x17 .s36-4{top:48.200cqw;left:53cqw;font-size:clamp(12px,3.421cqw,27px);line-height:1.25;width:42cqw}
+.x17 .s36-5{top:auto;left:52.7cqw;font-size:clamp(8px,2.3cqw,17px);line-height:1.35;bottom:3.2cqw;width:44.5cqw;letter-spacing:-0.015em}
 .x17 .b37{height:148.148cqw;--bg:url(https://cdn.shopify.com/s/files/1/0830/0573/5193/files/product-armor-x17-ultra-037.webp)}
 .x17 .s37-1{top:2.549cqw;left:6.513cqw;font-size:3.445cqw;line-height:4.159cqw}
 .x17 .s37-2{top:42.155cqw;left:5.741cqw;font-size:2.090cqw;line-height:2.801cqw}

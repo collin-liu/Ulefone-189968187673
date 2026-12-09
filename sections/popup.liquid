@@ -5,21 +5,49 @@
 @media (max-width: 768px) {.cc-popup-mobile-only {display: block;}}
 
 </style>
-{% unless page.handle == 'rugking-5-pro-launch-event' %}<!--加个外包装去掉当前活动页面00-->
+{%- liquid
+  assign popup_excluded = false
+  if page.handle == 'rugking-5-pro-launch-event' or page.handle == 'rugking-series-launch-event'
+    assign popup_excluded = true
+  endif
+
+  assign popup_excluded_url = section.settings.excluded_page_url | strip
+  if popup_excluded_url != blank
+    assign popup_excluded_path = popup_excluded_url | split: '?' | first | split: '#' | first
+    if popup_excluded_path contains '://'
+      assign popup_excluded_destination = popup_excluded_path | split: '://' | last
+      assign popup_excluded_host = popup_excluded_destination | split: '/' | first
+      assign popup_excluded_path = popup_excluded_destination | remove_first: popup_excluded_host
+    endif
+    assign popup_excluded_path = popup_excluded_path | append: '/' | replace: '//', '/'
+    assign popup_current_path = request.path | append: '/' | replace: '//', '/'
+    if popup_current_path == popup_excluded_path
+      assign popup_excluded = true
+    elsif request.page_type == 'page' and popup_excluded_path contains '/pages/'
+      assign popup_excluded_handle = popup_excluded_path | split: '/pages/' | last | remove: '/'
+      if page.handle == popup_excluded_handle
+        assign popup_excluded = true
+      endif
+    endif
+  endif
+-%}
+{% unless popup_excluded %}
 {% if section.settings.mode != 'disabled' %}
 
-  {%- assign atom_launch_popup = false -%}
-  {%- if section.settings.position == 'center' and section.settings.image == blank and section.settings.title == blank and section.settings.text == blank and section.settings.custom_html contains 'promo_entry=popup_minipcseries' -%}
-    {%- assign atom_launch_popup = true -%}
+  {%- comment -%}Keep image-only campaign popups styled when the campaign URL or artwork changes.{%- endcomment -%}
+  {%- assign promo_image_popup = false -%}
+  {%- assign popup_plain_text = section.settings.custom_html | strip_html | strip -%}
+  {%- if section.settings.position == 'center' and section.settings.image == blank and section.settings.title == blank and section.settings.text == blank and section.settings.custom_html contains '<img' and popup_plain_text == blank -%}
+    {%- assign promo_image_popup = true -%}
     <style>
-      .cc-popup--atom-launch.cc-popup--visible .cc-popup-background {
+      .cc-popup--promo-image.cc-popup--visible .cc-popup-background {
         background-color: rgb(8 12 20 / 62%) !important;
         pointer-events: auto;
       }
 
-      .cc-popup--atom-launch.cc-popup--center .cc-popup-modal {
-        width: min(360px, calc(100% - 40px), calc((100vh - 40px) / 1.5));
-        width: min(360px, calc(100% - 40px), calc((100dvh - 40px) / 1.5));
+      .cc-popup--promo-image.cc-popup--center .cc-popup-modal {
+        width: fit-content;
+        max-width: calc(100% - 40px);
         margin: 0;
         padding: 0;
         overflow: hidden;
@@ -28,18 +56,20 @@
         box-shadow: 0 20px 64px rgb(0 0 0 / 42%), 0 0 0 1px rgb(255 255 255 / 18%);
       }
 
-      .cc-popup--atom-launch .cc-popup-custom-html a,
-      .cc-popup--atom-launch .cc-popup-custom-html img {
+      .cc-popup--promo-image .cc-popup-custom-html a,
+      .cc-popup--promo-image .cc-popup-custom-html img {
         display: block;
-        width: 100%;
       }
 
-      .cc-popup--atom-launch .cc-popup-custom-html img {
+      .cc-popup--promo-image .cc-popup-custom-html img {
+        width: auto;
         height: auto;
-        aspect-ratio: 2 / 3;
+        max-width: min(360px, calc(100vw - 40px));
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 40px);
       }
 
-      .cc-popup--atom-launch .cc-popup-modal .cc-popup-close {
+      .cc-popup--promo-image .cc-popup-modal .cc-popup-close {
         display: grid;
         place-items: center;
         z-index: 2;
@@ -51,37 +81,37 @@
         color: #fff !important;
       }
 
-      [dir=rtl] .cc-popup--atom-launch .cc-popup-modal .cc-popup-close {
+      [dir=rtl] .cc-popup--promo-image .cc-popup-modal .cc-popup-close {
         inset: 8px auto auto 8px;
       }
 
-      .cc-popup--atom-launch .cc-popup-modal .cc-popup-close:hover {
+      .cc-popup--promo-image .cc-popup-modal .cc-popup-close:hover {
         background-color: #414654;
       }
 
-      .cc-popup--atom-launch .cc-popup-modal .cc-popup-close svg {
+      .cc-popup--promo-image .cc-popup-modal .cc-popup-close svg {
         width: 20px;
         height: 20px;
         stroke: currentColor !important;
       }
 
-      .cc-popup--atom-launch .cc-popup-close:focus-visible,
-      .cc-popup--atom-launch .cc-popup-custom-html a:focus-visible {
+      .cc-popup--promo-image .cc-popup-close:focus-visible,
+      .cc-popup--promo-image .cc-popup-custom-html a:focus-visible {
         outline: 2px solid #ffcf00;
         outline-offset: -4px;
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .cc-popup.cc-popup--atom-launch,
-        .cc-popup--atom-launch.cc-popup--center .cc-popup-modal {
+        .cc-popup.cc-popup--promo-image,
+        .cc-popup--promo-image.cc-popup--center .cc-popup-modal {
           transition: none;
         }
       }
     </style>
   {%- endif -%}
 
-  <section class="section-{{ section.id }} cc-popup cc-popup--{{ section.settings.position }}{% if atom_launch_popup %} cc-popup--atom-launch{% endif %}"
-    data-freeze-scroll="{% if atom_launch_popup %}true{% else %}false{% endif %}"
+  <section class="section-{{ section.id }} cc-popup cc-popup--{{ section.settings.position }}{% if promo_image_popup %} cc-popup--promo-image{% endif %}"
+    data-freeze-scroll="{% if promo_image_popup %}true{% else %}false{% endif %}"
     data-section-id="{{ section.id }}"
     data-section-type="newsletter-popup"
     data-dismiss-for-days="{{ section.settings.popup_dismiss_for_days }}"
@@ -90,7 +120,7 @@
     <div class="cc-popup-background"></div>
     <div class="cc-popup-modal {% if section.settings.image != blank %} cc-popup-modal--has-image{% endif %}"
          role="dialog"
-         aria-modal="true"{% if atom_launch_popup %} aria-label="Atom 3 and Atom 4 Mini PC launch offer"{% endif %}>
+         aria-modal="true"{% if promo_image_popup %} aria-label="Promotional offer"{% endif %}>
 
       <button type="button" class="cc-popup-close" aria-label="{{ 'general.accessibility_labels.close' | t | escape }}">
         {% render 'popup-close' %}
@@ -104,7 +134,7 @@
           </div>
         {%- endif -%}
 
-        {%- if section.settings.title != blank or section.settings.text != blank or section.settings.show_newsletter == true or section.settings.show_social_icons == true -%}
+        {%- if section.settings.title != blank or section.settings.text != blank or section.settings.show_newsletter == true or section.settings.show_social_icons == true or section.settings.custom_html != blank -%}
           <div class="cc-popup-content">
             <div class="cc-popup-column">
               {%- capture popup_top_content -%}
@@ -174,8 +204,8 @@
        <!--改成活动页面弹窗2-->      
               {%- if section.settings.custom_html != blank -%}
   <div class="cc-popup-custom-html">
-    {%- if atom_launch_popup -%}
-      {{ section.settings.custom_html | replace_first: 'alt=""', 'alt="Atom 3 and Atom 4 Mini PC launch offer. Buy now."' }}
+    {%- if promo_image_popup -%}
+      {{ section.settings.custom_html | replace_first: 'alt=""', 'alt="View current offer"' }}
     {%- else -%}
       {{ section.settings.custom_html }}
     {%- endif -%}
@@ -194,15 +224,6 @@
 {% endif %}
 {% endunless %}
 
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  if (window.location.pathname === '/pages/rugking-series-launch-event') {
-    const popups = document.querySelectorAll('.cc-popup, .cc-popup-modal');
-    popups.forEach(el => el.remove());
-  }
-});
-</script>
 
 {% schema %}
   {
@@ -229,6 +250,12 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         ],
         "info": "Test mode displays your popup each time even after dismissing it. Switch to Enabled once you are happy with how your popup looks."
+      },
+      {
+        "type": "url",
+        "id": "excluded_page_url",
+        "label": "活动页面呀",
+        "info": "选择活动页面或粘贴完整网址。该页面及带统计参数的链接都不会显示此弹窗；留空则不额外屏蔽。"
       },
       {
         "type": "range",

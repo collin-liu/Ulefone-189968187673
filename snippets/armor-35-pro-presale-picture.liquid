@@ -1,0 +1,9 @@
+{%- liquid
+  assign cdn = 'https://cdn.shopify.com/s/files/1/0830/0573/5193/files/page-armor-35-pro-'
+  assign desktop_file = cdn | append: number | append: '.webp'
+  assign mobile_file = cdn | append: '0' | append: number | append: '.webp'
+-%}
+<picture class="a35-art">
+  <source media="(max-width: 900px)" srcset="{{ mobile_file }}" width="1080" height="{{ mobile_height }}">
+  <img src="{{ desktop_file }}" width="2560" height="{{ desktop_height }}" alt=""{% if priority %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+</picture>

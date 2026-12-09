@@ -1,0 +1,63 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "armor35_hero": {
+      "type": "armor-35-pro-hero",
+      "settings": {
+        "purchase_link": "/products/armor-35-pro"
+      }
+    },
+    "armor35_content": {
+      "type": "armor-35-pro-content",
+      "settings": {
+        "order_link": "/products/armor-35-pro",
+        "purchase_official": "https://bit.ly/4juXRve",
+        "purchase_aliexpress": "https://bit.ly/4lFfolI",
+        "purchase_amazon_us": "https://amzn.to/3VBeMTD",
+        "purchase_amazon_uk": "https://amzn.to/3XzSNgs",
+        "purchase_amazon_de": "https://amzn.to/4CaidRP",
+        "purchase_amazon_fr": "https://amzn.to/4iSfmny",
+        "purchase_amazon_it": "https://amzn.to/4AHkC4R",
+        "purchase_amazon_es": "https://amzn.to/3V9Aez1",
+        "purchase_ozon": "https://bit.ly/4C98gUy",
+        "purchase_mercado": "https://bit.ly/4kqsFOD"
+      }
+    },
+    "newsletter_9PCnze": {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "settings": {
+        "subheading": "",
+        "title": "Be the First to Know",
+        "text": "<p>Drop your email and we'll let you know the moment<br> Armor 35 Pro <br>goes live — plus early access to the launch deal.</p>",
+        "height_desktop": 500,
+        "height_mobile": 400,
+        "color_scheme": "custom",
+        "color_bg": "#000000",
+        "color_text": "#ffffff"
+      }
+    },
+    "armor35_video": {
+      "type": "armor-35-pro-video",
+      "settings": {
+        "title": "Introducing the Ulefone Armor 35 Pro",
+        "video_url": "https://www.youtube.com/watch?v=PFT-YgtQyBo",
+        "autoplay": true
+      }
+    }
+  },
+  "order": [
+    "armor35_hero",
+    "newsletter_9PCnze",
+    "armor35_video",
+    "armor35_content"
+  ]
+}

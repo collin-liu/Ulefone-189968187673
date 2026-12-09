@@ -279,12 +279,13 @@
         ],
         "settings": {
           "mode": "enabled",
+          "excluded_page_url": "https://www.ulefone.com/pages/armor-35-pro-launch-event",
           "popup_delay_seconds": 2,
           "popup_dismiss_for_days": 5,
           "position": "center",
           "title": "",
           "text": "",
-          "custom_html": "<a href=\"https://www.ulefone.com/pages/mini-pc-atom-series-launch-event?promo_entry=popup_minipcseries\"> <img src=\"https://cdn.shopify.com/s/files/1/0830/0573/5193/files/page-atom-series-tc.webp?v=1794293583\" alt=\"\"></a>",
+          "custom_html": "<a href=\"https://www.ulefone.com/pages/armor-35-pro-launch-event?promo_entry=popup_pagearmor35pro\"> <img src=\"https://cdn.shopify.com/s/files/1/0830/0573/5193/files/page-armor-35-pro-tc-lm.webp\" alt=\"\"></a>",
           "show_newsletter": true,
           "show_social_icons": true
         }

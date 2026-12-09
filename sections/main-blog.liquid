@@ -1,5 +1,9 @@
 {%- liquid
   assign columns = 4
+  assign blog_image_shape = settings.blog_image_shape
+  if section.settings.blog_full_cover_image
+    assign blog_image_shape = 'natural'
+  endif
 
   if columns == 2
     assign article_class = 'column half'
@@ -15,7 +19,7 @@
   endif
 -%}
 
-<div data-section-type="blog-template" class="{% if section.settings.blog_show_title == false %}sm:pt-medium pb-medium{% else %}py-medium{% endif %}">
+<div data-section-type="blog-template" class="{% if section.settings.blog_mobile_clean_layout %}uf-blog-mobile-clean {% endif %}{% if section.settings.blog_show_title == false %}sm:pt-medium pb-medium{% else %}py-medium{% endif %}">
   {% if section.settings.blog_show_title %}
     <div class="central align-center">
       <h1 class="feature-header" data-cc-animate>
@@ -68,7 +72,7 @@
                   article: article,
                   show_date: settings.blog_show_date,
                   show_author: settings.blog_show_author,
-                  image_shape: settings.blog_image_shape,
+                  image_shape: blog_image_shape,
                   blog_excerpt: settings.blog_excerpt
               %}
             </div>
@@ -95,10 +99,61 @@
 </div>
 
 
+{% if section.settings.blog_mobile_clean_layout %}
+<style>
+  @media (max-width: 767px) {
+    #page-content .sub-nav-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:stretch;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;border-bottom:1px solid #e7e9ed;font-size:12px;line-height:1.35}
+    #page-content .sub-nav-tabs .separator{display:none}
+    #page-content .sub-nav-tabs a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:42px;margin:0;padding:8px 2px;border-radius:5px;color:#656b73;font-size:12px;font-weight:400;line-height:1.35;letter-spacing:0;text-align:center;text-decoration:none;white-space:nowrap}
+    #page-content .sub-nav-tabs a.active{background:#fff6d8;color:#1b1d21;font-weight:600}
+    #page-content .sub-nav-tabs a::after{display:none}
+    #page-content .sub-nav-tabs a:focus-visible{outline:2px solid #947300;outline-offset:2px}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean{box-sizing:border-box;width:100%;margin:0;padding:24px 0 40px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean>.central{box-sizing:border-box;width:100%;max-width:600px;margin:0 auto;padding:0 20px;text-align:left}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .feature-header{margin:0 0 24px;padding:0;color:#1b1d21;font-family:inherit;font-size:28px;font-weight:600;line-height:1.3;letter-spacing:-.02em;text-align:left}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .feature-header::after,#shopify-section-{{ section.id }} .uf-blog-mobile-clean .feature-header>span::after{display:none}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .wide-container.half-gutter{box-sizing:border-box;width:100%;max-width:600px;margin:0 auto;padding:0 20px}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .product-list-container{margin:0;padding:0}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .cc-articles.product-list{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:100%;margin:0;padding:0}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .cc-articles.product-list::before,#shopify-section-{{ section.id }} .uf-blog-mobile-clean .cc-articles.product-list::after{display:none}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .cc-articles .article-column{box-sizing:border-box;float:none;clear:none;width:100%;min-width:0;height:auto!important;margin:0;padding:0}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block{display:block;box-sizing:border-box;width:100%;height:auto!important;margin:0;padding:0 0 24px;border-bottom:1px solid #e7e9ed;color:#1b1d21;text-align:left;text-decoration:none}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-column:last-child .article-block{padding-bottom:0;border-bottom:0}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__image{margin:0;border-radius:6px;overflow:hidden;background:#f5f6f7}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__image .rimage-outer-wrapper{width:100%;max-width:100%!important}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__image img{object-fit:contain}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__content{display:flex;flex-direction:column;margin:0;padding:14px 0 0}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__title{display:block;order:1;width:100%;max-width:none;height:auto;min-height:0;max-height:none;margin:0;padding:0;overflow:visible;color:#1b1d21;font-family:inherit;font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.01em;text-align:left;text-transform:none;white-space:normal;word-break:normal;overflow-wrap:anywhere;hyphens:none}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__meta{order:2;margin:8px 0 0;padding:0;font-size:0;line-height:0;text-align:left}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__meta .author,#shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__meta .cc-bullet{display:none}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__meta time{display:inline-block;margin:0;padding:0;color:#737981;font-family:inherit;font-size:12px;font-weight:400;font-style:normal;line-height:1.5;letter-spacing:0;text-transform:none}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .article-block__excerpt{order:3;margin:10px 0 0;color:#656b73;font-size:14px;line-height:1.6;text-align:left}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .blog-toolbar{margin:0 0 20px;padding:0}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .blog-toolbar select{max-width:100%;min-height:44px}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .pagination{margin:32px 0 0;padding:0;text-align:center}
+    #shopify-section-{{ section.id }} .uf-blog-mobile-clean .pagination a,#shopify-section-{{ section.id }} .uf-blog-mobile-clean .pagination .current{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px}
+  }
+</style>
+{% endif %}
+
 {% schema %}
   {
     "name": "Blog pages",
     "settings": [
+      {
+        "type": "checkbox",
+        "id": "blog_mobile_clean_layout",
+        "label": "Use clean mobile article layout",
+        "info": "Single-column cards with larger titles and compact category navigation on phones.",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "blog_full_cover_image",
+        "label": "Show complete cover images",
+        "info": "Preserves the original image proportions without cropping.",
+        "default": false
+      },
       {
         "type": "select",
         "id": "blog_layout",

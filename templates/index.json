@@ -12,8 +12,28 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
+        "image_VwEwzF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/page-armor-35-pro-banner-m-lm.webp",
+            "mobile_image": "shopify://shop_images/page-armor-35-pro-banner-pc-lm.webp",
+            "image_alt": "",
+            "tracking_name": "Page Armor 35 Pro",
+            "slide_link": "https://www.ulefone.com/pages/armor-35-pro-launch-event?promo_entry=home_banner_page_armor35pro",
+            "subheading": "",
+            "title": "",
+            "title_size": 60,
+            "title_width": 12,
+            "heading_h1": false,
+            "text": "",
+            "enlarge_text": true,
+            "button_label": "",
+            "overlay_position": "position--hcenter position--vcenter"
+          }
+        },
         "image_NgtwQC": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/ulefone-ip-banner-pc.webp",
             "mobile_image": "shopify://shop_images/ulefone-ip-banner-m.webp",
@@ -109,9 +129,10 @@
         },
         "image_ctDTpP": {
           "type": "image",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/store-activity-banner-pc.jpg",
-            "mobile_image": "shopify://shop_images/store-activity-banner-m.jpg",
+            "image": "shopify://shop_images/cyber-monday-sale-store-banner-pc.webp",
+            "mobile_image": "shopify://shop_images/cyber-monday-sale-store-banner-m.webp",
             "image_alt": "",
             "tracking_name": "Store Page Black Friday",
             "slide_link": "https://store.ulefone.com/pages/black-friday?utm_source=OfficialWebsite&utm_medium=herobanner&utm_campaign=black-friday",
@@ -128,6 +149,7 @@
         },
         "a131a2b0-6013-4c9a-8d86-eec5057cce62": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/armor-watch-ultra-banner-pc.webp",
             "mobile_image": "shopify://shop_images/armor-watch-ultra-banner-m.webp",
@@ -167,6 +189,7 @@
         }
       },
       "block_order": [
+        "image_VwEwzF",
         "image_NgtwQC",
         "image_xpP7zD",
         "image_T3ewLx",

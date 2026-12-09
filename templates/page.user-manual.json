@@ -64,6 +64,14 @@
             "tab_content": ""
           }
         },
+        "tab_miniPC": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Mini PC",
+            "tab_page": "",
+            "tab_content": "<p><a href=\"https://drive.google.com/file/d/1NvyoF1deiFN2rrjhnCXB7CZ8GufGZ3uo/view?usp=drive_link\" target=\"_blank\">Atom 4</a></p>"
+          }
+        },
         "tab_BngMqJ": {
           "type": "tab",
           "settings": {
@@ -79,6 +87,7 @@
         "tab_FfCYQ8",
         "tab_xe4dmW",
         "tab_4n4iUt",
+        "tab_miniPC",
         "tab_BngMqJ"
       ],
       "settings": {}

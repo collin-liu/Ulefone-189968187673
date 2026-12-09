@@ -1,0 +1,34 @@
+{{ 'armor-35-pro-presale.css' | asset_url | stylesheet_tag }}
+{% render 'armor-35-pro-presale-fonts' %}
+{%- assign video_id = section.settings.video_url.id | default: 'PFT-YgtQyBo' -%}
+
+<div class="a35-launch" lang="en">
+  <section class="a35-panel a35-video" aria-labelledby="a35-video-title-{{ section.id }}">
+    <h2 class="a35-video-title" id="a35-video-title-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+    <div class="a35-video-frame">
+      <iframe
+        src="https://www.youtube.com/embed/{{ video_id | escape }}?autoplay={% if section.settings.autoplay %}1{% else %}0{% endif %}&amp;mute=1&amp;loop=1&amp;playlist={{ video_id | escape }}&amp;playsinline=1&amp;rel=0&amp;controls=1"
+        width="1280"
+        height="720"
+        title="{{ section.settings.title | escape }}"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Armor 35 Pro Video",
+  "class": "a35-launch-section a35-launch-video-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Introducing the Ulefone Armor 35 Pro" },
+    { "type": "video_url", "id": "video_url", "label": "YouTube video", "accept": ["youtube"], "default": "https://www.youtube.com/watch?v=PFT-YgtQyBo" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay muted", "default": true }
+  ],
+  "presets": [{ "name": "Armor 35 Pro Video" }]
+}
+{% endschema %}

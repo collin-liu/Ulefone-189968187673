@@ -75,6 +75,7 @@
         },
         "store_01": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "name": "Amazon UK",
             "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-amazon.co.uk.png",
@@ -99,6 +100,7 @@
         },
         "store_03": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "name": "Amazon DE",
             "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-amazon.de.png",
@@ -123,6 +125,7 @@
         },
         "store_05": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "name": "Amazon FR",
             "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-Amazon.fr.png",
@@ -147,6 +150,7 @@
         },
         "store_07": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "name": "Amazon ES",
             "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-amazon.es.png",
@@ -171,6 +175,7 @@
         },
         "store_09": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "name": "Amazon IT",
             "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-amazon.it.png",
@@ -411,6 +416,7 @@
         },
         "store_30": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "name": "Amazon US",
             "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-amazon.com.png",
@@ -423,6 +429,7 @@
         },
         "store_31": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "name": "Amazon CA",
             "logo_url": "https://cdn.shopify.com/s/files/1/0830/0573/5193/files/Page-PC-WheretoBuy-amazon.ca.png",
@@ -477,7 +484,7 @@
             "country": "Colombia",
             "country_code": "co",
             "region": "Americas",
-            "type": "retailer",
+            "type": "local",
             "url": "https://www.ulefone.com.co/"
           }
         },

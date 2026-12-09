@@ -25,10 +25,12 @@
       "settings": {
         "blog_layout": "rows",
         "blog_posts_per_page": 12,
-        "blog_posts_per_row_mobile": "2",
+        "blog_posts_per_row_mobile": "1",
         "blog_show_title": true,
         "blog_show_filter": true,
-        "blog_show_rss_link": false
+        "blog_show_rss_link": false,
+        "blog_full_cover_image": true,
+        "blog_mobile_clean_layout": true
       }
     }
   },

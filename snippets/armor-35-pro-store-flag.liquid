@@ -1,0 +1,24 @@
+{%- comment -%}Decorative country marks; the adjacent country name remains readable text.{%- endcomment -%}
+<svg class="a35-store-flag" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true" focusable="false">
+  {%- case market -%}
+    {%- when 'us' -%}
+      <path fill="#fff" d="M0 0h60v42H0z"/>
+      <path stroke="#b22234" stroke-width="3.23" d="M0 1.615h60M0 8.077h60M0 14.538h60M0 21h60M0 27.462h60M0 33.923h60M0 40.385h60"/>
+      <path fill="#3c3b6e" d="M0 0h25v22.615H0z"/>
+      <path fill="#fff" d="m4 3 .65 1.7h1.8L5 5.8l.55 1.75L4 6.5l-1.55 1.05L3 5.8 1.55 4.7h1.8zm8.5 0 .65 1.7h1.8L13.5 5.8l.55 1.75L12.5 6.5l-1.55 1.05.55-1.75-1.45-1.1h1.8zM21 3l.65 1.7h1.8L22 5.8l.55 1.75L21 6.5l-1.55 1.05L20 5.8l-1.45-1.1h1.8zM8.25 10l.65 1.7h1.8L9.25 12.8l.55 1.75-1.55-1.05-1.55 1.05.55-1.75-1.45-1.1h1.8zm8.5 0 .65 1.7h1.8l-1.45 1.1.55 1.75-1.55-1.05-1.55 1.05.55-1.75-1.45-1.1h1.8zM4 17l.65 1.7h1.8L5 19.8l.55 1.75L4 20.5l-1.55 1.05L3 19.8l-1.45-1.1h1.8zm8.5 0 .65 1.7h1.8l-1.45 1.1.55 1.75-1.55-1.05-1.55 1.05.55-1.75-1.45-1.1h1.8zM21 17l.65 1.7h1.8L22 19.8l.55 1.75L21 20.5l-1.55 1.05.55-1.75-1.45-1.1h1.8z"/>
+    {%- when 'uk' -%}
+      <path fill="#012169" d="M0 0h60v42H0z"/>
+      <path stroke="#fff" stroke-width="9" d="m0 0 60 42M60 0 0 42"/>
+      <path stroke="#c8102e" stroke-width="3" d="m0 0 60 42M60 0 0 42"/>
+      <path stroke="#fff" stroke-width="14" d="M30 0v42M0 21h60"/>
+      <path stroke="#c8102e" stroke-width="8" d="M30 0v42M0 21h60"/>
+    {%- when 'de' -%}
+      <path d="M0 0h60v14H0z"/><path fill="#d00" d="M0 14h60v14H0z"/><path fill="#ffce00" d="M0 28h60v14H0z"/>
+    {%- when 'fr' -%}
+      <path fill="#002395" d="M0 0h20v42H0z"/><path fill="#fff" d="M20 0h20v42H20z"/><path fill="#ed2939" d="M40 0h20v42H40z"/>
+    {%- when 'it' -%}
+      <path fill="#009246" d="M0 0h20v42H0z"/><path fill="#fff" d="M20 0h20v42H20z"/><path fill="#ce2b37" d="M40 0h20v42H40z"/>
+    {%- when 'es' -%}
+      <path fill="#aa151b" d="M0 0h60v42H0z"/><path fill="#f1bf00" d="M0 10.5h60v21H0z"/>
+  {%- endcase -%}
+</svg>

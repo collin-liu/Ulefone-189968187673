@@ -1,0 +1,243 @@
+{% comment %}Optional editorial article layout. Original article template remains available.{% endcomment %}
+{% assign reading_minutes = article.content | strip_html | split: ' ' | size | divided_by: 220.0 | ceil | at_least: 1 %}
+<article id="uf-editorial-{{ section.id }}" class="uf-editorial" data-uf-editorial>
+  <div class="uf-editorial__shell">
+    <nav class="uf-editorial__breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+    </nav>
+    <header class="uf-editorial__header">
+      <a class="uf-editorial__category" href="{{ blog.url }}">{{ blog.title | escape }}</a>
+      <h1 class="uf-editorial__title">{{ article.title | escape }}</h1>
+      <div class="uf-editorial__meta">
+        {% if section.settings.blog_show_author %}<span>{{ article.author | escape }}</span>{% endif %}
+        {% if section.settings.blog_show_date %}<time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'month_date_year' }}</time>{% endif %}
+        <span>{{ reading_minutes }} min read</span>
+      </div>
+    </header>
+    {% if article.image and section.settings.show_featured_image %}
+      <div class="uf-editorial__hero">{{ article.image | image_url: width: 1800 | image_tag: widths: '480, 750, 1100, 1500, 1800', sizes: '(min-width: 1200px) 1120px, calc(100vw - 40px)', loading: 'eager', fetchpriority: 'high', class: 'uf-editorial__hero-image' }}</div>
+    {% endif %}
+    <div class="uf-editorial__layout">
+      <div class="uf-editorial__main">
+        <div class="uf-editorial__body">{{ article.content }}</div>
+        {% if section.settings.blog_show_social %}<div class="uf-editorial__share"><p>Share this article</p>{% render 'editorial-sharing', article: article %}</div>{% endif %}
+        {% paginate article.comments by 50 %}
+        {% assign number_of_comments = article.comments_count %}
+        {% if comment and comment.created_at %}{% assign number_of_comments = article.comments_count | plus: 1 %}{% endif %}
+  {% if blog.comments_enabled? %}
+    {% if article.comments != blank %}
+      <div id="comments" class="content-row">
+        <h2 class="align-left">{{ 'blogs.comments.title' | t }}</h2>
+
+        {% comment %} Show a comment that was *just* submitted {% endcomment %}
+        {% if comment and comment.status != 'published' %}
+          <p class="success feedback">
+            {% if blog.moderated? %}
+              {{ 'blogs.comments.success_moderated' | t }}
+            {% else %}
+              {{ 'blogs.comments.success' | t }}
+            {% endif %}
+          </p>
+        {% endif %}
+
+        {% comment %} Loop through approved comments: {% endcomment %}
+        {% if number_of_comments > 0 %}
+          <ul>
+            {% for comment in article.comments %}
+              <li id="{{ comment.id }}" class="comment{% unless number_of_comments > article.comments_count %}{% if forloop.first %} first{% endif %}{% endunless %}{% if forloop.last %} last {% endif %}">
+                <h4 class="comment-author">{{ 'blogs.comments.author_meta_said' | t: author: comment.author }}</h4>
+                <div class="comment-content">
+                  {{ comment.content }}
+                </div>
+                <p class="comment-date">
+                  {% assign comment_date = comment.created_at | date: format: 'month_date_year' %}
+                  {{ 'blogs.comments.date_meta' | t: comment_date: comment_date }}
+                </p>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% comment %}Comments are paginated.{% endcomment %}
+        {% if paginate.pages > 1 %}
+          <div id="pagination">
+            {{ paginate | default_pagination }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% comment %}Comment submission form.{% endcomment %}
+
+    <div>
+      {% form article %}
+        <hr>
+        <h3 id="add-comment-title">{{ 'blogs.comments.form_title' | t }}</h3>
+
+        {% if form.errors %}
+          <div class="feedback error">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div class="form">
+          <div class="input-row">
+            <input aria-label="{{ 'blogs.comments.name' | t }}" placeholder="{{ 'blogs.comments.name' | t }}" required{% if form.errors contains "author" %} class="error"{% endif %} type="text" name="comment[author]" id="comment-author" value="{{ form.author }}" />
+          </div>
+
+          <div class="input-row">
+            <input aria-label="{{ 'blogs.comments.email' | t }}" placeholder="{{ 'blogs.comments.email' | t }}" required{% if form.errors contains "email" %} class="error"{% endif %} type="email" name="comment[email]" id="comment-email" value="{{ form.email }}" />
+          </div>
+
+          <div class="input-row">
+            <textarea aria-label="{{ 'blogs.comments.message' | t }}" placeholder="{{ 'blogs.comments.message' | t }}" required{% if form.errors contains "body" %} class="error"{% endif %} name="comment[body]" id="comment-body">{{ form.body }}</textarea>
+          </div>
+
+          <div class="wide-action">
+            <input type="submit" value="{{ 'blogs.comments.post' | t }}" />
+          </div>
+        </div>
+      {% endform %}
+    </div>
+  {% endif %}
+
+
+
+        {% endpaginate %}
+        <nav class="uf-editorial__post-nav" aria-label="Article navigation">
+          <a href="{{ blog.url }}">{{ 'blogs.article.back_to_blog_html' | t: blog: blog.title }}</a>
+          <div>{% if blog.previous_article %}<a href="{{ blog.previous_article }}">{{ 'blogs.article.older_post' | t }}</a>{% endif %}{% if blog.next_article %}<a href="{{ blog.next_article }}">{{ 'blogs.article.newer_post' | t }}</a>{% endif %}</div>
+        </nav>
+      </div>
+      {% if section.settings.show_toc %}
+        <aside class="uf-editorial__aside" aria-label="Article contents" hidden>
+          <details class="uf-editorial__toc" open>
+            <summary>On this page</summary>
+            <nav aria-label="On this page"><ul></ul></nav>
+          </details>
+        </aside>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% render 'structured-data-article', article: article %}
+<style>
+#shopify-section-{{ section.id }}{overflow:visible}
+.uf-editorial{--uf-ink:#1b1d21;--uf-muted:#656b73;--uf-line:#e5e7eb;color:var(--uf-ink);background:#fff;padding:36px 0 80px;font-family:inherit;text-align:left}
+.uf-editorial *{box-sizing:border-box}
+.uf-editorial [hidden]{display:none!important}
+.uf-editorial__shell{max-width:1200px;margin:0 auto;padding:0 40px}
+.uf-editorial__breadcrumb{display:flex;gap:12px;align-items:center;margin:0 0 32px;font-size:14px;line-height:1.6;color:var(--uf-muted)}
+.uf-editorial__breadcrumb a{color:inherit;text-decoration:none}
+.uf-editorial__header{max-width:920px;width:auto;float:none;padding:0;margin:0 0 36px}
+.uf-editorial__category{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--uf-ink);text-decoration:none;border-bottom:3px solid #ffd500;padding-bottom:7px;margin-bottom:20px}
+.uf-editorial .uf-editorial__title{font-size:clamp(32px,3.6vw,48px);font-weight:650;line-height:1.18;letter-spacing:-.025em;text-align:left;margin:0 0 24px;color:var(--uf-ink);text-transform:none}
+.uf-editorial .uf-editorial__title:after{display:none}
+.uf-editorial__meta{display:flex;flex-wrap:wrap;gap:8px 0;color:var(--uf-muted);font-size:14px;line-height:1.6;letter-spacing:0;text-transform:none}
+.uf-editorial__meta>*+*{border-left:1px solid #d5d9de;margin-left:16px;padding-left:16px}
+.uf-editorial__hero{margin:0 0 52px;border-radius:12px;overflow:hidden;background:#f4f5f7}
+.uf-editorial .uf-editorial__hero-image{display:block;width:100%;height:auto;margin:0}
+.uf-editorial__layout{max-width:760px;margin:0 auto}
+.uf-editorial__layout.has-toc{max-width:none;display:grid;grid-template-columns:minmax(0,760px) minmax(180px,240px);gap:64px;align-items:start}
+.uf-editorial__main{min-width:0;width:100%}
+.uf-editorial__body{font-size:18px;line-height:1.8;overflow-wrap:break-word;color:#353a40}
+.uf-editorial__body p{font-size:inherit;line-height:inherit;margin:0 0 22px}
+.uf-editorial__body>p:first-child{font-size:20px;line-height:1.75;padding-bottom:28px;margin-bottom:36px;border-bottom:1px solid var(--uf-line)}
+.uf-editorial__body strong{font-weight:650;color:var(--uf-ink)}
+.uf-editorial__body h1,.uf-editorial__body h2,.uf-editorial__body h3,.uf-editorial__body h4{color:var(--uf-ink);font-weight:650;text-align:left;letter-spacing:-.015em;scroll-margin-top:120px;text-transform:none}
+.uf-editorial__body h1,.uf-editorial__body h2{font-size:30px;line-height:1.3;margin:52px 0 20px}
+.uf-editorial__body h3{font-size:23px;line-height:1.4;margin:34px 0 14px}
+.uf-editorial__body h4{font-size:20px;line-height:1.45;margin:28px 0 12px}
+.uf-editorial__body a{color:#222830;text-decoration:underline;text-decoration-color:#d5ad00;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.uf-editorial a:hover{color:#806600}
+.uf-editorial a:focus-visible,.uf-editorial summary:focus-visible,.uf-editorial__table:focus-visible{outline:2px solid #b48b00;outline-offset:4px}
+.uf-editorial__body ul,.uf-editorial__body ol{margin:20px 0 28px;padding-left:26px}
+.uf-editorial__body li{padding-left:5px;margin:0 0 14px;line-height:1.8}
+.uf-editorial__body li::marker{color:#7b6400;font-weight:700}
+.uf-editorial__body li>p{margin-bottom:10px}
+.uf-editorial__body img{display:block;max-width:100%!important;width:auto;height:auto!important;margin:32px auto;border-radius:10px}
+.uf-editorial__body .no-side-pad{width:auto!important;max-width:100%!important;margin:32px 0!important;left:auto;right:auto;padding:0;transform:none}
+.uf-editorial__body .no-side-pad img{margin:0 auto}
+.uf-editorial__body figure{margin:32px 0;max-width:100%}
+.uf-editorial__body figcaption{font-size:14px;line-height:1.6;color:var(--uf-muted);margin-top:12px;text-align:center}
+.uf-editorial__body iframe,.uf-editorial__body video{max-width:100%}
+.uf-editorial__body blockquote{margin:28px 0;padding:20px 24px;border-left:3px solid #ffd500;background:#f6f7f9;font-size:inherit;line-height:inherit}
+.uf-editorial__body blockquote p:last-child{margin-bottom:0}
+.uf-editorial__table{max-width:100%;overflow-x:auto;margin:26px 0 36px;border:1px solid var(--uf-line);border-radius:10px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.uf-editorial__body table{width:100%!important;min-width:620px;margin:0;border:0;border-collapse:collapse;table-layout:auto;font-size:16px;line-height:1.65}
+.uf-editorial__body td,.uf-editorial__body th{padding:16px 18px;border:0;border-bottom:1px solid var(--uf-line);text-align:left;vertical-align:top;white-space:normal}
+.uf-editorial__body thead tr,.uf-editorial__body table>tbody:first-child>tr:first-child{background:#f1f3f6;color:var(--uf-ink);font-weight:700}
+.uf-editorial__body tr:last-child td,.uf-editorial__body tr:last-child th{border-bottom:0}
+.uf-editorial__body td:first-child,.uf-editorial__body th:first-child{min-width:130px;width:21%;font-weight:600;color:var(--uf-ink)}
+.uf-editorial__body tbody tr:nth-child(2n+3){background:#fafbfc}
+.uf-editorial__aside{position:sticky;top:112px;border-left:1px solid var(--uf-line);padding-left:24px}
+.uf-editorial__toc summary{font-size:14px;font-weight:700;line-height:1.5;list-style:none;margin-bottom:16px;cursor:default}
+.uf-editorial__toc summary::-webkit-details-marker{display:none}
+.uf-editorial__toc ul{list-style:none;margin:0;padding:0;max-height:calc(100vh - 220px);overflow:auto}
+.uf-editorial__toc li{margin:0 0 14px;padding:0}
+.uf-editorial__toc a{display:block;color:var(--uf-muted);font-size:14px;line-height:1.65;text-decoration:none;border-left:2px solid transparent;padding-left:12px}
+.uf-editorial__toc a[aria-current="location"]{border-left-color:#e0b900;color:var(--uf-ink);font-weight:650}
+.uf-editorial__share{margin-top:48px;padding:24px 0;border-top:1px solid var(--uf-line);border-bottom:1px solid var(--uf-line)}
+.uf-editorial__share>p{font-size:14px;font-weight:600;margin:0 0 12px}
+.uf-editorial__share .social-sharing{margin:0;justify-content:flex-start;text-align:left}
+.uf-editorial__post-nav{margin-top:32px;display:flex;justify-content:space-between;gap:24px;font-size:14px;line-height:1.6}
+.uf-editorial__post-nav a{color:var(--uf-ink);text-decoration:none}
+.uf-editorial__post-nav>div{display:flex;gap:24px}
+@media(max-width:999px){.uf-editorial__layout.has-toc{display:flex;flex-direction:column;gap:28px;max-width:760px}.uf-editorial__aside{position:static;order:-1;width:100%;border:1px solid var(--uf-line);border-radius:8px;padding:0}.uf-editorial__toc summary{padding:18px 20px;margin:0;cursor:pointer;display:flex;justify-content:space-between}.uf-editorial__toc summary:after{content:'+';font-size:20px;line-height:1}.uf-editorial__toc[open] summary:after{content:'−'}.uf-editorial__toc nav{padding:0 20px 8px}.uf-editorial__toc ul{max-height:none}.uf-editorial__hero{margin-bottom:36px}}
+@media(max-width:600px){.uf-editorial{padding:24px 0 52px}.uf-editorial__shell{padding:0 20px}.uf-editorial__breadcrumb{margin-bottom:24px}.uf-editorial__category{margin-bottom:16px}.uf-editorial .uf-editorial__title{font-size:32px;line-height:1.2;margin-bottom:20px}.uf-editorial__meta{font-size:13px}.uf-editorial__meta>*+*{margin-left:10px;padding-left:10px}.uf-editorial__header{margin-bottom:28px}.uf-editorial__hero{border-radius:8px;margin-bottom:28px}.uf-editorial__body{font-size:17px;line-height:1.8}.uf-editorial__body>p:first-child{font-size:18px;padding-bottom:24px;margin-bottom:28px}.uf-editorial__body h1,.uf-editorial__body h2{font-size:25px;margin-top:40px;margin-bottom:18px}.uf-editorial__body h3{font-size:21px;margin-top:28px}.uf-editorial__body td,.uf-editorial__body th{padding:14px 16px}.uf-editorial__post-nav{flex-direction:column;gap:20px}}
+</style>
+<script>
+(function(){
+  function init(root){
+    if(!root||root.dataset.ready)return;
+    root.dataset.ready='true';
+    var body=root.querySelector('.uf-editorial__body');
+    body.querySelectorAll('table').forEach(function(table){
+      if(table.parentElement.classList.contains('uf-editorial__table'))return;
+      var wrap=document.createElement('div');
+      wrap.className='uf-editorial__table';wrap.tabIndex=0;wrap.setAttribute('role','region');
+      wrap.setAttribute('aria-label','Scrollable table');
+      table.before(wrap);wrap.appendChild(table);
+    });
+    var aside=root.querySelector('.uf-editorial__aside');
+    var headings=Array.from(body.querySelectorAll('h2')).filter(function(h){return h.textContent.trim()});
+    if(!aside||headings.length<2)return;
+    var list=aside.querySelector('ul');
+    headings.forEach(function(heading,index){
+      if(!heading.id)heading.id=root.id+'-section-'+(index+1);
+      var item=document.createElement('li'),link=document.createElement('a');
+      link.href='#'+encodeURIComponent(heading.id);link.textContent=heading.textContent.trim();
+      item.appendChild(link);list.appendChild(item);
+    });
+    aside.hidden=false;root.querySelector('.uf-editorial__layout').classList.add('has-toc');
+    var media=window.matchMedia('(min-width:1000px)');
+    function setOpen(){aside.querySelector('details').open=media.matches}
+    setOpen();media.addEventListener('change',setOpen);
+    if('IntersectionObserver' in window){
+      var links=Array.from(list.querySelectorAll('a'));
+      var observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){if(entry.isIntersecting){
+          links.forEach(function(link,index){if(headings[index]===entry.target)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+        }});
+      },{rootMargin:'-100px 0px -60% 0px',threshold:0});
+      headings.forEach(function(h){observer.observe(h)});
+      root.addEventListener('uf:cleanup',function(){observer.disconnect();media.removeEventListener('change',setOpen)},{once:true});
+    }
+  }
+  init(document.getElementById('uf-editorial-{{ section.id }}'));
+  document.addEventListener('shopify:section:load',function(event){if(event.detail.sectionId==='{{ section.id }}')init(event.target.querySelector('[data-uf-editorial]'))});
+  document.addEventListener('shopify:section:unload',function(event){var root=event.target.querySelector('[data-uf-editorial]');if(root)root.dispatchEvent(new Event('uf:cleanup'))});
+})();
+</script>
+{% schema %}
+{
+  "name":"Editorial article",
+  "settings":[
+    {"type":"checkbox","id":"show_featured_image","label":"Show featured image","default":true},
+    {"type":"checkbox","id":"show_toc","label":"Show automatic table of contents","default":true},
+    {"type":"checkbox","id":"blog_show_author","label":"Show author","default":true},
+    {"type":"checkbox","id":"blog_show_date","label":"Show date","default":true},
+    {"type":"checkbox","id":"blog_show_social","label":"Show sharing links","default":true}
+  ]
+}
+{% endschema %}

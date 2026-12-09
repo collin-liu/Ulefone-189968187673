@@ -1,0 +1,34 @@
+{{ 'armor-35-pro-presale.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'armor-35-pro-presale.js' | asset_url }}" defer></script>
+{% render 'armor-35-pro-presale-fonts' %}
+
+<div class="a35-launch" lang="en">
+  <section class="a35-panel a35-hero a35-hero-sale" aria-labelledby="a35-hero-title-{{ section.id }}">
+    <picture class="a35-art">
+      <source media="(max-width: 900px)" srcset="{{ 'armor-35-pro-launch-20261207-v2-mobile.webp' | asset_url }}" width="1080" height="1315">
+      <img src="{{ 'armor-35-pro-launch-20261207-v2-desktop.webp' | asset_url }}" width="2560" height="1440" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="a35-sr">
+      <p>COMING SOON</p>
+      <h1 id="a35-hero-title-{{ section.id }}">ARMOR 35 PRO</h1>
+      <p>Measure It. Light It. Sound It. Survive.</p>
+      <p>A 1200m laser rangefinder, an 800lm camping light and a 107dB speaker in one rugged phone.</p>
+      <p>Global Launch Sale | <time datetime="2026-12-14">December 14, 2026</time></p>
+      <p>Launch price: $429.99. Regular price: $469.99. Save $40.</p>
+      <p>1200m Laser Ranging | 800lm Camping Light | 107dB Speaker | 11000mAh Battery</p>
+    </div>
+    <a class="a35-hero-buy" href="{{ section.settings.purchase_link | default: '/products/armor-35-pro' }}" aria-label="Learn more about Armor 35 Pro"><span class="a35-sr">Learn More</span></a>
+  </section>
+</div>
+<div id="armor-35-pro-newsletter" class="a35-newsletter-anchor" tabindex="-1"></div>
+
+{% schema %}
+{
+  "name": "Armor 35 Pro Hero",
+  "class": "a35-launch-section a35-launch-hero-section",
+  "settings": [
+    { "type": "url", "id": "purchase_link", "label": "Learn More link", "info": "Defaults to the Armor 35 Pro product page when blank." }
+  ],
+  "presets": [{ "name": "Armor 35 Pro Hero" }]
+}
+{% endschema %}

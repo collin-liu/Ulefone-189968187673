@@ -1,0 +1,153 @@
+{% comment %}Article-only sharing. No external scripts; platform links work without JavaScript.{% endcomment %}
+{%- liquid
+  assign share_url = canonical_url | split: '?' | first
+  assign encoded_url = share_url | url_encode | replace: '+', '%20'
+  assign encoded_title = article.title | url_encode | replace: '+', '%20'
+  assign share_message = article.title | append: ' — ' | append: share_url | url_encode | replace: '+', '%20'
+  assign share_media = ''
+  if article.image
+    assign share_media = article.image | image_url: width: 1200
+    assign media_prefix = share_media | slice: 0, 2
+    if media_prefix == '//'
+      assign share_media = share_media | prepend: 'https:'
+    endif
+    assign share_media = share_media | url_encode
+  endif
+  assign platforms = 'Facebook,X,LinkedIn,WhatsApp,Telegram,Reddit,Pinterest,Email' | split: ','
+-%}
+<uf-article-share class="uf-share" data-url="{{ share_url | escape }}" data-title="{{ article.title | escape }}">
+  <div class="uf-share__links" role="group" aria-label="Share this article">
+    {%- for platform in platforms -%}
+      {%- capture share_href -%}
+        {%- case platform -%}
+          {%- when 'Facebook' -%}https://www.facebook.com/sharer/sharer.php?u={{ encoded_url }}
+          {%- when 'X' -%}https://twitter.com/intent/tweet?url={{ encoded_url }}&text={{ encoded_title }}
+          {%- when 'LinkedIn' -%}https://www.linkedin.com/sharing/share-offsite/?url={{ encoded_url }}
+          {%- when 'WhatsApp' -%}https://wa.me/?text={{ share_message }}
+          {%- when 'Telegram' -%}https://t.me/share/url?url={{ encoded_url }}&text={{ encoded_title }}
+          {%- when 'Reddit' -%}https://www.reddit.com/submit?url={{ encoded_url }}&title={{ encoded_title }}
+          {%- when 'Pinterest' -%}https://www.pinterest.com/pin/create/button/?url={{ encoded_url }}&media={{ share_media }}&description={{ encoded_title }}
+          {%- when 'Email' -%}mailto:?subject={{ encoded_title }}&body={{ share_message }}
+        {%- endcase -%}
+      {%- endcapture -%}
+      <a class="uf-share__button" href="{{ share_href | escape }}"{% unless platform == 'Email' %} target="_blank" rel="noopener noreferrer"{% endunless %} aria-label="{% if platform == 'Email' %}Share by email{% else %}Share on {{ platform }} (opens in a new tab){% endif %}">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" fill="currentColor">
+          {%- case platform -%}
+            {%- when 'Facebook' -%}<path d="M13.5 22v-9h3l.5-3.5h-3.5V7.25c0-1 .3-1.7 1.75-1.7H17V2.4c-.3-.05-1.3-.15-2.5-.15-2.5 0-4.25 1.5-4.25 4.5V9.5H7.5V13h2.75v9z"/>
+            {%- when 'X' -%}<path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-7.4L5.6 22H2.47l8.15-9.32L2 2h6.4l4.42 6.74L18.9 2zm-1.1 18h1.73L7.46 3.89H5.6L17.8 20z"/>
+            {%- when 'LinkedIn' -%}<path d="M5.35 3a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM3.5 9h3.7v12H3.5V9zm5.9 0h3.55v1.64H13a3.9 3.9 0 0 1 3.5-1.94c3.75 0 4.5 2.47 4.5 5.68V21h-3.7v-5.87c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.53-2.25 3.1V21H9.4V9z"/>
+            {%- when 'WhatsApp' -%}<path d="M12.04 2a9.85 9.85 0 0 0-8.56 14.72L2 22l5.42-1.42A9.91 9.91 0 1 0 12.04 2zm0 18.1a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.22.85.86-3.14-.2-.32a8.2 8.2 0 1 1 7.03 3.93zm4.5-6.13c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.16.24-.64.8-.78.96-.15.17-.29.19-.54.06-.24-.12-1.04-.38-1.99-1.23-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.12.24-.29.36-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.76-1.84-.2-.48-.4-.41-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.24-.88.86-.88 2.1s.9 2.44 1.02 2.6c.12.17 1.76 2.7 4.26 3.79.59.25 1.05.4 1.41.52.59.18 1.13.15 1.55.1.47-.07 1.47-.6 1.68-1.19.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/>
+            {%- when 'Telegram' -%}<path d="m21.4 3.2-3.2 17c-.24 1.2-.88 1.5-1.78.93l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.97L17.6 7c.4-.35-.08-.55-.62-.2L5.82 13.84l-4.81-1.5c-1.05-.33-1.07-1.05.22-1.55L20.04 3.5c.87-.32 1.63.2 1.36-.3z"/>
+            {%- when 'Reddit' -%}<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 8 1-5 4 1"/><circle cx="19" cy="4" r="2"/><ellipse cx="12" cy="15" rx="9" ry="6"/><path d="M3.8 12.5a2.5 2.5 0 1 1 2-3M20.2 12.5a2.5 2.5 0 1 0-2-3M8 17c2 1.6 6 1.6 8 0"/></g><circle cx="8.5" cy="13.5" r="1.3"/><circle cx="15.5" cy="13.5" r="1.3"/>
+            {%- when 'Pinterest' -%}<path d="M12 2a10 10 0 0 0-3.64 19.31c-.09-.79-.16-2 .04-2.86l1.29-5.45s-.33-.66-.33-1.63c0-1.53.89-2.67 2-2.67.94 0 1.39.71 1.39 1.56 0 .95-.61 2.35-.92 3.66-.26 1.1.55 2 1.64 2 1.97 0 3.49-2.07 3.49-5.05 0-2.64-1.9-4.48-4.61-4.48-3.14 0-4.98 2.36-4.98 4.8 0 .96.37 1.98.82 2.54.09.11.1.21.08.32l-.3 1.15c-.05.19-.16.23-.37.14-1.4-.65-2.28-2.7-2.28-4.35 0-3.55 2.58-6.81 7.44-6.81 3.9 0 6.93 2.78 6.93 6.49 0 3.87-2.44 6.99-5.83 6.99-1.14 0-2.21-.59-2.57-1.29l-.7 2.67c-.25.98-.94 2.2-1.4 2.94A10 10 0 1 0 12 2z"/>
+            {%- when 'Email' -%}<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></g>
+          {%- endcase -%}
+        </svg>
+        <span>{{ platform }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+  <div class="uf-share__tools">
+    <button class="uf-share__button uf-share__copy" type="button" data-copy hidden>
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 13 4-4M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0M16 9l1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" transform="translate(0 -1)"/></svg>
+      <span data-copy-label>Copy link</span>
+    </button>
+    <button class="uf-share__button" type="button" data-native hidden>
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V2m-4 4 4-4 4 4M5 10H3v11h18V10h-2"/></svg>
+      <span>More options</span>
+    </button>
+  </div>
+  <p class="uf-share__status" role="status" aria-live="polite" aria-atomic="true" data-status></p>
+  <details class="uf-share__manual" data-manual>
+    <summary>Copy article link</summary>
+    <label>Article link<input type="text" value="{{ share_url | escape }}" readonly aria-label="Article link to copy"></label>
+    <p>Select the link and copy it to share anywhere.</p>
+  </details>
+</uf-article-share>
+<style>
+  .uf-editorial .uf-share{display:block;width:100%;color:var(--uf-ink,#1b1d21)}
+  .uf-editorial .uf-share [hidden]{display:none!important}
+  .uf-editorial .uf-share__links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .uf-editorial .uf-share__button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:0;margin:0;padding:10px 12px;border:1px solid #dce0e4;border-radius:6px;background:#fff;color:#343940;font-family:inherit;font-size:14px;font-weight:500;font-style:normal;line-height:1.4;letter-spacing:0;text-align:center;text-decoration:none;text-transform:none;cursor:pointer;box-shadow:none;transition:background-color .15s,border-color .15s,color .15s}
+  .uf-editorial .uf-share__button svg{display:block;flex:0 0 19px;width:19px;height:19px}
+  .uf-editorial .uf-share__button:hover{background:#fffbea;border-color:#c6ad51;color:#1b1d21}
+  .uf-editorial .uf-share__button:focus-visible,.uf-editorial .uf-share__manual input:focus-visible{outline:2px solid #947300;outline-offset:3px}
+  .uf-editorial .uf-share__tools .uf-share__button svg path{fill:none!important;stroke:currentColor}
+  .uf-editorial .uf-share__button:disabled{opacity:.65;cursor:wait}
+  .uf-editorial .uf-share__tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .uf-editorial .uf-share__tools .uf-share__button{padding-right:16px;padding-left:16px;background:#f5f6f7}
+  .uf-editorial .uf-share__tools .uf-share__button:hover{background:#fffbea}
+  .uf-editorial .uf-share__status{min-height:18px;margin:7px 0 0;font-size:12px;line-height:1.5;color:#656b73}
+  .uf-editorial .uf-share__status:empty{display:none}
+  .uf-editorial .uf-share__manual{margin-top:12px;font-size:14px}
+  .uf-editorial .uf-share__manual summary{cursor:pointer}
+  .uf-editorial .uf-share__manual label{display:block;margin-top:10px}
+  .uf-editorial .uf-share__manual input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #dce0e4;border-radius:4px;background:#fff;color:#343940;font:inherit}
+  .uf-editorial .uf-share__manual p{margin:8px 0 0;font-size:13px;line-height:1.5}
+  @media(max-width:600px){.uf-editorial .uf-share__links{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.uf-editorial .uf-share__button{min-height:46px}}
+</style>
+<script>
+  if (!customElements.get('uf-article-share')) {
+    customElements.define('uf-article-share', class extends HTMLElement {
+      connectedCallback() {
+        if (this.dataset.ready) return;
+        if (!this.querySelector('[data-copy]')) {
+          requestAnimationFrame(() => { if (this.isConnected) this.connectedCallback(); });
+          return;
+        }
+        this.dataset.ready = 'true';
+        var copy = this.querySelector('[data-copy]');
+        var label = this.querySelector('[data-copy-label]');
+        var native = this.querySelector('[data-native]');
+        var status = this.querySelector('[data-status]');
+        var manual = this.querySelector('[data-manual]');
+        var input = manual.querySelector('input');
+        var url = this.dataset.url;
+        var title = this.dataset.title;
+        var resetLabel;
+        var showManual = function () {
+          manual.hidden = false;
+          manual.open = true;
+          status.textContent = 'Select and copy the article link below.';
+          input.focus();
+          input.select();
+        };
+        manual.hidden = true;
+        copy.hidden = false;
+        copy.addEventListener('click', async function () {
+          clearTimeout(resetLabel);
+          copy.disabled = true;
+          try {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+              showManual();
+              return;
+            }
+            await navigator.clipboard.writeText(url);
+            label.textContent = 'Link copied';
+            status.textContent = 'Article link copied.';
+            manual.hidden = true;
+            resetLabel = setTimeout(function () {
+              label.textContent = 'Copy link';
+              status.textContent = '';
+            }, 3000);
+          } catch (error) {
+            label.textContent = 'Copy link';
+            showManual();
+          } finally {
+            copy.disabled = false;
+          }
+        });
+        if (typeof navigator.share === 'function') {
+          native.hidden = false;
+          native.addEventListener('click', async function () {
+            try {
+              await navigator.share({ title: title, text: title, url: url });
+            } catch (error) {
+              if (error.name !== 'AbortError') showManual();
+            }
+          });
+        }
+      }
+    });
+  }
+</script>

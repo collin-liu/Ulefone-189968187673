@@ -11,7 +11,9 @@
         {% assign page = pages[block.settings.tab_page] %}
         {{ page.content }}
       {% else %}
-        {{ block.settings.tab_content }}
+        <div class="manual-downloads">
+          {{ block.settings.tab_content }}
+        </div>
       {% endif %}
     </div>
   {% endfor %}
@@ -58,6 +60,35 @@
   }
   .tab-content.active {
     display: block;
+  }
+  .manual-downloads {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .manual-downloads p {
+    margin: 0;
+  }
+  .manual-downloads a {
+    display: block;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    color: #007bff;
+    text-decoration: none;
+  }
+  .manual-downloads a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 767px) {
+    .manual-downloads {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 479px) {
+    .manual-downloads {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>
 
@@ -108,7 +139,7 @@
       ]
     }
   ],
-      "max_blocks": 6,
+      "max_blocks": 7,
   "presets": [
     {
       "name": "Default",
