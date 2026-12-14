@@ -46,8 +46,11 @@
     if (!(event.target instanceof Element)) return;
     const openPurchase = event.target.closest('[data-a35-purchase-open]');
     if (openPurchase) {
-      const dialog = document.getElementById(openPurchase.getAttribute('aria-controls'));
-      if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+      const controlsId = openPurchase.getAttribute('aria-controls');
+      const dialog = (controlsId && document.getElementById(controlsId)) || document.querySelector('.a35-purchase-dialog');
+      if (!(dialog instanceof HTMLDialogElement)) return;
+      event.preventDefault();
+      if (dialog.open) return;
       purchaseTrigger = openPurchase;
       openPurchase.setAttribute('aria-expanded', 'true');
       document.documentElement.classList.add('a35-purchase-open');

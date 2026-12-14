@@ -15,8 +15,8 @@
         "image_VwEwzF": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/page-armor-35-pro-banner-m-lm.webp",
-            "mobile_image": "shopify://shop_images/page-armor-35-pro-banner-pc-lm.webp",
+            "image": "shopify://shop_images/page-armor-35-pro-buynow-banner-pc.webp",
+            "mobile_image": "shopify://shop_images/page-armor-35-pro-buynow-banner-m.webp",
             "image_alt": "",
             "tracking_name": "Page Armor 35 Pro",
             "slide_link": "https://www.ulefone.com/pages/armor-35-pro-launch-event?promo_entry=home_banner_page_armor35pro",
@@ -33,13 +33,12 @@
         },
         "image_NgtwQC": {
           "type": "image",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/ulefone-ip-banner-pc.webp",
-            "mobile_image": "shopify://shop_images/ulefone-ip-banner-m.webp",
-            "image_alt": "Ulefone Bear Contest",
-            "tracking_name": "UlefoneBearContest",
-            "slide_link": "shopify://pages/bear-contest",
+            "image": "shopify://shop_images/armor-watch-2-pro-banner-pc.webp",
+            "mobile_image": "shopify://shop_images/armor-watch-2-pro-banner-m.webp",
+            "image_alt": "Ulefone Armor Watch 2 Pro",
+            "tracking_name": "armor watch 2 pro Product",
+            "slide_link": "shopify://products/armor-watch-2-pro",
             "subheading": "",
             "title": "",
             "title_size": 60,
@@ -72,6 +71,7 @@
         },
         "image_T3ewLx": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/ulefone-gitex-global-banner-pc.jpg",
             "mobile_image": "shopify://shop_images/ulefone-gitex-global-banner-m.jpg",
@@ -483,16 +483,6 @@
             "cta_link": "shopify://products/note-23"
           }
         },
-        "532bdb58-9bf9-43bf-980c-040740c86d99": {
-          "type": "right_item",
-          "settings": {
-            "main_image": "shopify://shop_images/note-22-1.webp",
-            "main_title": "Note 22",
-            "selling_points": "5.0\" Mini Display | 3000mAh Removable Battery | 3GB+32GB | Android 16 GO",
-            "button_label": "Learn More >",
-            "cta_link": "shopify://products/note-22"
-          }
-        },
         "147cd198-105e-4e02-84c2-854d65860f28": {
           "type": "right_item",
           "settings": {
@@ -522,14 +512,24 @@
             "button_label": "Learn More >",
             "cta_link": "shopify://products/note-19"
           }
+        },
+        "532bdb58-9bf9-43bf-980c-040740c86d99": {
+          "type": "right_item",
+          "settings": {
+            "main_image": "shopify://shop_images/note-18-ultra-bk-1.jpg",
+            "main_title": "Note 18 Ultra",
+            "selling_points": "6.78\" FHD+ Display | Dimensity 720 5G | 50MP Dual Rear Cameras | 5450mAh Battery",
+            "button_label": "Learn More >",
+            "cta_link": "shopify://products/note-18-ultra"
+          }
         }
       },
       "block_order": [
         "7d77b8d9-6669-4dab-915c-d783fc5b6de3",
-        "532bdb58-9bf9-43bf-980c-040740c86d99",
         "147cd198-105e-4e02-84c2-854d65860f28",
         "68c870ce-8e1d-477f-a4ba-f6192f16e087",
-        "d94f10bd-e402-4757-9027-f86ccaf3e1cf"
+        "d94f10bd-e402-4757-9027-f86ccaf3e1cf",
+        "532bdb58-9bf9-43bf-980c-040740c86d99"
       ],
       "custom_css": [
         ".card-title {word-break: break-word; color: #000; font-family: MiSans-Regular, sans-serif;}",

@@ -30,7 +30,7 @@
           {%- when 'Email' -%}mailto:?subject={{ encoded_title }}&body={{ share_message }}
         {%- endcase -%}
       {%- endcapture -%}
-      <a class="uf-share__button" href="{{ share_href | escape }}"{% unless platform == 'Email' %} target="_blank" rel="noopener noreferrer"{% endunless %} aria-label="{% if platform == 'Email' %}Share by email{% else %}Share on {{ platform }} (opens in a new tab){% endif %}">
+      <a class="uf-share__button" href="{{ share_href | escape }}" data-share-platform="{{ platform | handleize }}"{% unless platform == 'Email' %} target="_blank" rel="noopener noreferrer"{% endunless %} aria-label="{% if platform == 'Email' %}Share by email{% else %}Share on {{ platform }} (opens in a new tab){% endif %}">
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" fill="currentColor">
           {%- case platform -%}
             {%- when 'Facebook' -%}<path d="M13.5 22v-9h3l.5-3.5h-3.5V7.25c0-1 .3-1.7 1.75-1.7H17V2.4c-.3-.05-1.3-.15-2.5-.15-2.5 0-4.25 1.5-4.25 4.5V9.5H7.5V13h2.75v9z"/>
@@ -48,11 +48,11 @@
     {%- endfor -%}
   </div>
   <div class="uf-share__tools">
-    <button class="uf-share__button uf-share__copy" type="button" data-copy hidden>
+    <button class="uf-share__button uf-share__copy" type="button" data-copy data-share-platform="copy_link" hidden>
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 13 4-4M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0M16 9l1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" transform="translate(0 -1)"/></svg>
       <span data-copy-label>Copy link</span>
     </button>
-    <button class="uf-share__button" type="button" data-native hidden>
+    <button class="uf-share__button" type="button" data-native data-share-platform="more_options" hidden>
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V2m-4 4 4-4 4 4M5 10H3v11h18V10h-2"/></svg>
       <span>More options</span>
     </button>
@@ -105,6 +105,35 @@
         var url = this.dataset.url;
         var title = this.dataset.title;
         var resetLabel;
+        var trackShare = function (platform, linkUrl) {
+          if (!platform) return;
+          var eventName = 'article_share_' + platform;
+          var eventParams = {
+            share_platform: platform,
+            method: platform,
+            content_type: 'article',
+            article_title: title || document.title || '',
+            article_url: url || window.location.href.split('#')[0],
+            link_url: linkUrl || url || '',
+            transport_type: 'beacon'
+          };
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', eventName, eventParams);
+            } else {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push(Object.assign({ event: eventName }, eventParams));
+            }
+            if (window.Shopify && window.Shopify.analytics && typeof window.Shopify.analytics.publish === 'function') {
+              window.Shopify.analytics.publish(eventName, eventParams);
+            }
+          } catch (err) {}
+        };
+        this.addEventListener('click', function (e) {
+          var link = e.target && e.target.closest ? e.target.closest('a[data-share-platform]') : null;
+          if (!link) return;
+          trackShare(link.dataset.sharePlatform, link.href);
+        });
         var showManual = function () {
           manual.hidden = false;
           manual.open = true;
@@ -115,6 +144,7 @@
         manual.hidden = true;
         copy.hidden = false;
         copy.addEventListener('click', async function () {
+          trackShare('copy_link', url);
           clearTimeout(resetLabel);
           copy.disabled = true;
           try {
@@ -140,6 +170,7 @@
         if (typeof navigator.share === 'function') {
           native.hidden = false;
           native.addEventListener('click', async function () {
+            trackShare('more_options', url);
             try {
               await navigator.share({ title: title, text: title, url: url });
             } catch (error) {

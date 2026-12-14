@@ -5,6 +5,14 @@
   <section class="a35-panel a35-overview" id="armor-35-pro-overview" aria-labelledby="a35-overview-title-{{ section.id }}">
     {% render 'armor-35-pro-presale-picture', number: 4, desktop_height: 1300, mobile_height: 1450 %}
     <h2 class="a35-pin a35-overview-title a35-model" id="a35-overview-title-{{ section.id }}">ARMOR 35 PRO</h2>
+    <div class="a35-pin a35-overview-badge" role="img" aria-label="Save $40">
+      <svg viewBox="0 0 190 158" fill="none" aria-hidden="true">
+        <path d="M108 145c20 0 31-2 36-7-1 8-3 14-7 19 14-9 25-24 30-45l-44 18-15 15Z" fill="#9c1018"/>
+        <ellipse cx="95" cy="77" rx="90" ry="69" transform="rotate(-17 95 77)" fill="#e61b26"/>
+        <text x="95" y="88" text-anchor="middle" fill="#fff" font-size="68" font-weight="700" font-style="italic" font-family="'Armor35 Launch', Arial, sans-serif">$40</text>
+        <text x="102" y="126" text-anchor="middle" fill="#fff" font-size="29" font-weight="700" font-style="italic" font-family="'Armor35 Launch', Arial, sans-serif">SAVE</text>
+      </svg>
+    </div>
     <ul class="a35-pin a35-overview-specs a35-specs-left">
       <li>1200m laser rangefinder</li>
       <li>800lm camping light</li>
@@ -15,7 +23,12 @@
       <li>50MP OIS + 20MP Night Vision</li>
       <li>Android 16</li>
     </ul>
-    <button class="a35-pin a35-button a35-learn" type="button" data-a35-purchase-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a35-purchase-{{ section.id }}">Add to Cart</button>
+    <p class="a35-pin a35-overview-price">
+      <strong class="a35-sale-price">$429<span>.99</span></strong>
+      <s>$469.99</s>
+    </p>
+    <p class="a35-pin a35-overview-sale-date">GLOBAL SALE: DEC 14–23</p>
+    <button class="a35-pin a35-button a35-learn" type="button" data-a35-purchase-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a35-purchase-{{ section.id }}">BUY NOW &gt;</button>
   </section>
 
   <section class="a35-panel a35-measure" aria-labelledby="a35-measure-title-{{ section.id }}">
@@ -93,7 +106,7 @@
       <li class="a35-pin a35-perk a35-perk-2">1-Year Warranty</li>
       <li class="a35-pin a35-perk a35-perk-3">Secure Payment</li>
     </ul>
-    <a class="a35-pin a35-button a35-order" href="{{ section.settings.order_link | default: '/products/armor-35-pro' }}">Learn More</a>
+    <button class="a35-pin a35-button a35-order" type="button" data-a35-purchase-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a35-purchase-{{ section.id }}">Order Now</button>
   </section>
   <dialog class="a35-purchase-dialog" id="a35-purchase-{{ section.id }}" aria-labelledby="a35-purchase-title-{{ section.id }}" aria-describedby="a35-purchase-description-{{ section.id }}">
     <div class="a35-purchase-header">
@@ -167,7 +180,7 @@
   "class": "a35-launch-section a35-launch-content-section",
   "settings": [
     { "type": "header", "content": "Purchase platforms" },
-    { "type": "paragraph", "content": "These links appear in the Add to Cart popup. Leave a link blank to hide that store." },
+    { "type": "paragraph", "content": "These links appear in the store selection popup opened by the Hero, Product Overview, and Closing buttons. Leave a link blank to hide that store." },
     { "type": "url", "id": "purchase_official", "label": "Ulefone Official Store" },
     { "type": "url", "id": "purchase_aliexpress", "label": "AliExpress" },
     { "type": "url", "id": "purchase_amazon_us", "label": "Amazon United States" },
@@ -179,7 +192,7 @@
     { "type": "url", "id": "purchase_ozon", "label": "Ozon" },
     { "type": "url", "id": "purchase_mercado", "label": "Mercado Libre" },
     { "type": "header", "content": "Closing section" },
-    { "type": "url", "id": "order_link", "label": "Bottom Learn More link", "info": "Defaults to /products/armor-35-pro when blank." }
+    { "type": "url", "id": "order_link", "label": "Closing fallback link (unused when popup is active)", "info": "Defaults to /products/armor-35-pro when blank." }
   ],
   "presets": [{ "name": "Armor 35 Pro Content" }]
 }

@@ -159,7 +159,7 @@ html.a35-purchase-open body { overflow: hidden; }
 @media (max-width: 900px) {
   .a35-launch .a35-hero-buy {
     left: 4.6296296%;
-    top: 42.66159696%;
+    top: 39.6197719%;
     width: 23.2407407%;
     height: 5.0190114%;
     border-radius: calc(7 * var(--u));
@@ -349,9 +349,9 @@ html.a35-purchase-open body { overflow: hidden; }
 .a35-launch .a35-model { font-family: "Armor35 Model", sans-serif; font-weight: 400; white-space: nowrap; }
 .a35-launch .a35-button {
   display: grid; place-items: center; width: calc(167 * var(--u)); height: calc(41 * var(--u));
-  padding: 0; border: 0; border-radius: calc(8 * var(--u)); background: #ffd000; color: #000;
+  margin: 0; padding: 0; border: 0; border-radius: calc(8 * var(--u)); background: #ffd000; color: #000;
   font-family: inherit; font-size: calc(20 * var(--u)); font-weight: 700; line-height: 1;
-  letter-spacing: normal; text-decoration: none; text-transform: none; white-space: nowrap;
+  letter-spacing: normal; text-decoration: none; text-transform: none; white-space: nowrap; box-shadow: none;
 }
 .a35-launch .a35-button::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 .a35-launch .a35-button:hover { filter: brightness(1.1); }
@@ -368,11 +368,18 @@ html.a35-purchase-open body { overflow: hidden; }
 .a35-launch .a35-hero-specs i { font-style: normal; }
 .a35-newsletter-anchor { height: 0; scroll-margin-top: 110px; }
 .a35-launch .a35-overview-title { --x: 704; --y: 150; font-size: calc(36 * var(--u)); }
+.a35-launch .a35-overview-badge { --x: 1068; --y: 119; width: calc(95 * var(--u)); height: calc(79 * var(--u)); }
+.a35-launch .a35-overview-badge svg { display: block; width: 100%; height: 100%; }
 .a35-launch .a35-overview-specs { --y: 229; font-size: calc(16 * var(--u)); line-height: calc(36 * var(--u)); white-space: nowrap; }
 .a35-launch .a35-specs-left { --x: 704; }
 .a35-launch .a35-specs-right { --x: 940; }
 .a35-launch .a35-overview-specs li::before { content: ""; display: inline-block; width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%; background: #ffd000; margin-right: calc(7 * var(--u)); vertical-align: calc(1 * var(--u)); }
-.a35-launch .a35-learn { --x: 704; --y: 383; }
+.a35-launch .a35-overview-price { --x: 704; --y: 350; display: flex; align-items: baseline; color: #ffd000; line-height: 1; white-space: nowrap; }
+.a35-launch .a35-sale-price { font-size: calc(39 * var(--u)); font-weight: 700; letter-spacing: -.01em; }
+.a35-launch .a35-sale-price span { font-size: calc(24 * var(--u)); font-weight: 700; }
+.a35-launch .a35-overview-price s { margin-left: calc(14 * var(--u)); font-size: calc(18 * var(--u)); font-weight: 400; text-decoration: line-through; text-decoration-thickness: calc(1.5 * var(--u)); }
+.a35-launch .a35-overview-sale-date { --x: 704; --y: 397; color: #fff; font-size: calc(19.5 * var(--u)); font-weight: 400; line-height: 1.2; white-space: nowrap; }
+.a35-launch .a35-learn { --x: 704; --y: 449; }
 .a35-launch .a35-feature-title { --x: 0; --y: 30; width: 100%; font-size: calc(48 * var(--u)); font-weight: 700; line-height: calc(57 * var(--u)); text-align: center; white-space: nowrap; }
 .a35-launch .a35-feature-title span { display: block; font-size: calc(40 * var(--u)); line-height: calc(50 * var(--u)); }
 .a35-launch .a35-feature-description { --x: 0; --y: 153; width: 100%; font-size: calc(24.5 * var(--u)); text-align: center; white-space: nowrap; }
@@ -420,10 +427,14 @@ html.a35-purchase-open body { overflow: hidden; }
   .a35-launch .a35-hero-cleanup { left: calc(165 * var(--u)); top: calc(285 * var(--u)); width: calc(145 * var(--u)); height: calc(80 * var(--u)); }
   .a35-launch .a35-hero-specs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .a35-launch .a35-overview-title { --x: 31; --y: 24; font-size: calc(30 * var(--u)); }
+  .a35-launch .a35-overview-badge { display: none; }
   .a35-launch .a35-overview-specs { --y: 71; font-size: calc(16 * var(--u)); }
   .a35-launch .a35-specs-left { --x: 31; }
   .a35-launch .a35-specs-right { --x: 267; }
-  .a35-launch .a35-learn { --x: 31; --y: 190; width: calc(149 * var(--u)); height: calc(36 * var(--u)); font-size: calc(20 * var(--u)); }
+  .a35-launch .a35-overview-price { --x: 32; --y: 178; }
+  .a35-launch .a35-overview-price s { margin-left: calc(10 * var(--u)); }
+  .a35-launch .a35-overview-sale-date { --x: 32; --y: 218; font-size: calc(15.5 * var(--u)); }
+  .a35-launch .a35-learn { --x: 270; --y: 190; width: calc(149 * var(--u)); height: calc(36 * var(--u)); font-size: calc(19 * var(--u)); }
   .a35-launch .a35-feature-title { --y: 18; font-size: calc(32 * var(--u)); line-height: calc(37 * var(--u)); }
   .a35-launch .a35-feature-title span { font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); }
   .a35-launch .a35-feature-description { --y: 97; font-size: calc(15.3 * var(--u)); line-height: calc(21 * var(--u)); }

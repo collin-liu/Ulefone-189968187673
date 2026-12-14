@@ -11,6 +11,11 @@
     assign popup_excluded = true
   endif
 
+  # Exclude the Armor 35 Pro landing page, including campaign template previews.
+  if page.handle == 'armor-35-pro-launch-event' or template.suffix == 'armor-35-pro-launch-event'
+    assign popup_excluded = true
+  endif
+
   assign popup_excluded_url = section.settings.excluded_page_url | strip
   if popup_excluded_url != blank
     assign popup_excluded_path = popup_excluded_url | split: '?' | first | split: '#' | first

@@ -1,0 +1,289 @@
+.armor-watch-2-pro {
+  --watch-nav-height: 64px;
+  --watch-header-height: 0px;
+  --watch-accent: #ffc600;
+  width: 100%;
+  background: #fff;
+  color: #222;
+}
+
+.armor-watch-2-pro [hidden] {
+  display: none !important;
+}
+
+.watch2-nav {
+  position: sticky;
+  top: var(--watch-header-height);
+  z-index: 20;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.watch2-nav-inner {
+  width: calc(100% - 80px);
+  max-width: 1640px;
+  min-height: 64px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.watch2-nav-name {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.watch2-tabs {
+  display: flex;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.watch2-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 2px 4px 0;
+  border-bottom: 2px solid transparent;
+  color: #333;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.watch2-tabs a[aria-selected="true"] {
+  border-bottom-color: var(--watch-accent);
+  font-weight: 600;
+}
+
+.watch2-tabs a:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+.watch2-panel {
+  scroll-margin-top: calc(var(--watch-header-height) + var(--watch-nav-height));
+}
+
+.watch2-artwork {
+  margin: 0;
+  background: #000;
+}
+
+.watch2-artwork picture,
+.watch2-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.watch2-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.watch2-notes,
+.watch2-spec-inner {
+  box-sizing: border-box;
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 0 60px;
+}
+
+.watch2-notes h2,
+.watch2-spec-inner h2,
+.watch2-spec-row h3 {
+  margin: 0;
+  color: #222;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+.watch2-notes h2 {
+  font-size: 24px;
+  text-align: left;
+}
+
+.watch2-notes ol {
+  margin: 16px 0 0;
+  padding-inline-start: 1.5em;
+  list-style: decimal;
+}
+
+.watch2-notes li,
+.watch2-spec-footnotes p,
+.watch2-spec-body .watch2-spec-note {
+  margin: 0 0 8px;
+  color: #626262;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.watch2-spec-hero,
+.watch2-spec-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.watch2-spec-hero {
+  width: min(100%, 820px);
+  margin: 0 auto 24px;
+}
+
+.watch2-spec-caption {
+  margin: 0 0 36px;
+  color: #555;
+  text-align: center;
+  font-size: 16px;
+}
+
+.watch2-spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 40px;
+  padding: 40px 0;
+  border-top: 1px solid #e5e5e5;
+}
+
+.watch2-spec-row h3 {
+  font-size: 28px;
+}
+
+.watch2-spec-body {
+  min-width: 0;
+}
+
+.watch2-spec-body p {
+  margin: 0 0 5px;
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.watch2-spec-body .watch2-spec-highlight {
+  color: #222;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.watch2-spec-body .watch2-spec-note {
+  margin-top: 14px;
+}
+
+.watch2-spec-display {
+  width: 220px;
+  margin: 20px 0 0;
+}
+
+.watch2-spec-buttons {
+  width: 620px;
+  margin: 0 auto;
+}
+
+.watch2-spec-footnotes {
+  border-top: 1px solid #e5e5e5;
+  padding-top: 28px;
+}
+
+@media (max-width: 768px) {
+  .armor-watch-2-pro {
+    --watch-nav-height: 52px;
+  }
+
+  .watch2-nav-inner {
+    width: calc(100% - 24px);
+    min-height: 52px;
+  }
+
+  .watch2-nav-name,
+  .watch2-tabs a {
+    font-size: 14px;
+  }
+
+  .watch2-tabs {
+    gap: 10px;
+  }
+
+  .watch2-notes,
+  .watch2-spec-inner {
+    width: calc(100% - 40px);
+    padding: 30px 0 40px;
+  }
+
+  .watch2-spec-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 0;
+  }
+
+  .watch2-spec-row h3 {
+    font-size: 22px;
+  }
+
+  .watch2-spec-body p {
+    font-size: 16px;
+  }
+
+  .watch2-spec-body .watch2-spec-highlight {
+    font-size: 21px;
+  }
+
+  .watch2-spec-display {
+    width: 180px;
+  }
+}
+
+.watch2-feature {
+  position: relative;
+}
+
+.watch2-copy {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: WatchCopy, Arial, sans-serif;
+}
+
+.watch2-copy text {
+  pointer-events: auto;
+  user-select: text;
+  white-space: pre;
+}
+
+.watch2-copy .watch2-model {
+  font-family: WatchModel, WatchCopy, Arial, sans-serif;
+  font-weight: 400;
+}
+
+.watch2-copy--mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .watch2-copy--desktop {
+    display: none;
+  }
+
+  .watch2-copy--mobile {
+    display: block;
+  }
+}
